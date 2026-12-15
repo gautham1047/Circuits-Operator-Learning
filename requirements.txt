@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+scikit-fem>=9.0
+matplotlib>=3.7
+pytest>=7
+# Optional:
+# pyamg            # faster linear solves at res >= 256 (--method cg_amg)
+# torch            # for thermal_op.dataset.make_torch_dataset; install the CUDA build from pytorch.org
