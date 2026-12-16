@@ -3,6 +3,6 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
+/data/
 *.png
 !docs/*.png

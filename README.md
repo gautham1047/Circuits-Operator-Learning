@@ -7,26 +7,28 @@ of an FEM solve at every step.
 
 ## The operator
 
-Steady 2D compact die model (SI units, adiabatic die edges):
+Training data comes from a multi-layer package model (die, TIM, copper
+spreader, copper sink, then convection to ambient) that matches HotSpot's grid
+model on its EV6 example to 0.34 K max error (`scripts/compare_hotspot.py`).
+An earlier single-sheet model with an `h` map was off by up to 13 K even with
+the best-fit `h`, so it is kept only as a legacy option (`--model sheet`).
 
-    -div(G grad theta) + h theta = q,     theta = T - T_amb,  G = k * t
-
-| Field | Meaning | Units |
+| Input | Meaning | Units |
 |---|---|---|
-| `q(x,y)` | power density (from a placement or floorplan) | W/m^2 |
-| `k(x,y)` | in-plane conductivity (silicon, Cu TSV arrays, oxide trenches, ...) | W/(m K) |
-| `t` | die thickness | m |
-| `h(x,y)` | vertical coupling to the heat sink (TIM + sink, voids, coolant gradient) | W/(m^2 K) |
-| `mask(x,y)` | 1 inside the die, 0 in cut-outs | - |
+| `q(x,y)` | die power density (from a placement or floorplan) | W/m^2 |
+| `side` | die side length | m |
+| `t_die`, `k_die` | die thickness and conductivity | m, W/(m K) |
+| `t_tim`, `k_tim` | thermal interface material | m, W/(m K) |
+| `t_spr`, `side_spr` | copper heat spreader | m |
+| `t_sink`, `side_sink` | copper heat-sink base | m |
+| `r_convec` | sink-to-ambient resistance | K/W |
 
-**Network input**, a `(4, N, N)` tensor on the unit square: `mask`, `log G_hat`,
-`log H_hat`, `Q_hat`. **Network output**, a `(1, N, N)` tensor: `theta_hat`.
-The hats are a fixed nondimensionalization (`G_hat = G/G_REF`,
-`H_hat = h L^2/G_REF`, `Q_hat = q L^2/(G_REF DT_REF)`, `theta_hat = theta/DT_REF`),
-so die size is folded into the fields and every sample is a unit-square
-problem. Because the PDE is linear in `q`, the loader can also divide `Q_hat`
-and the target by the same per-sample power scale, then multiply the
-prediction back exactly. Details are in `thermal_op/representation.py`.
+**Network input**, an `(11, N, N)` tensor: `Q = q / (100 W/cm^2)`, then the ten
+package scalars as `log(value / reference)` broadcast to constant planes (also
+returned as a separate `(10,)` vector). **Network output**, `(1, N, N)`: die
+temperature rise / 10 K. The physics is linear in power, so the loader divides
+`Q` and the target by the same per-sample scale `mean(Q)` and predictions are
+mapped back exactly. Details are in `thermal_op/package.py`.
 
 ## Layout
 
@@ -39,12 +41,24 @@ prediction back exactly. Details are in `thermal_op/representation.py`.
       fvm.py              default: cell-centred finite volumes, harmonic-mean conductances
                           (the "heat as a circuit" resistor grid, as in HotSpot)
       fem.py              scikit-fem P1 solver, kept as an independent cross-check
-      dataset.py          parallel sharded generation, loading, torch dataset
+      stack.py            multi-layer package model (die, TIM, spreader, sink), matches
+                          HotSpot's grid model; exact adjoint gradients of peak temperature
+      package.py          package problems, network tensors, data generation (default)
+      real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
+      dataset.py          legacy single-sheet dataset generation and loading
+    openroad/
+      run_designs.sh      place ORFS example designs and dump per-cell power (run in WSL/Ubuntu)
+      dump_power.tcl      OpenROAD/OpenSTA script: cell positions + per-cell power -> CSV
     scripts/
       generate_data.py    CLI for dataset generation
       visualize_samples.py
       fem_walkthrough.py  one die through mesh -> solve -> network tensors, as a figure
+      compare_hotspot.py  our stack model vs HotSpot on the same floorplan and package
+      visualize_real.py   real placed designs and dies composed from them
     tests/test_solver.py  analytic, convergence, energy balance, FVM-vs-FEM and scaling checks
+    tests/test_stack.py   HotSpot regression, energy balance, adjoint vs finite differences
+    tests/test_package.py dataset round trip, exact power normalization, linearity
+    tests/test_real_maps.py OpenROAD dump loading, power conservation, die composition
 
 ## Setup (Windows, venv)
 
@@ -55,18 +69,35 @@ prediction back exactly. Details are in `thermal_op/representation.py`.
 
 ## Generate data
 
-    python scripts/generate_data.py --out data/smoke --n 200 --res 64
-    python scripts/visualize_samples.py data/smoke --n 4 --save samples.png
-    python scripts/generate_data.py --out data/v0_64 --n 5000 --res 64
+    python scripts/generate_data.py --out data/pkg_smoke --n 8 --res 32
+    python scripts/generate_data.py --out data/pkg_64 --n 1000 --maps-per-package 8 --res 64
 
-Each sample is determined by its seed, so any sample can be regenerated
-exactly. The default `--refine 4` solves each grid cell as 4x4 sub-cells, which
-keeps label error inside 1-cell-wide oxide trenches near 1% (about 0.3 s per
-sample per core at 64x64).
+`--n` counts packages. Each package is factored once (about 0.4 s at 64x64)
+and then solves `--maps-per-package` power maps in about 15 ms each. Every
+sample is reproducible from its package seed and map index.
 
 Load for training:
 
 ```python
-from thermal_op.dataset import make_torch_dataset
-ds = make_torch_dataset("data/v0_64")      # (x, y, scale) tuples
+from thermal_op.package import make_package_torch_dataset
+ds = make_package_torch_dataset("data/pkg_64")   # (x, y, scale, params) tuples
 ```
+
+## Real power maps (OpenROAD)
+
+Build [OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts)
+in WSL/Ubuntu (or use the `openroad/orfs` Docker image), then place the example
+designs and dump per-cell power:
+
+    ORFS_DIR=~/OpenROAD-flow-scripts OUT=$PWD/data/orfs_maps \
+      bash openroad/run_designs.sh nangate45/aes nangate45/ibex nangate45/jpeg nangate45/picorv32
+    python scripts/visualize_real.py data/orfs_maps --save real_maps.png
+    python scripts/generate_data.py --out data/real_64 --n 500 --maps-per-package 4 --source data/orfs_maps
+
+Each design runs synthesis, floorplan and global + detailed placement (no CTS or
+routing). Power is OpenSTA's vectorless estimate (inputs toggle 0.1 per cycle),
+so clock-tree power is not included. Switching power is spread over the cells on
+each net instead of booked on the driver, which otherwise puts a few percent of
+a design's power on one pre-buffering cell. Open designs are single blocks
+(0.04 to 0.4 mm on a side), so `--source` composes dies from several of them at
+true physical size, rotated and mirrored, plus a leakage floor.

@@ -1,7 +1,16 @@
 """Generate a thermal-operator dataset.
 
+Default model is the multi-layer package (die -> TIM -> spreader -> sink),
+validated against HotSpot; --n counts packages, each solved with
+--maps-per-package power maps against one factorization.
+
 Examples (from the repo root, venv active):
-    python scripts/generate_data.py --out data/smoke --n 64 --res 32
+    python scripts/generate_data.py --out data/pkg_smoke --n 8 --res 32
+    python scripts/generate_data.py --out data/pkg_64 --n 1000 --maps-per-package 8 --res 64
+    python scripts/generate_data.py --out data/real_64 --n 500 --maps-per-package 4 --source data/orfs_maps
+
+Legacy single-sheet (h-map) model:
+    python scripts/generate_data.py --model sheet --out data/smoke --n 64 --res 32
     python scripts/generate_data.py --out data/v0_64 --n 5000 --res 64 --refine 4
     python scripts/generate_data.py --out data/v0_cells --n 2000 --family cells --notch-prob 0.2
 """
@@ -14,12 +23,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from thermal_op.dataset import write_dataset  # noqa: E402
 from thermal_op.layouts import GeneratorConfig  # noqa: E402
+from thermal_op.package import write_package_dataset  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="output directory (must not already hold a dataset)")
-    ap.add_argument("--n", type=int, default=1000, help="number of samples")
+    ap.add_argument("--model", default="stack", choices=["stack", "sheet"],
+                    help="stack (multi-layer package, default) or sheet (legacy single-sheet h-map)")
+    ap.add_argument("--n", type=int, default=1000, help="packages (stack) or samples (sheet)")
+    ap.add_argument("--source", default=None,
+                    help="stack only: directory of OpenROAD dumps (openroad/dump_power.tcl) to compose "
+                         "real-design dies from; default is synthetic power maps")
+    ap.add_argument("--maps-per-package", type=int, default=8, help="stack only: power maps per package")
     ap.add_argument("--res", type=int, default=64, help="grid resolution N (inputs and outputs are N x N)")
     ap.add_argument("--refine", type=int, default=4,
                     help="solver sub-cells per grid cell, per axis (4 resolves 1-cell oxide trenches to ~1%%)")
@@ -35,6 +51,12 @@ def main():
     a = ap.parse_args()
 
     cfg = GeneratorConfig(resolution=a.res, family=a.family, notch_prob=a.notch_prob)
+    if a.model == "stack":
+        print(f"Generating {a.n} packages x {a.maps_per_package} maps at {a.res}x{a.res} -> {a.out}")
+        out = write_package_dataset(a.out, a.n, a.maps_per_package, gcfg=cfg, seed=a.seed,
+                                    workers=a.workers, shard_size=a.shard_size, source=a.source)
+        print(f"Done: {out}")
+        return
     print(f"Generating {a.n} samples at {a.res}x{a.res} (refine {a.refine}) -> {a.out}")
     out = write_dataset(a.out, a.n, cfg, seed=a.seed, refine=a.refine, method=a.method, scheme=a.scheme,
                         workers=a.workers, shard_size=a.shard_size)
