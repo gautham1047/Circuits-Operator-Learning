@@ -4,7 +4,12 @@ evaluate in kelvin on held-out test sets and benchmark its speed.
     python scripts/train_operator.py --train data/pkg_a data/real_train --out runs/fno \
         --test synthetic=data/pkg_test --test real_heldout=data/real_test --model fno --epochs 100
 
-Rerunning the same command resumes from runs/fno/last.pt.
+Rerunning the same command resumes from runs/fno/last.pt. Progress is printed
+(flushed) and also appended to <out>/train.log.
+
+Quick end-to-end test that finishes in about 2 hours, results.json included:
+
+    python -u scripts/train_operator.py ... --out runs/fno_test2h --max-hours 2 --fit-to-budget --eval-partial
 """
 
 import argparse
@@ -14,7 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from thermal_op.train import TrainConfig, benchmark, evaluate, load_arrays, load_model, train  # noqa: E402
+from thermal_op.train import (TrainConfig, benchmark, evaluate, file_logger, load_arrays,  # noqa: E402
+                              load_model, train)
 
 
 def main():
@@ -31,13 +37,27 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--max-hours", type=float, default=None)
     ap.add_argument("--device", default=None)
+    ap.add_argument("--ckpt-minutes", type=float, default=5.0, help="checkpoint last.pt at least this often")
+    ap.add_argument("--fit-to-budget", action="store_true",
+                    help="after epoch 1, cut --epochs so training (with a full LR decay) fits in --max-hours")
+    ap.add_argument("--eval-partial", action="store_true",
+                    help="evaluate best.pt and write results.json even if the time budget stopped training early")
     a = ap.parse_args()
 
     kw = {k: v for k, v in {"width": a.width, "modes": a.modes, "base": a.base}.items() if v is not None}
-    cfg = TrainConfig(model=a.model, model_kw=kw, epochs=a.epochs, batch=a.batch, lr=a.lr, max_hours=a.max_hours)
-    state = train(cfg, a.train, a.out, device=a.device)
-    if state["epoch"] < cfg.epochs:
+    cfg = TrainConfig(model=a.model, model_kw=kw, epochs=a.epochs, batch=a.batch, lr=a.lr, max_hours=a.max_hours,
+                      ckpt_minutes=a.ckpt_minutes, fit_to_budget=a.fit_to_budget)
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    log = file_logger(Path(a.out) / "train.log")
+    log(f"command: {' '.join(sys.argv)}")
+    state = train(cfg, a.train, a.out, device=a.device, log=log)
+    if state["epoch"] < state["epochs"] and not a.eval_partial:
+        log(f"stopped at epoch {state['epoch']}/{state['epochs']}; rerun the same command to resume")
         return
+    if not (Path(a.out) / "best.pt").exists():
+        log("no best.pt yet (no epoch finished); nothing to evaluate")
+        return
+    log("evaluating best.pt on the test sets")
     model, _ = load_model(Path(a.out) / "best.pt", a.device or "cpu")
     import torch
     dev = a.device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -47,9 +67,11 @@ def main():
     for t in a.test:
         name, dirs = t.split("=", 1)
         results["test"][name] = evaluate(model, load_arrays(dirs.split(",")), dev)
-        print(name, json.dumps(results["test"][name], indent=1))
-    print("speed", json.dumps(results["speed"], indent=1))
+        log(f"{name} {json.dumps(results['test'][name], indent=1)}")
+    log(f"speed {json.dumps(results['speed'], indent=1)}")
+    results["epochs_trained"], results["epochs_planned"] = state["epoch"], state["epochs"]
     (Path(a.out) / "results.json").write_text(json.dumps(results, indent=2))
+    log(f"wrote {Path(a.out) / 'results.json'}")
 
 
 if __name__ == "__main__":
