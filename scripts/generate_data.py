@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from thermal_op.dataset import write_dataset  # noqa: E402
 from thermal_op.layouts import GeneratorConfig  # noqa: E402
-from thermal_op.package import write_package_dataset  # noqa: E402
+from thermal_op.package import PackageConfig, write_package_dataset  # noqa: E402
 
 
 def main():
@@ -39,6 +39,8 @@ def main():
     ap.add_argument("--res", type=int, default=64, help="grid resolution N (inputs and outputs are N x N)")
     ap.add_argument("--refine", type=int, default=4,
                     help="solver sub-cells per grid cell, per axis (4 resolves 1-cell oxide trenches to ~1%%)")
+    ap.add_argument("--side-mm", type=float, nargs=2, default=None, metavar=("MIN", "MAX"),
+                    help="stack only: die side range in mm, log-uniform (default 2 20)")
     ap.add_argument("--family", default="random", choices=["random", "floorplan", "cells", "mixed"])
     ap.add_argument("--notch-prob", type=float, default=0.0, help="chance of a non-rectangular die")
     ap.add_argument("--seed", type=int, default=0, help="first seed; sample i uses seed+i")
@@ -53,7 +55,8 @@ def main():
     cfg = GeneratorConfig(resolution=a.res, family=a.family, notch_prob=a.notch_prob)
     if a.model == "stack":
         print(f"Generating {a.n} packages x {a.maps_per_package} maps at {a.res}x{a.res} -> {a.out}")
-        out = write_package_dataset(a.out, a.n, a.maps_per_package, gcfg=cfg, seed=a.seed,
+        pcfg = PackageConfig(side_mm=tuple(a.side_mm)) if a.side_mm else None
+        out = write_package_dataset(a.out, a.n, a.maps_per_package, pcfg=pcfg, gcfg=cfg, seed=a.seed,
                                     workers=a.workers, shard_size=a.shard_size, source=a.source)
         print(f"Done: {out}")
         return

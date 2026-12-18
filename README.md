@@ -45,6 +45,8 @@ mapped back exactly. Details are in `thermal_op/package.py`.
                           HotSpot's grid model; exact adjoint gradients of peak temperature
       package.py          package problems, network tensors, data generation (default)
       real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
+      models.py           FNO and U-Net operators (PyTorch)
+      train.py            training with checkpoint/resume, kelvin metrics, speed benchmark, export
       dataset.py          legacy single-sheet dataset generation and loading
     openroad/
       run_designs.sh      place ORFS example designs and dump per-cell power (run in WSL/Ubuntu)
@@ -55,6 +57,9 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       fem_walkthrough.py  one die through mesh -> solve -> network tensors, as a figure
       compare_hotspot.py  our stack model vs HotSpot on the same floorplan and package
       visualize_real.py   real placed designs and dies composed from them
+      train_operator.py   CLI: train, evaluate on held-out sets, benchmark
+    notebooks/
+      train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
     tests/test_solver.py  analytic, convergence, energy balance, FVM-vs-FEM and scaling checks
     tests/test_stack.py   HotSpot regression, energy balance, adjoint vs finite differences
     tests/test_package.py dataset round trip, exact power normalization, linearity
@@ -101,3 +106,14 @@ each net instead of booked on the driver, which otherwise puts a few percent of
 a design's power on one pre-buffering cell. Open designs are single blocks
 (0.04 to 0.4 mm on a side), so `--source` composes dies from several of them at
 true physical size, rotated and mirrored, plus a leakage floor.
+
+## Train the operator (Colab)
+
+Open `notebooks/train_operator.ipynb` in Colab (File > Open notebook > GitHub),
+pick a T4 GPU runtime, add a `GITHUB_TOKEN` secret, and Run all. Data,
+checkpoints and results go to `MyDrive/thermal_operator`; rerunning resumes
+from the last checkpoint. The last cell pushes `models/<model>/` (weights,
+results, plots) to the `trained/<model>` branch. Locally (CPU is slow):
+
+    python scripts/train_operator.py --train data/pkg_64 --out runs/fno --model fno \
+        --test real=data/real_64 --epochs 100
