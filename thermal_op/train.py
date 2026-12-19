@@ -225,8 +225,9 @@ def train(cfg: TrainConfig, train_dirs, out_dir, device=None, log=None, init_fro
             raise ValueError(f"{init_from} is a {ck['cfg']['model']} {ck['cfg']['model_kw']}, "
                              f"not a {cfg.model} {cfg.model_kw}")
         model.load_state_dict(ck["model"])
-        log(f"initialized weights from {init_from} (trained {ck.get('epochs_trained', '?')} epochs, "
-            f"val relL2 {ck.get('best_val_rel_l2', float('nan')):.4g}); optimizer starts fresh")
+        st = ck.get("state", {})
+        log(f"initialized weights from {init_from} (trained {ck.get('epochs_trained', st.get('epoch', '?'))} epochs, "
+            f"val relL2 {ck.get('best_val_rel_l2', st.get('best_val', float('nan'))):.4g}); optimizer starts fresh")
     # a budget-fitted epoch count from an earlier session is kept, unless the command asks for fewer
     epochs = min(cfg.epochs, state["epochs"]) if cfg.fit_to_budget else cfg.epochs
     state["epochs"] = epochs
