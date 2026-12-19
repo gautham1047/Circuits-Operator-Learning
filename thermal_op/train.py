@@ -190,7 +190,9 @@ def _fmt_s(s):
     return f"{s // 3600}h{s % 3600 // 60:02d}m" if s >= 3600 else f"{s // 60}m{s % 60:02d}s"
 
 
-def train(cfg: TrainConfig, train_dirs, out_dir, device=None, log=None) -> dict:
+def train(cfg: TrainConfig, train_dirs, out_dir, device=None, log=None, init_from=None) -> dict:
+    """init_from: weights (model.pt from export_model, or any checkpoint) to start a *new* run from;
+    ignored once out_dir has its own last.pt. The optimizer starts fresh."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     log = log or file_logger(out / "train.log")
@@ -217,6 +219,14 @@ def train(cfg: TrainConfig, train_dirs, out_dir, device=None, log=None) -> dict:
         state = {**state, **ck["state"]}
         torch.set_rng_state(ck["rng"])
         log(f"resumed from epoch {state['epoch']} step {state['step']}  best val {state['best_val']:.4g}")
+    elif init_from:
+        ck = torch.load(init_from, map_location=device, weights_only=False)
+        if ck["cfg"]["model"] != cfg.model or ck["cfg"]["model_kw"] != cfg.model_kw:
+            raise ValueError(f"{init_from} is a {ck['cfg']['model']} {ck['cfg']['model_kw']}, "
+                             f"not a {cfg.model} {cfg.model_kw}")
+        model.load_state_dict(ck["model"])
+        log(f"initialized weights from {init_from} (trained {ck.get('epochs_trained', '?')} epochs, "
+            f"val relL2 {ck.get('best_val_rel_l2', float('nan')):.4g}); optimizer starts fresh")
     # a budget-fitted epoch count from an earlier session is kept, unless the command asks for fewer
     epochs = min(cfg.epochs, state["epochs"]) if cfg.fit_to_budget else cfg.epochs
     state["epochs"] = epochs

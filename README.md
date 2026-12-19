@@ -60,6 +60,7 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       train_operator.py   CLI: train, evaluate on held-out sets, benchmark
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
+      train_operator_kaggle.ipynb  the same on Kaggle (output carried between versions)
     tests/test_solver.py  analytic, convergence, energy balance, FVM-vs-FEM and scaling checks
     tests/test_stack.py   HotSpot regression, energy balance, adjoint vs finite differences
     tests/test_package.py dataset round trip, exact power normalization, linearity
@@ -113,7 +114,16 @@ Open `notebooks/train_operator.ipynb` in Colab (File > Open notebook > GitHub),
 pick a T4 GPU runtime, add a `GITHUB_TOKEN` secret, and Run all. Data,
 checkpoints and results go to `MyDrive/thermal_operator`; rerunning resumes
 from the last checkpoint. The last cell pushes `models/<model>/` (weights,
-results, plots) to the `trained/<model>` branch. Locally (CPU is slow):
+results, plots) to the `trained/<model>` branch.
+
+**Kaggle** (`notebooks/train_operator_kaggle.ipynb`): import it with File > Import
+Notebook, set Accelerator to GPU T4 x2 (not P100) and Internet on, add a
+`GITHUB_TOKEN` secret, then Save Version > Save & Run All. Data and checkpoints go
+to `/kaggle/working/thermal_operator`, which is saved as the version's output; to
+continue, add this notebook's own output as an input and run again. Setup steps
+are in the notebook's first cell.
+
+Locally (CPU is slow):
 
     python scripts/train_operator.py --train data/pkg_64 --out runs/fno --model fno \
         --test real=data/real_64 --epochs 100

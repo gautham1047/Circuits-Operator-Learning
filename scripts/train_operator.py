@@ -42,6 +42,8 @@ def main():
                     help="after epoch 1, cut --epochs so training (with a full LR decay) fits in --max-hours")
     ap.add_argument("--eval-partial", action="store_true",
                     help="evaluate best.pt and write results.json even if the time budget stopped training early")
+    ap.add_argument("--init-from", default=None,
+                    help="weights (e.g. models/fno/model.pt) to start a new run from; ignored when <out>/last.pt exists")
     a = ap.parse_args()
 
     kw = {k: v for k, v in {"width": a.width, "modes": a.modes, "base": a.base}.items() if v is not None}
@@ -50,7 +52,7 @@ def main():
     Path(a.out).mkdir(parents=True, exist_ok=True)
     log = file_logger(Path(a.out) / "train.log")
     log(f"command: {' '.join(sys.argv)}")
-    state = train(cfg, a.train, a.out, device=a.device, log=log)
+    state = train(cfg, a.train, a.out, device=a.device, log=log, init_from=a.init_from)
     if state["epoch"] < state["epochs"] and not a.eval_partial:
         log(f"stopped at epoch {state['epoch']}/{state['epochs']}; rerun the same command to resume")
         return
