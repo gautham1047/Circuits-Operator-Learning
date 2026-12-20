@@ -1,32 +1,57 @@
 {
-  "best_val_rel_l2": 0.0033985150512307882,
+  "best_val_rel_l2": 0.011167661752551794,
   "test": {
+    "industry_size_dies": {
+      "n": 1000,
+      "mae_K": 0.0653904527425766,
+      "max_abs_K_mean": 0.22797079384326935,
+      "max_abs_K_worst": 1.5061111450195312,
+      "peak_err_K_mean": 0.07183101028203964,
+      "peak_err_K_p95": 0.24845066666603088,
+      "peak_err_rel_mean": 0.0016105955000966787,
+      "rel_l2_mean": 0.002501534530892968,
+      "peak_true_K_median": 33.1761474609375,
+      "n_grad": 1000,
+      "grad_peak_rel_l2_mean": 0.007624506950378418,
+      "grad_peak_rel_l2_p95": 0.019574664533138275,
+      "grad_peak_rel_l2_worst": 0.0375385582447052,
+      "grad_peak_cos_mean": 0.9999567270278931,
+      "grad_peak_cos_min": 0.9993435144424438,
+      "grad_rand_rel_l2_mean": 0.029457150027155876
+    },
     "synthetic": {
       "n": 1200,
-      "mae_K": 0.03827603533864021,
-      "max_abs_K_mean": 0.328057199716568,
-      "max_abs_K_worst": 24.49163818359375,
-      "peak_err_K_mean": 0.1659873127937317,
-      "peak_err_K_p95": 0.5892165899276733,
-      "peak_err_rel_mean": 0.0035341635812073946,
-      "rel_l2_mean": 0.00352425966411829,
-      "peak_true_K_median": 12.489751815795898
+      "mae_K": 0.032472990453243256,
+      "max_abs_K_mean": 0.20469985902309418,
+      "max_abs_K_worst": 11.326461791992188,
+      "peak_err_K_mean": 0.08238013088703156,
+      "peak_err_K_p95": 0.2995838224887848,
+      "peak_err_rel_mean": 0.002113362541422248,
+      "rel_l2_mean": 0.0031432684045284986,
+      "peak_true_K_median": 12.489751815795898,
+      "n_grad": 1200,
+      "grad_peak_rel_l2_mean": 0.00944642536342144,
+      "grad_peak_rel_l2_p95": 0.041843630373477936,
+      "grad_peak_rel_l2_worst": 0.15954303741455078,
+      "grad_peak_cos_mean": 0.9998586177825928,
+      "grad_peak_cos_min": 0.9880856871604919,
+      "grad_rand_rel_l2_mean": 0.017996517941355705
     }
   },
   "speed": [
     {
       "device": "cuda",
       "batch": 1,
-      "forward_s": 0.0036072485000113374,
-      "forward_plus_grad_s": 0.012917133060000197
+      "forward_s": 0.0030409291999967535,
+      "forward_plus_grad_s": 0.010272989260010945
     },
     {
       "device": "cuda",
       "batch": 32,
-      "forward_s": 0.0005273671687496062,
-      "forward_plus_grad_s": 0.0015957112912496996
+      "forward_s": 0.00033138866874992345,
+      "forward_plus_grad_s": 0.001044485747499948
     }
   ],
-  "epochs_trained": 96,
-  "epochs_planned": 96
+  "epochs_trained": 30,
+  "epochs_planned": 30
 }
