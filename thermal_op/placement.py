@@ -59,16 +59,51 @@ class PowerRaster(torch.nn.Module):
         e = self.edges.to(c)
         return torch.clamp(torch.minimum(hi, e[None, 1:]) - torch.maximum(lo, e[None, :-1]), min=0.0)
 
-    def forward(self, x, y, w, h, p):
-        weff = torch.clamp(w, min=self.min_w)
-        heff = torch.clamp(h, min=self.min_w)
-        dens = p / (weff * heff)                                     # W/m^2 inside the footprint
+    def _dense(self, x, y, weff, heff, dens):
         q = x.new_zeros(self.n, self.n)
         for s in range(0, len(x), self.chunk):
             sl = slice(s, s + self.chunk)
             ox = self._overlap(x[sl], weff[sl])                      # (k, n) along x
             oy = self._overlap(y[sl], heff[sl])                      # (k, n) along y
             q = q + (oy * dens[sl, None]).T @ ox                     # rows = y, cols = x
+        return q
+
+    def _sparse(self, x, y, weff, heff, dens, span):
+        """Cells at most (span - 1) bins wide: overlaps with `span` bins per axis only."""
+        n, d = self.n, self.d
+        q = x.new_zeros(n * n)
+        offs = torch.arange(span, device=x.device)
+
+        def axis(c, size):
+            lo = c - size / 2
+            i0 = torch.clamp(torch.floor(lo.detach() / d).long(), 0, n - 1)
+            idx = torch.clamp(i0[:, None] + offs, max=n - 1)
+            e0 = idx.to(c) * d
+            ov = torch.clamp(torch.minimum((c + size / 2)[:, None], e0 + d) - torch.maximum(lo[:, None], e0), min=0.0)
+            ov = ov * (i0[:, None] + offs <= n - 1)                # drop bins past the edge
+            return idx, ov
+
+        for s in range(0, len(x), self.chunk):
+            sl = slice(s, s + self.chunk)
+            ix, ox = axis(x[sl], weff[sl])
+            iy, oy = axis(y[sl], heff[sl])
+            val = (oy[:, :, None] * ox[:, None, :]) * dens[sl, None, None]
+            flat = (iy[:, :, None] * n + ix[:, None, :]).reshape(-1)
+            q = q.index_add(0, flat, val.reshape(-1))
+        return q.reshape(n, n)
+
+    def forward(self, x, y, w, h, p, span: int = 3):
+        weff = torch.clamp(w, min=self.min_w)
+        heff = torch.clamp(h, min=self.min_w)
+        dens = p / (weff * heff)                                     # W/m^2 inside the footprint
+        small = (weff <= (span - 1) * self.d) & (heff <= (span - 1) * self.d)
+        q = x.new_zeros(self.n, self.n)
+        if small.any():
+            k = small.nonzero().squeeze(1)
+            q = q + self._sparse(x[k], y[k], weff[k], heff[k], dens[k], span)
+        if (~small).any():
+            k = (~small).nonzero().squeeze(1)
+            q = q + self._dense(x[k], y[k], weff[k], heff[k], dens[k])
         return q / self.d ** 2
 
 
