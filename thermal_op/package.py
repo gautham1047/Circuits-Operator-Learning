@@ -150,6 +150,23 @@ class PackageConfig:
         return asdict(self)
 
 
+# Large dies (CPU chiplets to reticle-size GPUs): lidded packages with solder or
+# liquid-metal TIM, a spreader not much larger than the die, and cooling from a
+# big air sink down to a liquid cold plate.
+LARGE_PACKAGE = PackageConfig(
+    side_mm=(10.0, 32.0),
+    t_die_um=(300.0, 775.0),
+    k_tim=(3.0, 40.0),
+    t_tim_um=(20.0, 100.0),
+    t_spr_mm=(1.0, 4.0),
+    side_spr_over_die=(1.2, 2.5),
+    t_sink_mm=(3.0, 10.0),
+    side_sink_over_spr=(1.2, 2.0),
+    r_convec=(0.015, 0.2),
+)
+PACKAGE_PRESETS = {"default": PackageConfig(), "large": LARGE_PACKAGE}
+
+
 def _lu(rng, lo_hi):
     lo, hi = lo_hi
     return float(np.exp(rng.uniform(np.log(lo), np.log(hi))))
@@ -183,7 +200,7 @@ def _jsonable(o):
     return o
 
 
-_BLOCKS = {}
+_BLOCKS, _PATTERNS = {}, {}
 
 
 def _blocks(root):
@@ -192,6 +209,14 @@ def _blocks(root):
         from .real_maps import load_blocks
         _BLOCKS[root] = load_blocks(root)
     return _BLOCKS[root]
+
+
+def _patterns(root):
+    """Mean-1 power patterns of real blocks, for SoC logic-tile texture."""
+    if root not in _PATTERNS:
+        from .soc import block_patterns
+        _PATTERNS[root] = block_patterns(_blocks(root))
+    return _PATTERNS[root]
 
 
 def with_die_side(params: dict, side: float) -> dict:
@@ -204,20 +229,27 @@ def _package_worker(args):
     """One package: sample params, factor once, solve `maps` power maps.
     With a real-design source each map is a composed die with its own size, so
     the package is rescaled to it and factored per map."""
-    pkg_id, seed, pcfg_d, gcfg_d, maps, source = args
+    pkg_id, seed, pcfg_d, gcfg_d, maps, source, soc_d = args
     rng = np.random.default_rng(seed)
     pcfg, gcfg = PackageConfig(**pcfg_d), GeneratorConfig(**gcfg_d)
     base = sample_params(rng, pcfg)
     n = gcfg.resolution
     model, params, t_build = None, base, 0.0
-    if source is None:
+    soc = gcfg.family == "soc"
+    if soc:
+        from .soc import SocConfig, sample_soc
+        soc_cfg = SocConfig(**{**(soc_d or {}), "resolution": n})
+        patterns = _patterns(source) if source else None
+    if source is None or soc:
         t0 = time.perf_counter()
         model = StackModel(make_stack(params), params["side"], params["side"], n, n)
         t_build = time.perf_counter() - t0
     recs = []
     for j in range(maps):
         meta = {}
-        if source is None:
+        if soc:
+            q = sample_soc(rng, params["side"], soc_cfg, meta, patterns)
+        elif source is None:
             q = sample_power_map(rng, gcfg, meta)
         else:
             from .real_maps import ComposeConfig, compose_die
@@ -245,13 +277,18 @@ def _package_worker(args):
 def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *,
                           pcfg: PackageConfig | None = None, gcfg: GeneratorConfig | None = None,
                           seed: int = 0, workers: int | None = None, shard_size: int = 256,
-                          progress: bool = True, source: str | None = None) -> Path:
+                          progress: bool = True, source: str | None = None,
+                          soc: dict | None = None) -> Path:
     """n_packages * maps_per_package samples. Package i uses seed + i, so any
     sample is reproducible from (configs, seed, package, map).
 
     source=None draws synthetic power maps; a directory of dump_power.tcl
     outputs composes dies from real placed designs instead (die side then
-    comes from the composition, not from pcfg.side_mm)."""
+    comes from the composition, not from pcfg.side_mm).
+
+    gcfg.family="soc" draws industry-scale floorplans (thermal_op.soc) at the
+    package's die size; `soc` overrides SocConfig fields, and `source`, if
+    given, supplies real block patterns for logic-tile texture."""
     pcfg, gcfg = pcfg or PackageConfig(), gcfg or GeneratorConfig()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -259,7 +296,7 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
         raise FileExistsError(f"{out} already holds a dataset; pick a new directory")
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
     src = str(Path(source).resolve()) if source else None
-    jobs = [(i, seed + i, pcfg.to_dict(), gcfg.to_dict(), maps_per_package, src) for i in range(n_packages)]
+    jobs = [(i, seed + i, pcfg.to_dict(), gcfg.to_dict(), maps_per_package, src, soc) for i in range(n_packages)]
     total = n_packages * maps_per_package
 
     shards, buf, done, t0 = [], [], 0, time.perf_counter()
@@ -305,6 +342,7 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
         "param_names": list(PARAM_NAMES), "param_refs": PARAM_REFS.tolist(),
         "q_ref_w_m2": Q_REF, "dt_ref_k": DT_REF,
         "package_config": pcfg.to_dict(), "power_config": _jsonable(gcfg.to_dict()),
+        "soc_config": _jsonable(soc) if gcfg.family == "soc" else None,
         "shards": shards, "generation_seconds": time.perf_counter() - t0,
     }
     (out / "dataset.json").write_text(json.dumps(info, indent=2), encoding="utf-8")

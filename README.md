@@ -45,6 +45,8 @@ mapped back exactly. Details are in `thermal_op/package.py`.
                           HotSpot's grid model; exact adjoint gradients of peak temperature
       package.py          package problems, network tensors, data generation (default)
       real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
+      soc.py              industry-size dies (10-32 mm): GPU / CPU / accelerator / slicing floorplans
+                          with per-tile workloads
       models.py           FNO and U-Net operators (PyTorch)
       train.py            training with checkpoint/resume, kelvin metrics, speed benchmark, export
       gradients.py        exact adjoint gradients as training targets (derivative-informed loss)
@@ -63,11 +65,13 @@ mapped back exactly. Details are in `thermal_op/package.py`.
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
       train_gradient.ipynb  Colab: fine-tune on temperatures + exact gradients, before/after table
+      train_large_dies.ipynb  Colab: generate industry-size dies, fine-tune on them plus the old data
       train_operator_kaggle.ipynb  the same on Kaggle (output carried between versions)
     tests/test_solver.py  analytic, convergence, energy balance, FVM-vs-FEM and scaling checks
     tests/test_stack.py   HotSpot regression, energy balance, adjoint vs finite differences
     tests/test_package.py dataset round trip, exact power normalization, linearity
     tests/test_real_maps.py OpenROAD dump loading, power conservation, die composition
+    tests/test_soc.py     industry-size floorplans, large-die packages
 
 ## Setup (Windows, venv)
 
@@ -136,6 +140,20 @@ through a My Drive shortcut to the shared `thermal_operator` folder.
     python scripts/add_gradients.py data/pkg_64 data/pkg_test
     python scripts/train_operator.py --train data/pkg_64 --test syn=data/pkg_test --out runs/fno_grad \
         --init-from runs/fno/best.pt --grad-weight 1.0 --lr 3e-4 --epochs 30
+
+**Industry-size dies** (`notebooks/train_large_dies.ipynb`): the open designs are
+at most a few mm across, so 10 to 32 mm dies (a big GPU is about 24 x 31 mm) are
+generated as floorplans: GPU tile arrays with an L2 band and edge PHYs, server
+CPUs with core/cache tiles, accelerators with large MAC arrays, and random slicing
+floorplans. Each compute tile gets an activity (all on, partly idle, a hot cluster,
+random throttling), and the die average is 20 to 150 W/cm^2 with the hottest cell
+capped at 500 W/cm^2. `--package large` samples lidded packages with solder or
+liquid-metal TIM and cooling down to a liquid cold plate (r_convec 0.015 K/W).
+At these sizes the 64 x 64 grid (0.15 to 0.5 mm cells) is within 0.6 K of a
+128 x 128 solve at the peak, so the grid stays at 64.
+
+    python scripts/generate_data.py --out data/soc_train --n 4000 --maps-per-package 10 --family soc --package large
+    python scripts/add_gradients.py data/soc_train
 
 Locally (CPU is slow):
 

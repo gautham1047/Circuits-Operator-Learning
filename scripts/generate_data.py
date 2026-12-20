@@ -9,6 +9,9 @@ Examples (from the repo root, venv active):
     python scripts/generate_data.py --out data/pkg_64 --n 1000 --maps-per-package 8 --res 64
     python scripts/generate_data.py --out data/real_64 --n 500 --maps-per-package 4 --source data/orfs_maps
 
+Industry-size dies (8 to 32 mm GPU / CPU / accelerator floorplans, large-die packages):
+    python scripts/generate_data.py --out data/soc_64 --n 4000 --maps-per-package 10 --family soc --package large
+
 Legacy single-sheet (h-map) model:
     python scripts/generate_data.py --model sheet --out data/smoke --n 64 --res 32
     python scripts/generate_data.py --out data/v0_64 --n 5000 --res 64 --refine 4
@@ -17,13 +20,14 @@ Legacy single-sheet (h-map) model:
 
 import argparse
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from thermal_op.dataset import write_dataset  # noqa: E402
 from thermal_op.layouts import GeneratorConfig  # noqa: E402
-from thermal_op.package import PackageConfig, write_package_dataset  # noqa: E402
+from thermal_op.package import PACKAGE_PRESETS, write_package_dataset  # noqa: E402
 
 
 def main():
@@ -41,7 +45,10 @@ def main():
                     help="solver sub-cells per grid cell, per axis (4 resolves 1-cell oxide trenches to ~1%%)")
     ap.add_argument("--side-mm", type=float, nargs=2, default=None, metavar=("MIN", "MAX"),
                     help="stack only: die side range in mm, log-uniform (default 2 20)")
-    ap.add_argument("--family", default="random", choices=["random", "floorplan", "cells", "mixed"])
+    ap.add_argument("--family", default="random", choices=["random", "floorplan", "cells", "mixed", "soc"],
+                    help="soc: industry-scale floorplans (stack only; real blocks from --source texture the tiles)")
+    ap.add_argument("--package", default="default", choices=sorted(PACKAGE_PRESETS),
+                    help="stack only: package parameter ranges (large: 8-32 mm dies, lids, liquid cooling)")
     ap.add_argument("--notch-prob", type=float, default=0.0, help="chance of a non-rectangular die")
     ap.add_argument("--seed", type=int, default=0, help="first seed; sample i uses seed+i")
     ap.add_argument("--workers", type=int, default=None, help="processes (default: CPU count - 1)")
@@ -55,7 +62,9 @@ def main():
     cfg = GeneratorConfig(resolution=a.res, family=a.family, notch_prob=a.notch_prob)
     if a.model == "stack":
         print(f"Generating {a.n} packages x {a.maps_per_package} maps at {a.res}x{a.res} -> {a.out}")
-        pcfg = PackageConfig(side_mm=tuple(a.side_mm)) if a.side_mm else None
+        pcfg = PACKAGE_PRESETS[a.package]
+        if a.side_mm:
+            pcfg = replace(pcfg, side_mm=tuple(a.side_mm))
         out = write_package_dataset(a.out, a.n, a.maps_per_package, pcfg=pcfg, gcfg=cfg, seed=a.seed,
                                     workers=a.workers, shard_size=a.shard_size, source=a.source)
         print(f"Done: {out}")
