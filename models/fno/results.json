@@ -1,32 +1,39 @@
 {
-  "best_val_rel_l2": 0.0033985150512307882,
+  "best_val_rel_l2": 0.01461896300315857,
   "test": {
     "synthetic": {
       "n": 1200,
-      "mae_K": 0.03827603533864021,
-      "max_abs_K_mean": 0.328057199716568,
-      "max_abs_K_worst": 24.49163818359375,
-      "peak_err_K_mean": 0.1659873127937317,
-      "peak_err_K_p95": 0.5892165899276733,
-      "peak_err_rel_mean": 0.0035341635812073946,
-      "rel_l2_mean": 0.00352425966411829,
-      "peak_true_K_median": 12.489751815795898
+      "mae_K": 0.03934774547815323,
+      "max_abs_K_mean": 0.25516003370285034,
+      "max_abs_K_worst": 12.57427978515625,
+      "peak_err_K_mean": 0.1003323495388031,
+      "peak_err_K_p95": 0.36872655153274536,
+      "peak_err_rel_mean": 0.00267168041318655,
+      "rel_l2_mean": 0.0036816366482526064,
+      "peak_true_K_median": 12.489751815795898,
+      "n_grad": 1200,
+      "grad_peak_rel_l2_mean": 0.012544441036880016,
+      "grad_peak_rel_l2_p95": 0.05831504613161087,
+      "grad_peak_rel_l2_worst": 0.21553103625774384,
+      "grad_peak_cos_mean": 0.9997381567955017,
+      "grad_peak_cos_min": 0.9791258573532104,
+      "grad_rand_rel_l2_mean": 0.03554283455014229
     }
   },
   "speed": [
     {
       "device": "cuda",
       "batch": 1,
-      "forward_s": 0.0036072485000113374,
-      "forward_plus_grad_s": 0.012917133060000197
+      "forward_s": 0.0029592234600022494,
+      "forward_plus_grad_s": 0.009621586079992995
     },
     {
       "device": "cuda",
       "batch": 32,
-      "forward_s": 0.0005273671687496062,
-      "forward_plus_grad_s": 0.0015957112912496996
+      "forward_s": 0.0003356002787501211,
+      "forward_plus_grad_s": 0.0010504254525000077
     }
   ],
-  "epochs_trained": 96,
-  "epochs_planned": 96
+  "epochs_trained": 30,
+  "epochs_planned": 30
 }

@@ -1,353 +1,159 @@
-[08:47:04] command: scripts/train_operator.py --model fno --epochs 100 --batch 32 --max-hours 4.0 --fit-to-budget --eval-partial --init-from /content/drive/MyDrive/thermal_operator/runs/fno_test2h/best.pt --ckpt-minutes 2 --out /content/drive/MyDrive/thermal_operator/runs/fno --train /content/drive/MyDrive/thermal_operator/data/synth_train --test synthetic=/content/drive/MyDrive/thermal_operator/data/synth_test
-[08:47:04] device cuda (Tesla T4); loading data from ['/content/drive/MyDrive/thermal_operator/data/synth_train']
-[08:47:28] command: scripts/train_operator.py --model fno --epochs 100 --batch 32 --max-hours 4.0 --fit-to-budget --eval-partial --init-from /content/drive/MyDrive/thermal_operator/runs/fno_test2h/best.pt --ckpt-minutes 2 --out /content/drive/MyDrive/thermal_operator/runs/fno --train /content/drive/MyDrive/thermal_operator/data/synth_train --test synthetic=/content/drive/MyDrive/thermal_operator/data/synth_test
-[08:47:28] device cuda (Tesla T4); loading data from ['/content/drive/MyDrive/thermal_operator/data/synth_train']
-[08:48:34]   loaded 32000 samples from /content/drive/MyDrive/thermal_operator/data/synth_train in 65s
-[08:48:34] train 28800  val 3200  (data ready in 66s)
-[08:48:45] initialized weights from /content/drive/MyDrive/thermal_operator/runs/fno_test2h/best.pt (trained 2 epochs, val relL2 0.05623); optimizer starts fresh
-[08:48:45] fno: 4.73 M parameters, 900 steps/epoch, 100 epochs, budget 4.0 h
-[08:48:46] wrote /content/drive/MyDrive/thermal_operator/runs/fno/last.pt
-[08:49:46]   epoch 1 step 400/900  loss 0.0541  6.7 it/s  epoch ETA 1m15s
-[08:50:46]   epoch 1 step 807/900  loss 0.0529  6.7 it/s  epoch ETA 0m13s
-[08:51:03] fitting to the 4.0 h budget: 100 -> 99 epochs
-[08:51:04] epoch   1/99  train relL2 0.0525  val relL2 0.0499  peak err 1.640 K  MAE 0.509 K  (137s, ~3h43m left)
-[08:51:46]   epoch 2 step 279/900  loss 0.0487  6.7 it/s  epoch ETA 1m32s
-[08:52:46]   epoch 2 step 684/900  loss 0.0461  6.7 it/s  epoch ETA 0m32s
-[08:53:21] epoch   2/99  train relL2 0.0451  val relL2 0.0419  peak err 1.139 K  MAE 0.405 K  (136s, ~3h39m left)
-[08:53:46]   epoch 3 step 165/900  loss 0.0403  6.7 it/s  epoch ETA 1m49s
-[08:54:46]   epoch 3 step 570/900  loss 0.0386  6.7 it/s  epoch ETA 0m49s
-[08:55:39] epoch   3/99  train relL2 0.0368  val relL2 0.0327  peak err 1.329 K  MAE 0.326 K  (137s, ~3h38m left)
-[08:55:46]   epoch 4 step 45/900  loss 0.0326  6.6 it/s  epoch ETA 2m08s
-[08:56:46]   epoch 4 step 449/900  loss 0.0327  6.7 it/s  epoch ETA 1m07s
-[08:57:46]   epoch 4 step 852/900  loss 0.0320  6.7 it/s  epoch ETA 0m07s
-[08:57:56] epoch   4/99  train relL2 0.0320  val relL2 0.0286  peak err 0.729 K  MAE 0.259 K  (136s, ~3h35m left)
-[08:58:46]   epoch 5 step 336/900  loss 0.0315  6.7 it/s  epoch ETA 1m23s
-[08:59:47]   epoch 5 step 741/900  loss 0.0313  6.7 it/s  epoch ETA 0m23s
-[09:00:14] epoch   5/99  train relL2 0.0307  val relL2 0.0240  peak err 0.760 K  MAE 0.245 K  (136s, ~3h33m left)
-[09:00:47]   epoch 6 step 218/900  loss 0.0286  6.7 it/s  epoch ETA 1m41s
-[09:01:47]   epoch 6 step 623/900  loss 0.0285  6.7 it/s  epoch ETA 0m41s
-[09:02:31] epoch   6/99  train relL2 0.0282  val relL2 0.0303  peak err 1.212 K  MAE 0.283 K  (136s, ~3h31m left)
-[09:02:47]   epoch 7 step 105/900  loss 0.0248  6.7 it/s  epoch ETA 1m58s
-[09:03:47]   epoch 7 step 508/900  loss 0.0250  6.7 it/s  epoch ETA 0m58s
-[09:04:49] epoch   7/99  train relL2 0.0255  val relL2 0.0209  peak err 0.605 K  MAE 0.244 K  (136s, ~3h29m left)
-[09:04:49]   epoch 8 step 1/900  loss 0.0154  6.7 it/s  epoch ETA 2m13s
-[09:05:49]   epoch 8 step 404/900  loss 0.0255  6.7 it/s  epoch ETA 1m13s
-[09:06:49]   epoch 8 step 807/900  loss 0.0255  6.7 it/s  epoch ETA 0m13s
-[09:07:06] epoch   8/99  train relL2 0.0255  val relL2 0.0322  peak err 0.648 K  MAE 0.296 K  (136s, ~3h26m left)
-[09:07:49]   epoch 9 step 289/900  loss 0.0228  6.7 it/s  epoch ETA 1m31s
-[09:08:49]   epoch 9 step 693/900  loss 0.0234  6.7 it/s  epoch ETA 0m30s
-[09:09:23] epoch   9/99  train relL2 0.0235  val relL2 0.0258  peak err 0.619 K  MAE 0.227 K  (136s, ~3h24m left)
-[09:09:49]   epoch 10 step 178/900  loss 0.0251  6.7 it/s  epoch ETA 1m47s
-[09:10:50]   epoch 10 step 582/900  loss 0.0234  6.7 it/s  epoch ETA 0m47s
-[09:11:41] epoch  10/99  train relL2 0.0232  val relL2 0.0200  peak err 0.542 K  MAE 0.229 K  (137s, ~3h22m left)
-[09:11:50]   epoch 11 step 59/900  loss 0.0210  6.7 it/s  epoch ETA 2m05s
-[09:12:50]   epoch 11 step 438/900  loss 0.0212  6.4 it/s  epoch ETA 1m12s
-[09:13:50]   epoch 11 step 840/900  loss 0.0206  6.5 it/s  epoch ETA 0m09s
-[09:14:02] fitting to the 4.0 h budget: 99 -> 96 epochs
-[09:14:03] epoch  11/96  train relL2 0.0207  val relL2 0.0189  peak err 0.578 K  MAE 0.201 K  (142s, ~3h20m left)
-[09:14:50]   epoch 12 step 311/900  loss 0.0207  6.7 it/s  epoch ETA 1m28s
-[09:15:50]   epoch 12 step 715/900  loss 0.0208  6.7 it/s  epoch ETA 0m27s
-[09:16:21] epoch  12/96  train relL2 0.0206  val relL2 0.0170  peak err 0.558 K  MAE 0.169 K  (137s, ~3h11m left)
-[09:16:50]   epoch 13 step 194/900  loss 0.0204  6.7 it/s  epoch ETA 1m45s
-[09:17:50]   epoch 13 step 598/900  loss 0.0197  6.7 it/s  epoch ETA 0m45s
-[09:18:39] epoch  13/96  train relL2 0.0199  val relL2 0.0220  peak err 0.473 K  MAE 0.223 K  (137s, ~3h09m left)
-[09:18:50]   epoch 14 step 76/900  loss 0.0204  6.7 it/s  epoch ETA 2m03s
-[09:19:50]   epoch 14 step 456/900  loss 0.0186  6.4 it/s  epoch ETA 1m09s
-[09:20:50]   epoch 14 step 857/900  loss 0.0198  6.5 it/s  epoch ETA 0m06s
-[09:21:01] epoch  14/96  train relL2 0.0199  val relL2 0.0275  peak err 1.123 K  MAE 0.337 K  (142s, ~3h13m left)
-[09:21:50]   epoch 15 step 332/900  loss 0.0198  6.7 it/s  epoch ETA 1m24s
-[09:22:51]   epoch 15 step 736/900  loss 0.0192  6.7 it/s  epoch ETA 0m24s
-[09:23:18] epoch  15/96  train relL2 0.0192  val relL2 0.0230  peak err 0.765 K  MAE 0.231 K  (137s, ~3h04m left)
-[09:23:51]   epoch 16 step 216/900  loss 0.0185  6.7 it/s  epoch ETA 1m42s
-[09:24:51]   epoch 16 step 619/900  loss 0.0173  6.7 it/s  epoch ETA 0m41s
-[09:25:35] epoch  16/96  train relL2 0.0173  val relL2 0.0254  peak err 0.624 K  MAE 0.263 K  (136s, ~3h01m left)
-[09:25:51]   epoch 17 step 104/900  loss 0.0177  6.7 it/s  epoch ETA 1m58s
-[09:26:51]   epoch 17 step 507/900  loss 0.0178  6.7 it/s  epoch ETA 0m58s
-[09:27:52] epoch  17/96  train relL2 0.0179  val relL2 0.0182  peak err 0.690 K  MAE 0.192 K  (137s, ~2h59m left)
-[09:27:53]   epoch 18 step 1/900  loss 0.0211  6.8 it/s  epoch ETA 2m12s
-[09:28:53]   epoch 18 step 403/900  loss 0.0181  6.7 it/s  epoch ETA 1m14s
-[09:29:53]   epoch 18 step 806/900  loss 0.0173  6.7 it/s  epoch ETA 0m14s
-[09:30:10] epoch  18/96  train relL2 0.0174  val relL2 0.0168  peak err 0.499 K  MAE 0.163 K  (137s, ~2h57m left)
-[09:30:53]   epoch 19 step 287/900  loss 0.0167  6.7 it/s  epoch ETA 1m31s
-[09:31:53]   epoch 19 step 691/900  loss 0.0168  6.7 it/s  epoch ETA 0m31s
-[09:32:28] epoch  19/96  train relL2 0.0167  val relL2 0.0135  peak err 0.385 K  MAE 0.152 K  (136s, ~2h55m left)
-[09:32:53]   epoch 20 step 166/900  loss 0.0163  6.6 it/s  epoch ETA 1m50s
-[09:33:53]   epoch 20 step 570/900  loss 0.0154  6.7 it/s  epoch ETA 0m49s
-[09:34:45] epoch  20/96  train relL2 0.0155  val relL2 0.0189  peak err 0.478 K  MAE 0.167 K  (137s, ~2h53m left)
-[09:34:53]   epoch 21 step 54/900  loss 0.0144  6.7 it/s  epoch ETA 2m05s
-[09:35:53]   epoch 21 step 457/900  loss 0.0158  6.7 it/s  epoch ETA 1m05s
-[09:36:54]   epoch 21 step 859/900  loss 0.0161  6.7 it/s  epoch ETA 0m06s
-[09:37:02] epoch  21/96  train relL2 0.0161  val relL2 0.0157  peak err 0.464 K  MAE 0.208 K  (136s, ~2h50m left)
-[09:37:54]   epoch 22 step 344/900  loss 0.0156  6.7 it/s  epoch ETA 1m22s
-[09:38:54]   epoch 22 step 748/900  loss 0.0158  6.7 it/s  epoch ETA 0m22s
-[09:39:19] epoch  22/96  train relL2 0.0156  val relL2 0.0176  peak err 0.389 K  MAE 0.160 K  (137s, ~2h48m left)
-[09:39:54]   epoch 23 step 230/900  loss 0.0155  6.7 it/s  epoch ETA 1m39s
-[09:40:54]   epoch 23 step 634/900  loss 0.0156  6.7 it/s  epoch ETA 0m39s
-[09:41:37] epoch  23/96  train relL2 0.0154  val relL2 0.0133  peak err 0.429 K  MAE 0.142 K  (136s, ~2h45m left)
-[09:41:54]   epoch 24 step 115/900  loss 0.0145  6.7 it/s  epoch ETA 1m56s
-[09:42:54]   epoch 24 step 518/900  loss 0.0154  6.7 it/s  epoch ETA 0m56s
-[09:43:54] epoch  24/96  train relL2 0.0152  val relL2 0.0159  peak err 0.433 K  MAE 0.179 K  (137s, ~2h44m left)
-[09:43:54]   epoch 25 step 1/900  loss 0.0163  6.8 it/s  epoch ETA 2m12s
-[09:44:55]   epoch 25 step 404/900  loss 0.0146  6.7 it/s  epoch ETA 1m13s
-[09:45:55]   epoch 25 step 807/900  loss 0.0146  6.7 it/s  epoch ETA 0m13s
-[09:46:11] epoch  25/96  train relL2 0.0145  val relL2 0.0146  peak err 0.420 K  MAE 0.151 K  (136s, ~2h41m left)
-[09:46:55]   epoch 26 step 293/900  loss 0.0146  6.7 it/s  epoch ETA 1m30s
-[09:47:55]   epoch 26 step 697/900  loss 0.0156  6.7 it/s  epoch ETA 0m30s
-[09:48:29] epoch  26/96  train relL2 0.0154  val relL2 0.0129  peak err 0.317 K  MAE 0.136 K  (136s, ~2h39m left)
-[09:48:55]   epoch 27 step 176/900  loss 0.0129  6.7 it/s  epoch ETA 1m48s
-[09:49:55]   epoch 27 step 580/900  loss 0.0140  6.7 it/s  epoch ETA 0m47s
-[09:50:46] epoch  27/96  train relL2 0.0142  val relL2 0.0128  peak err 0.432 K  MAE 0.130 K  (136s, ~2h36m left)
-[09:50:55]   epoch 28 step 61/900  loss 0.0143  6.7 it/s  epoch ETA 2m04s
-[09:51:55]   epoch 28 step 463/900  loss 0.0127  6.7 it/s  epoch ETA 1m05s
-[09:52:55]   epoch 28 step 864/900  loss 0.0134  6.7 it/s  epoch ETA 0m05s
-[09:53:04] epoch  28/96  train relL2 0.0133  val relL2 0.0105  peak err 0.417 K  MAE 0.125 K  (137s, ~2h35m left)
-[09:53:55]   epoch 29 step 341/900  loss 0.0137  6.7 it/s  epoch ETA 1m23s
-[09:54:56]   epoch 29 step 745/900  loss 0.0140  6.7 it/s  epoch ETA 0m23s
-[09:55:21] epoch  29/96  train relL2 0.0136  val relL2 0.0131  peak err 0.351 K  MAE 0.131 K  (137s, ~2h32m left)
-[09:55:56]   epoch 30 step 230/900  loss 0.0136  6.7 it/s  epoch ETA 1m39s
-[09:56:56]   epoch 30 step 634/900  loss 0.0133  6.7 it/s  epoch ETA 0m39s
-[09:57:38] epoch  30/96  train relL2 0.0133  val relL2 0.0232  peak err 0.951 K  MAE 0.354 K  (137s, ~2h30m left)
-[09:57:56]   epoch 31 step 115/900  loss 0.0121  6.6 it/s  epoch ETA 1m58s
-[09:58:56]   epoch 31 step 519/900  loss 0.0132  6.7 it/s  epoch ETA 0m56s
-[09:59:56] epoch  31/96  train relL2 0.0126  val relL2 0.0119  peak err 0.445 K  MAE 0.128 K  (137s, ~2h28m left)
-[09:59:56]   epoch 32 step 1/900  loss 0.0121  6.7 it/s  epoch ETA 2m13s
-[10:00:56]   epoch 32 step 404/900  loss 0.0127  6.7 it/s  epoch ETA 1m13s
-[10:01:56]   epoch 32 step 808/900  loss 0.0124  6.7 it/s  epoch ETA 0m13s
-[10:02:13] epoch  32/96  train relL2 0.0125  val relL2 0.0158  peak err 0.443 K  MAE 0.152 K  (136s, ~2h25m left)
-[10:02:56]   epoch 33 step 293/900  loss 0.0127  6.7 it/s  epoch ETA 1m30s
-[10:03:56]   epoch 33 step 697/900  loss 0.0129  6.7 it/s  epoch ETA 0m30s
-[10:04:31] epoch  33/96  train relL2 0.0127  val relL2 0.0092  peak err 0.340 K  MAE 0.102 K  (137s, ~2h23m left)
-[10:04:57]   epoch 34 step 174/900  loss 0.0119  6.7 it/s  epoch ETA 1m48s
-[10:05:57]   epoch 34 step 577/900  loss 0.0126  6.7 it/s  epoch ETA 0m48s
-[10:06:47] epoch  34/96  train relL2 0.0121  val relL2 0.0154  peak err 0.530 K  MAE 0.189 K  (136s, ~2h20m left)
-[10:06:57]   epoch 35 step 62/900  loss 0.0133  6.7 it/s  epoch ETA 2m04s
-[10:07:57]   epoch 35 step 465/900  loss 0.0126  6.7 it/s  epoch ETA 1m04s
-[10:08:57]   epoch 35 step 864/900  loss 0.0120  6.7 it/s  epoch ETA 0m05s
-[10:09:05] epoch  35/96  train relL2 0.0120  val relL2 0.0135  peak err 0.371 K  MAE 0.147 K  (137s, ~2h19m left)
-[10:09:57]   epoch 36 step 345/900  loss 0.0108  6.7 it/s  epoch ETA 1m22s
-[10:10:57]   epoch 36 step 749/900  loss 0.0109  6.7 it/s  epoch ETA 0m22s
-[10:11:22] epoch  36/96  train relL2 0.0109  val relL2 0.0107  peak err 0.317 K  MAE 0.131 K  (136s, ~2h16m left)
-[10:11:57]   epoch 37 step 234/900  loss 0.0120  6.7 it/s  epoch ETA 1m39s
-[10:12:57]   epoch 37 step 638/900  loss 0.0116  6.7 it/s  epoch ETA 0m39s
-[10:13:40] epoch  37/96  train relL2 0.0116  val relL2 0.0079  peak err 0.281 K  MAE 0.087 K  (136s, ~2h14m left)
-[10:13:57]   epoch 38 step 112/900  loss 0.0117  6.6 it/s  epoch ETA 1m59s
-[10:14:57]   epoch 38 step 515/900  loss 0.0112  6.7 it/s  epoch ETA 0m57s
-[10:15:57] epoch  38/96  train relL2 0.0111  val relL2 0.0102  peak err 0.333 K  MAE 0.103 K  (137s, ~2h12m left)
-[10:15:57]   epoch 39 step 1/900  loss 0.0103  6.7 it/s  epoch ETA 2m13s
-[10:16:57]   epoch 39 step 404/900  loss 0.0107  6.7 it/s  epoch ETA 1m13s
-[10:17:58]   epoch 39 step 808/900  loss 0.0107  6.7 it/s  epoch ETA 0m13s
-[10:18:15] epoch  39/96  train relL2 0.0107  val relL2 0.0092  peak err 0.294 K  MAE 0.095 K  (137s, ~2h10m left)
-[10:18:58]   epoch 40 step 293/900  loss 0.0106  6.7 it/s  epoch ETA 1m30s
-[10:19:58]   epoch 40 step 697/900  loss 0.0106  6.7 it/s  epoch ETA 0m30s
-[10:20:32] epoch  40/96  train relL2 0.0107  val relL2 0.0097  peak err 0.344 K  MAE 0.128 K  (137s, ~2h07m left)
-[10:20:59]   epoch 41 step 181/900  loss 0.0090  6.7 it/s  epoch ETA 1m47s
-[10:21:59]   epoch 41 step 584/900  loss 0.0102  6.7 it/s  epoch ETA 0m47s
-[10:22:49] epoch  41/96  train relL2 0.0101  val relL2 0.0084  peak err 0.262 K  MAE 0.086 K  (137s, ~2h05m left)
-[10:22:59]   epoch 42 step 66/900  loss 0.0090  6.7 it/s  epoch ETA 2m04s
-[10:23:59]   epoch 42 step 469/900  loss 0.0100  6.7 it/s  epoch ETA 1m04s
-[10:24:59]   epoch 42 step 870/900  loss 0.0096  6.7 it/s  epoch ETA 0m04s
-[10:25:06] epoch  42/96  train relL2 0.0096  val relL2 0.0110  peak err 0.472 K  MAE 0.105 K  (137s, ~2h02m left)
-[10:25:59]   epoch 43 step 353/900  loss 0.0096  6.7 it/s  epoch ETA 1m21s
-[10:26:59]   epoch 43 step 757/900  loss 0.0098  6.7 it/s  epoch ETA 0m21s
-[10:27:23] epoch  43/96  train relL2 0.0098  val relL2 0.0114  peak err 0.292 K  MAE 0.122 K  (136s, ~2h00m left)
-[10:27:59]   epoch 44 step 240/900  loss 0.0095  6.7 it/s  epoch ETA 1m38s
-[10:28:59]   epoch 44 step 644/900  loss 0.0095  6.7 it/s  epoch ETA 0m38s
-[10:29:41] epoch  44/96  train relL2 0.0094  val relL2 0.0098  peak err 0.438 K  MAE 0.108 K  (137s, ~1h58m left)
-[10:29:59]   epoch 45 step 124/900  loss 0.0092  6.7 it/s  epoch ETA 1m56s
-[10:30:59]   epoch 45 step 528/900  loss 0.0089  6.7 it/s  epoch ETA 0m55s
-[10:31:58] epoch  45/96  train relL2 0.0091  val relL2 0.0199  peak err 0.552 K  MAE 0.216 K  (136s, ~1h55m left)
-[10:31:59]   epoch 46 step 11/900  loss 0.0132  6.7 it/s  epoch ETA 2m12s
-[10:33:00]   epoch 46 step 415/900  loss 0.0089  6.7 it/s  epoch ETA 1m12s
-[10:34:00]   epoch 46 step 816/900  loss 0.0090  6.7 it/s  epoch ETA 0m12s
-[10:34:15] epoch  46/96  train relL2 0.0092  val relL2 0.0137  peak err 0.384 K  MAE 0.177 K  (136s, ~1h53m left)
-[10:35:00]   epoch 47 step 300/900  loss 0.0087  6.7 it/s  epoch ETA 1m29s
-[10:36:00]   epoch 47 step 704/900  loss 0.0086  6.7 it/s  epoch ETA 0m29s
-[10:36:32] epoch  47/96  train relL2 0.0089  val relL2 0.0082  peak err 0.284 K  MAE 0.083 K  (137s, ~1h51m left)
-[10:37:00]   epoch 48 step 185/900  loss 0.0083  6.7 it/s  epoch ETA 1m46s
-[10:38:00]   epoch 48 step 589/900  loss 0.0086  6.7 it/s  epoch ETA 0m46s
-[10:38:50] epoch  48/96  train relL2 0.0087  val relL2 0.0071  peak err 0.275 K  MAE 0.073 K  (136s, ~1h49m left)
-[10:39:00]   epoch 49 step 68/900  loss 0.0078  6.7 it/s  epoch ETA 2m03s
-[10:40:00]   epoch 49 step 470/900  loss 0.0084  6.7 it/s  epoch ETA 1m04s
-[10:41:00]   epoch 49 step 872/900  loss 0.0084  6.7 it/s  epoch ETA 0m04s
-[10:41:08] epoch  49/96  train relL2 0.0084  val relL2 0.0066  peak err 0.261 K  MAE 0.076 K  (137s, ~1h46m left)
-[10:42:00]   epoch 50 step 352/900  loss 0.0080  6.7 it/s  epoch ETA 1m21s
-[10:43:00]   epoch 50 step 756/900  loss 0.0082  6.7 it/s  epoch ETA 0m21s
-[10:43:25] epoch  50/96  train relL2 0.0081  val relL2 0.0082  peak err 0.265 K  MAE 0.082 K  (137s, ~1h44m left)
-[10:44:00]   epoch 51 step 240/900  loss 0.0076  6.7 it/s  epoch ETA 1m38s
-[10:45:01]   epoch 51 step 644/900  loss 0.0076  6.7 it/s  epoch ETA 0m38s
-[10:45:42] epoch  51/96  train relL2 0.0077  val relL2 0.0087  peak err 0.260 K  MAE 0.091 K  (137s, ~1h42m left)
-[10:46:01]   epoch 52 step 125/900  loss 0.0077  6.6 it/s  epoch ETA 1m56s
-[10:47:01]   epoch 52 step 529/900  loss 0.0076  6.7 it/s  epoch ETA 0m55s
-[10:47:59] epoch  52/96  train relL2 0.0078  val relL2 0.0083  peak err 0.341 K  MAE 0.083 K  (137s, ~1h40m left)
-[10:48:01]   epoch 53 step 14/900  loss 0.0108  6.7 it/s  epoch ETA 2m11s
-[10:49:01]   epoch 53 step 417/900  loss 0.0079  6.7 it/s  epoch ETA 1m11s
-[10:50:01]   epoch 53 step 819/900  loss 0.0081  6.7 it/s  epoch ETA 0m12s
-[10:50:16] epoch  53/96  train relL2 0.0081  val relL2 0.0071  peak err 0.233 K  MAE 0.075 K  (137s, ~1h37m left)
-[10:51:01]   epoch 54 step 300/900  loss 0.0079  6.7 it/s  epoch ETA 1m29s
-[10:52:01]   epoch 54 step 704/900  loss 0.0078  6.7 it/s  epoch ETA 0m29s
-[10:52:33] epoch  54/96  train relL2 0.0077  val relL2 0.0076  peak err 0.317 K  MAE 0.086 K  (137s, ~1h35m left)
-[10:53:01]   epoch 55 step 189/900  loss 0.0070  6.7 it/s  epoch ETA 1m45s
-[10:54:01]   epoch 55 step 593/900  loss 0.0068  6.7 it/s  epoch ETA 0m45s
-[10:54:51] epoch  55/96  train relL2 0.0069  val relL2 0.0063  peak err 0.241 K  MAE 0.067 K  (137s, ~1h33m left)
-[10:55:02]   epoch 56 step 71/900  loss 0.0070  6.7 it/s  epoch ETA 2m03s
-[10:56:02]   epoch 56 step 459/900  loss 0.0069  6.5 it/s  epoch ETA 1m07s
-[10:57:02]   epoch 56 step 861/900  loss 0.0070  6.6 it/s  epoch ETA 0m05s
-[10:57:10] epoch  56/96  train relL2 0.0070  val relL2 0.0066  peak err 0.256 K  MAE 0.069 K  (139s, ~1h32m left)
-[10:58:02]   epoch 57 step 346/900  loss 0.0069  6.7 it/s  epoch ETA 1m22s
-[10:59:02]   epoch 57 step 750/900  loss 0.0066  6.7 it/s  epoch ETA 0m22s
-[10:59:27] epoch  57/96  train relL2 0.0066  val relL2 0.0071  peak err 0.304 K  MAE 0.072 K  (136s, ~1h28m left)
-[11:00:02]   epoch 58 step 234/900  loss 0.0064  6.7 it/s  epoch ETA 1m39s
-[11:01:02]   epoch 58 step 638/900  loss 0.0066  6.7 it/s  epoch ETA 0m39s
-[11:01:44] epoch  58/96  train relL2 0.0067  val relL2 0.0069  peak err 0.217 K  MAE 0.078 K  (136s, ~1h26m left)
-[11:02:02]   epoch 59 step 122/900  loss 0.0063  6.7 it/s  epoch ETA 1m55s
-[11:03:02]   epoch 59 step 526/900  loss 0.0065  6.7 it/s  epoch ETA 0m55s
-[11:04:01] epoch  59/96  train relL2 0.0065  val relL2 0.0068  peak err 0.240 K  MAE 0.072 K  (136s, ~1h24m left)
-[11:04:02]   epoch 60 step 11/900  loss 0.0058  6.7 it/s  epoch ETA 2m12s
-[11:05:02]   epoch 60 step 414/900  loss 0.0063  6.7 it/s  epoch ETA 1m12s
-[11:06:02]   epoch 60 step 815/900  loss 0.0062  6.7 it/s  epoch ETA 0m12s
-[11:06:19] epoch  60/96  train relL2 0.0062  val relL2 0.0080  peak err 0.301 K  MAE 0.099 K  (137s, ~1h22m left)
-[11:07:02]   epoch 61 step 293/900  loss 0.0063  6.7 it/s  epoch ETA 1m30s
-[11:08:03]   epoch 61 step 697/900  loss 0.0060  6.7 it/s  epoch ETA 0m30s
-[11:08:36] epoch  61/96  train relL2 0.0061  val relL2 0.0061  peak err 0.245 K  MAE 0.073 K  (137s, ~1h19m left)
-[11:09:03]   epoch 62 step 176/900  loss 0.0061  6.7 it/s  epoch ETA 1m48s
-[11:10:03]   epoch 62 step 580/900  loss 0.0058  6.7 it/s  epoch ETA 0m47s
-[11:10:54] epoch  62/96  train relL2 0.0057  val relL2 0.0063  peak err 0.193 K  MAE 0.058 K  (137s, ~1h17m left)
-[11:11:03]   epoch 63 step 60/900  loss 0.0060  6.7 it/s  epoch ETA 2m04s
-[11:12:03]   epoch 63 step 462/900  loss 0.0057  6.7 it/s  epoch ETA 1m05s
-[11:13:03]   epoch 63 step 864/900  loss 0.0058  6.7 it/s  epoch ETA 0m05s
-[11:13:12] epoch  63/96  train relL2 0.0058  val relL2 0.0056  peak err 0.200 K  MAE 0.057 K  (137s, ~1h15m left)
-[11:14:03]   epoch 64 step 345/900  loss 0.0054  6.7 it/s  epoch ETA 1m22s
-[11:15:03]   epoch 64 step 749/900  loss 0.0053  6.7 it/s  epoch ETA 0m22s
-[11:15:29] epoch  64/96  train relL2 0.0054  val relL2 0.0065  peak err 0.220 K  MAE 0.077 K  (136s, ~1h12m left)
-[11:16:03]   epoch 65 step 231/900  loss 0.0053  6.7 it/s  epoch ETA 1m39s
-[11:17:03]   epoch 65 step 635/900  loss 0.0053  6.7 it/s  epoch ETA 0m39s
-[11:17:46] epoch  65/96  train relL2 0.0052  val relL2 0.0059  peak err 0.206 K  MAE 0.067 K  (137s, ~1h10m left)
-[11:18:04]   epoch 66 step 117/900  loss 0.0053  6.7 it/s  epoch ETA 1m57s
-[11:19:04]   epoch 66 step 521/900  loss 0.0054  6.7 it/s  epoch ETA 0m56s
-[11:20:03] epoch  66/96  train relL2 0.0053  val relL2 0.0057  peak err 0.195 K  MAE 0.056 K  (136s, ~1h08m left)
-[11:20:04]   epoch 67 step 4/900  loss 0.0054  6.7 it/s  epoch ETA 2m14s
-[11:21:04]   epoch 67 step 407/900  loss 0.0051  6.7 it/s  epoch ETA 1m13s
-[11:22:04]   epoch 67 step 808/900  loss 0.0051  6.7 it/s  epoch ETA 0m13s
-[11:22:22] epoch  67/96  train relL2 0.0051  val relL2 0.0051  peak err 0.195 K  MAE 0.053 K  (137s, ~1h06m left)
-[11:23:04]   epoch 68 step 283/900  loss 0.0049  6.7 it/s  epoch ETA 1m32s
-[11:24:04]   epoch 68 step 687/900  loss 0.0049  6.7 it/s  epoch ETA 0m31s
-[11:24:39] epoch  68/96  train relL2 0.0049  val relL2 0.0059  peak err 0.178 K  MAE 0.064 K  (137s, ~1h03m left)
-[11:25:04]   epoch 69 step 169/900  loss 0.0050  6.7 it/s  epoch ETA 1m48s
-[11:26:04]   epoch 69 step 573/900  loss 0.0049  6.7 it/s  epoch ETA 0m48s
-[11:26:57] epoch  69/96  train relL2 0.0049  val relL2 0.0050  peak err 0.170 K  MAE 0.053 K  (136s, ~1h01m left)
-[11:27:04]   epoch 70 step 52/900  loss 0.0049  6.7 it/s  epoch ETA 2m06s
-[11:28:04]   epoch 70 step 454/900  loss 0.0048  6.7 it/s  epoch ETA 1m06s
-[11:29:04]   epoch 70 step 856/900  loss 0.0047  6.7 it/s  epoch ETA 0m06s
-[11:29:14] epoch  70/96  train relL2 0.0047  val relL2 0.0050  peak err 0.200 K  MAE 0.056 K  (137s, ~59m09s left)
-[11:30:05]   epoch 71 step 338/900  loss 0.0047  6.7 it/s  epoch ETA 1m23s
-[11:31:05]   epoch 71 step 742/900  loss 0.0047  6.7 it/s  epoch ETA 0m23s
-[11:31:32] epoch  71/96  train relL2 0.0046  val relL2 0.0045  peak err 0.180 K  MAE 0.053 K  (137s, ~56m55s left)
-[11:32:05]   epoch 72 step 214/900  loss 0.0045  6.6 it/s  epoch ETA 1m43s
-[11:33:05]   epoch 72 step 618/900  loss 0.0045  6.7 it/s  epoch ETA 0m42s
-[11:33:50] epoch  72/96  train relL2 0.0045  val relL2 0.0041  peak err 0.177 K  MAE 0.045 K  (137s, ~54m39s left)
-[11:34:05]   epoch 73 step 98/900  loss 0.0046  6.7 it/s  epoch ETA 1m59s
-[11:35:05]   epoch 73 step 500/900  loss 0.0046  6.7 it/s  epoch ETA 0m59s
-[11:36:08] epoch  73/96  train relL2 0.0045  val relL2 0.0045  peak err 0.164 K  MAE 0.044 K  (137s, ~52m21s left)
-[11:36:08]   epoch 74 step 1/900  loss 0.0041  6.0 it/s  epoch ETA 2m28s
-[11:37:08]   epoch 74 step 404/900  loss 0.0042  6.7 it/s  epoch ETA 1m13s
-[11:38:08]   epoch 74 step 807/900  loss 0.0042  6.7 it/s  epoch ETA 0m13s
-[11:38:25] epoch  74/96  train relL2 0.0042  val relL2 0.0042  peak err 0.184 K  MAE 0.045 K  (137s, ~50m04s left)
-[11:39:08]   epoch 75 step 291/900  loss 0.0040  6.7 it/s  epoch ETA 1m30s
-[11:40:08]   epoch 75 step 695/900  loss 0.0041  6.7 it/s  epoch ETA 0m30s
-[11:40:41] epoch  75/96  train relL2 0.0041  val relL2 0.0048  peak err 0.170 K  MAE 0.046 K  (136s, ~47m43s left)
-[11:41:08]   epoch 76 step 180/900  loss 0.0041  6.7 it/s  epoch ETA 1m47s
-[11:42:08]   epoch 76 step 584/900  loss 0.0041  6.7 it/s  epoch ETA 0m47s
-[11:42:58] epoch  76/96  train relL2 0.0041  val relL2 0.0041  peak err 0.168 K  MAE 0.046 K  (136s, ~45m28s left)
-[11:43:09]   epoch 77 step 69/900  loss 0.0041  6.7 it/s  epoch ETA 2m03s
-[11:44:09]   epoch 77 step 472/900  loss 0.0040  6.7 it/s  epoch ETA 1m03s
-[11:45:09]   epoch 77 step 874/900  loss 0.0040  6.7 it/s  epoch ETA 0m03s
-[11:45:16] epoch  77/96  train relL2 0.0040  val relL2 0.0040  peak err 0.158 K  MAE 0.043 K  (136s, ~43m11s left)
-[11:46:09]   epoch 78 step 352/900  loss 0.0039  6.7 it/s  epoch ETA 1m21s
-[11:47:09]   epoch 78 step 756/900  loss 0.0039  6.7 it/s  epoch ETA 0m21s
-[11:47:34] epoch  78/96  train relL2 0.0039  val relL2 0.0038  peak err 0.163 K  MAE 0.042 K  (137s, ~41m01s left)
-[11:48:09]   epoch 79 step 231/900  loss 0.0038  6.7 it/s  epoch ETA 1m40s
-[11:49:09]   epoch 79 step 635/900  loss 0.0037  6.7 it/s  epoch ETA 0m39s
-[11:49:52] epoch  79/96  train relL2 0.0037  val relL2 0.0041  peak err 0.196 K  MAE 0.044 K  (137s, ~38m50s left)
-[11:50:09]   epoch 80 step 117/900  loss 0.0037  6.7 it/s  epoch ETA 1m56s
-[11:51:09]   epoch 80 step 521/900  loss 0.0037  6.7 it/s  epoch ETA 0m56s
-[11:52:08] epoch  80/96  train relL2 0.0037  val relL2 0.0041  peak err 0.167 K  MAE 0.042 K  (136s, ~36m18s left)
-[11:52:09]   epoch 81 step 6/900  loss 0.0040  6.7 it/s  epoch ETA 2m13s
-[11:53:09]   epoch 81 step 410/900  loss 0.0037  6.7 it/s  epoch ETA 1m12s
-[11:54:09]   epoch 81 step 813/900  loss 0.0037  6.7 it/s  epoch ETA 0m12s
-[11:54:25] epoch  81/96  train relL2 0.0037  val relL2 0.0039  peak err 0.174 K  MAE 0.041 K  (136s, ~33m58s left)
-[11:55:10]   epoch 82 step 302/900  loss 0.0037  6.7 it/s  epoch ETA 1m28s
-[11:56:10]   epoch 82 step 707/900  loss 0.0036  6.7 it/s  epoch ETA 0m28s
-[11:56:42] epoch  82/96  train relL2 0.0036  val relL2 0.0038  peak err 0.155 K  MAE 0.041 K  (136s, ~31m39s left)
-[11:57:10]   epoch 83 step 188/900  loss 0.0036  6.7 it/s  epoch ETA 1m45s
-[11:58:10]   epoch 83 step 593/900  loss 0.0036  6.7 it/s  epoch ETA 0m45s
-[11:58:58] epoch  83/96  train relL2 0.0036  val relL2 0.0041  peak err 0.163 K  MAE 0.045 K  (136s, ~29m26s left)
-[11:59:10]   epoch 84 step 81/900  loss 0.0035  6.7 it/s  epoch ETA 2m01s
-[12:00:10]   epoch 84 step 473/900  loss 0.0034  6.6 it/s  epoch ETA 1m05s
-[12:01:10]   epoch 84 step 876/900  loss 0.0035  6.6 it/s  epoch ETA 0m03s
-[12:01:18] epoch  84/96  train relL2 0.0035  val relL2 0.0040  peak err 0.157 K  MAE 0.042 K  (140s, ~27m57s left)
-[12:02:10]   epoch 85 step 351/900  loss 0.0035  6.7 it/s  epoch ETA 1m21s
-[12:03:10]   epoch 85 step 756/900  loss 0.0034  6.7 it/s  epoch ETA 0m21s
-[12:03:35] epoch  85/96  train relL2 0.0034  val relL2 0.0037  peak err 0.154 K  MAE 0.039 K  (136s, ~24m52s left)
-[12:04:10]   epoch 86 step 238/900  loss 0.0034  6.7 it/s  epoch ETA 1m38s
-[12:05:10]   epoch 86 step 643/900  loss 0.0034  6.7 it/s  epoch ETA 0m38s
-[12:05:52] epoch  86/96  train relL2 0.0034  val relL2 0.0036  peak err 0.154 K  MAE 0.039 K  (136s, ~22m38s left)
-[12:06:10]   epoch 87 step 124/900  loss 0.0033  6.7 it/s  epoch ETA 1m55s
-[12:07:10]   epoch 87 step 526/900  loss 0.0033  6.7 it/s  epoch ETA 0m55s
-[12:08:09] epoch  87/96  train relL2 0.0033  val relL2 0.0035  peak err 0.149 K  MAE 0.038 K  (136s, ~20m26s left)
-[12:08:10]   epoch 88 step 8/900  loss 0.0033  6.8 it/s  epoch ETA 2m12s
-[12:09:10]   epoch 88 step 413/900  loss 0.0033  6.7 it/s  epoch ETA 1m12s
-[12:10:10]   epoch 88 step 816/900  loss 0.0033  6.7 it/s  epoch ETA 0m12s
-[12:10:26] epoch  88/96  train relL2 0.0033  val relL2 0.0035  peak err 0.155 K  MAE 0.037 K  (136s, ~18m06s left)
-[12:11:10]   epoch 89 step 302/900  loss 0.0033  6.7 it/s  epoch ETA 1m28s
-[12:12:10]   epoch 89 step 707/900  loss 0.0033  6.7 it/s  epoch ETA 0m28s
-[12:12:42] epoch  89/96  train relL2 0.0033  val relL2 0.0035  peak err 0.150 K  MAE 0.037 K  (136s, ~15m52s left)
-[12:13:11]   epoch 90 step 190/900  loss 0.0033  6.7 it/s  epoch ETA 1m45s
-[12:14:11]   epoch 90 step 595/900  loss 0.0033  6.7 it/s  epoch ETA 0m45s
-[12:14:59] epoch  90/96  train relL2 0.0033  val relL2 0.0035  peak err 0.152 K  MAE 0.037 K  (136s, ~13m35s left)
-[12:15:11]   epoch 91 step 78/900  loss 0.0032  6.8 it/s  epoch ETA 2m01s
-[12:16:11]   epoch 91 step 470/900  loss 0.0032  6.6 it/s  epoch ETA 1m05s
-[12:17:11]   epoch 91 step 872/900  loss 0.0032  6.6 it/s  epoch ETA 0m04s
-[12:17:20] epoch  91/96  train relL2 0.0032  val relL2 0.0036  peak err 0.150 K  MAE 0.039 K  (140s, ~11m40s left)
-[12:18:11]   epoch 92 step 345/900  loss 0.0032  6.7 it/s  epoch ETA 1m22s
-[12:19:11]   epoch 92 step 749/900  loss 0.0032  6.7 it/s  epoch ETA 0m22s
-[12:19:37] epoch  92/96  train relL2 0.0032  val relL2 0.0034  peak err 0.150 K  MAE 0.037 K  (137s, ~9m06s left)
-[12:20:11]   epoch 93 step 227/900  loss 0.0032  6.7 it/s  epoch ETA 1m40s
-[12:21:11]   epoch 93 step 631/900  loss 0.0032  6.7 it/s  epoch ETA 0m40s
-[12:21:54] epoch  93/96  train relL2 0.0032  val relL2 0.0034  peak err 0.151 K  MAE 0.037 K  (137s, ~6m50s left)
-[12:22:11]   epoch 94 step 112/900  loss 0.0032  6.6 it/s  epoch ETA 1m58s
-[12:23:11]   epoch 94 step 515/900  loss 0.0032  6.7 it/s  epoch ETA 0m57s
-[12:24:12] epoch  94/96  train relL2 0.0032  val relL2 0.0034  peak err 0.150 K  MAE 0.036 K  (136s, ~4m32s left)
-[12:24:12]   epoch 95 step 1/900  loss 0.0032  6.6 it/s  epoch ETA 2m15s
-[12:25:12]   epoch 95 step 404/900  loss 0.0032  6.7 it/s  epoch ETA 1m13s
-[12:26:13]   epoch 95 step 809/900  loss 0.0032  6.7 it/s  epoch ETA 0m13s
-[12:26:28] epoch  95/96  train relL2 0.0032  val relL2 0.0035  peak err 0.151 K  MAE 0.037 K  (136s, ~2m15s left)
-[12:27:13]   epoch 96 step 298/900  loss 0.0032  6.7 it/s  epoch ETA 1m29s
-[12:28:13]   epoch 96 step 703/900  loss 0.0032  6.7 it/s  epoch ETA 0m29s
-[12:28:46] epoch  96/96  train relL2 0.0032  val relL2 0.0034  peak err 0.150 K  MAE 0.037 K  (136s, ~0m00s left)
-[12:28:46] evaluating best.pt on the test sets
-[12:28:55] synthetic {
+[07:56:48] command: scripts/train_operator.py --model fno --epochs 30 --batch 32 --lr 0.0003 --grad-weight 1.0 --max-hours 6.0 --fit-to-budget --eval-partial --init-from /content/drive/MyDrive/thermal_operator/runs/fno/best.pt --ckpt-minutes 2 --out /content/drive/MyDrive/thermal_operator/runs/fno_grad --train /content/data/synth_train --test synthetic=/content/data/synth_test
+[07:56:48] device cuda (NVIDIA L4); loading data from ['/content/data/synth_train']
+[07:57:04]   loaded 32000 samples from /content/data/synth_train in 15s
+[07:57:04] train 28800  val 3200  (data ready in 16s)
+[07:57:14] initialized weights from /content/drive/MyDrive/thermal_operator/runs/fno/best.pt (trained 94 epochs, val relL2 0.003399); optimizer starts fresh
+[07:57:14] fno: 4.73 M parameters, 900 steps/epoch, 30 epochs, budget 6.0 h
+[07:57:14] derivative-informed loss: weight 1.0, beta 2.0 /K
+[07:57:14] wrote /content/drive/MyDrive/thermal_operator/runs/fno_grad/last.pt
+[07:58:14]   epoch 1 step 308/900  loss 0.0038  grad relL2 0.0598  5.1 it/s  epoch ETA 1m55s
+[07:59:15]   epoch 1 step 623/900  loss 0.0042  grad relL2 0.0532  5.2 it/s  epoch ETA 0m53s
+[08:00:12] epoch   1/30  train relL2 0.0046  val relL2 0.0057  peak err 0.179 K  MAE 0.064 K  grad relL2 0.0264 (cos 0.9992)  (177s, ~1h25m left)
+[08:00:15]   epoch 2 step 16/900  loss 0.0060  grad relL2 0.0399  5.5 it/s  epoch ETA 2m41s
+[08:01:15]   epoch 2 step 331/900  loss 0.0066  grad relL2 0.0360  5.2 it/s  epoch ETA 1m48s
+[08:02:15]   epoch 2 step 645/900  loss 0.0067  grad relL2 0.0348  5.2 it/s  epoch ETA 0m48s
+[08:03:08] epoch   2/30  train relL2 0.0068  val relL2 0.0081  peak err 0.257 K  MAE 0.111 K  grad relL2 0.0217 (cos 0.9995)  (176s, ~1h21m left)
+[08:03:15]   epoch 3 step 38/900  loss 0.0066  grad relL2 0.0307  5.3 it/s  epoch ETA 2m42s
+[08:04:15]   epoch 3 step 352/900  loss 0.0067  grad relL2 0.0313  5.2 it/s  epoch ETA 1m44s
+[08:05:15]   epoch 3 step 665/900  loss 0.0066  grad relL2 0.0312  5.2 it/s  epoch ETA 0m44s
+[08:06:04] epoch   3/30  train relL2 0.0066  val relL2 0.0066  peak err 0.179 K  MAE 0.066 K  grad relL2 0.0188 (cos 0.9996)  (176s, ~1h19m left)
+[08:06:15]   epoch 4 step 59/900  loss 0.0067  grad relL2 0.0301  5.3 it/s  epoch ETA 2m38s
+[08:07:16]   epoch 4 step 364/900  loss 0.0064  grad relL2 0.0297  5.1 it/s  epoch ETA 1m45s
+[08:08:16]   epoch 4 step 678/900  loss 0.0063  grad relL2 0.0295  5.2 it/s  epoch ETA 0m43s
+[08:09:04] epoch   4/30  train relL2 0.0063  val relL2 0.0072  peak err 0.230 K  MAE 0.065 K  grad relL2 0.0188 (cos 0.9997)  (179s, ~1h17m left)
+[08:09:16]   epoch 5 step 64/900  loss 0.0060  grad relL2 0.0282  5.3 it/s  epoch ETA 2m38s
+[08:10:16]   epoch 5 step 371/900  loss 0.0065  grad relL2 0.0287  5.1 it/s  epoch ETA 1m43s
+[08:11:16]   epoch 5 step 685/900  loss 0.0064  grad relL2 0.0285  5.2 it/s  epoch ETA 0m41s
+[08:12:02] epoch   5/30  train relL2 0.0065  val relL2 0.0069  peak err 0.162 K  MAE 0.063 K  grad relL2 0.0176 (cos 0.9997)  (178s, ~1h14m left)
+[08:12:16]   epoch 6 step 73/900  loss 0.0067  grad relL2 0.0276  5.3 it/s  epoch ETA 2m36s
+[08:13:16]   epoch 6 step 388/900  loss 0.0068  grad relL2 0.0281  5.2 it/s  epoch ETA 1m37s
+[08:14:16]   epoch 6 step 701/900  loss 0.0065  grad relL2 0.0276  5.2 it/s  epoch ETA 0m38s
+[08:14:58] epoch   6/30  train relL2 0.0064  val relL2 0.0058  peak err 0.151 K  MAE 0.064 K  grad relL2 0.0156 (cos 0.9997)  (176s, ~1h10m left)
+[08:15:16]   epoch 7 step 95/900  loss 0.0062  grad relL2 0.0276  5.3 it/s  epoch ETA 2m32s
+[08:16:16]   epoch 7 step 406/900  loss 0.0063  grad relL2 0.0277  5.2 it/s  epoch ETA 1m34s
+[08:17:17]   epoch 7 step 721/900  loss 0.0063  grad relL2 0.0274  5.2 it/s  epoch ETA 0m34s
+[08:17:55] epoch   7/30  train relL2 0.0063  val relL2 0.0056  peak err 0.164 K  MAE 0.057 K  grad relL2 0.0154 (cos 0.9997)  (176s, ~1h07m left)
+[08:18:17]   epoch 8 step 116/900  loss 0.0058  grad relL2 0.0267  5.3 it/s  epoch ETA 2m28s
+[08:19:17]   epoch 8 step 432/900  loss 0.0060  grad relL2 0.0265  5.3 it/s  epoch ETA 1m28s
+[08:20:17]   epoch 8 step 747/900  loss 0.0060  grad relL2 0.0267  5.3 it/s  epoch ETA 0m29s
+[08:20:50] epoch   8/30  train relL2 0.0060  val relL2 0.0054  peak err 0.150 K  MAE 0.056 K  grad relL2 0.0146 (cos 0.9997)  (175s, ~1h04m left)
+[08:21:17]   epoch 9 step 142/900  loss 0.0059  grad relL2 0.0271  5.3 it/s  epoch ETA 2m23s
+[08:22:17]   epoch 9 step 457/900  loss 0.0060  grad relL2 0.0267  5.3 it/s  epoch ETA 1m24s
+[08:23:17]   epoch 9 step 771/900  loss 0.0059  grad relL2 0.0263  5.2 it/s  epoch ETA 0m24s
+[08:23:46] epoch   9/30  train relL2 0.0058  val relL2 0.0057  peak err 0.138 K  MAE 0.065 K  grad relL2 0.0142 (cos 0.9998)  (175s, ~1h01m left)
+[08:24:17]   epoch 10 step 165/900  loss 0.0062  grad relL2 0.0259  5.3 it/s  epoch ETA 2m19s
+[08:25:18]   epoch 10 step 480/900  loss 0.0058  grad relL2 0.0257  5.2 it/s  epoch ETA 1m20s
+[08:26:18]   epoch 10 step 794/900  loss 0.0060  grad relL2 0.0258  5.2 it/s  epoch ETA 0m20s
+[08:26:42] epoch  10/30  train relL2 0.0059  val relL2 0.0057  peak err 0.190 K  MAE 0.060 K  grad relL2 0.0148 (cos 0.9998)  (176s, ~58m30s left)
+[08:27:18]   epoch 11 step 189/900  loss 0.0058  grad relL2 0.0259  5.3 it/s  epoch ETA 2m15s
+[08:28:18]   epoch 11 step 504/900  loss 0.0057  grad relL2 0.0257  5.2 it/s  epoch ETA 1m15s
+[08:29:18]   epoch 11 step 818/900  loss 0.0056  grad relL2 0.0254  5.2 it/s  epoch ETA 0m15s
+[08:29:38] epoch  11/30  train relL2 0.0056  val relL2 0.0051  peak err 0.127 K  MAE 0.060 K  grad relL2 0.0135 (cos 0.9998)  (176s, ~55m34s left)
+[08:30:18]   epoch 12 step 212/900  loss 0.0054  grad relL2 0.0250  5.3 it/s  epoch ETA 2m10s
+[08:31:18]   epoch 12 step 528/900  loss 0.0055  grad relL2 0.0250  5.3 it/s  epoch ETA 1m10s
+[08:32:18]   epoch 12 step 842/900  loss 0.0055  grad relL2 0.0251  5.2 it/s  epoch ETA 0m11s
+[08:32:33] epoch  12/30  train relL2 0.0055  val relL2 0.0052  peak err 0.135 K  MAE 0.056 K  grad relL2 0.0137 (cos 0.9998)  (175s, ~52m34s left)
+[08:33:18]   epoch 13 step 237/900  loss 0.0057  grad relL2 0.0250  5.3 it/s  epoch ETA 2m06s
+[08:34:18]   epoch 13 step 552/900  loss 0.0055  grad relL2 0.0249  5.3 it/s  epoch ETA 1m06s
+[08:35:18]   epoch 13 step 866/900  loss 0.0055  grad relL2 0.0248  5.2 it/s  epoch ETA 0m06s
+[08:35:29] epoch  13/30  train relL2 0.0055  val relL2 0.0047  peak err 0.132 K  MAE 0.052 K  grad relL2 0.0127 (cos 0.9998)  (175s, ~49m40s left)
+[08:36:19]   epoch 14 step 260/900  loss 0.0052  grad relL2 0.0247  5.3 it/s  epoch ETA 2m01s
+[08:37:19]   epoch 14 step 576/900  loss 0.0052  grad relL2 0.0243  5.3 it/s  epoch ETA 1m01s
+[08:38:19]   epoch 14 step 890/900  loss 0.0052  grad relL2 0.0245  5.2 it/s  epoch ETA 0m01s
+[08:38:25] epoch  14/30  train relL2 0.0052  val relL2 0.0046  peak err 0.140 K  MAE 0.055 K  grad relL2 0.0127 (cos 0.9998)  (175s, ~46m45s left)
+[08:39:19]   epoch 15 step 284/900  loss 0.0051  grad relL2 0.0241  5.3 it/s  epoch ETA 1m57s
+[08:40:19]   epoch 15 step 599/900  loss 0.0052  grad relL2 0.0241  5.3 it/s  epoch ETA 0m57s
+[08:41:21] epoch  15/30  train relL2 0.0051  val relL2 0.0044  peak err 0.130 K  MAE 0.047 K  grad relL2 0.0124 (cos 0.9998)  (175s, ~43m48s left)
+[08:41:21]   epoch 16 step 1/900  loss 0.0043  grad relL2 0.0247  14.2 it/s  epoch ETA 1m03s
+[08:42:21]   epoch 16 step 316/900  loss 0.0052  grad relL2 0.0241  5.3 it/s  epoch ETA 1m51s
+[08:43:21]   epoch 16 step 631/900  loss 0.0050  grad relL2 0.0240  5.2 it/s  epoch ETA 0m51s
+[08:44:16] epoch  16/30  train relL2 0.0050  val relL2 0.0045  peak err 0.131 K  MAE 0.047 K  grad relL2 0.0123 (cos 0.9998)  (175s, ~40m55s left)
+[08:44:21]   epoch 17 step 25/900  loss 0.0045  grad relL2 0.0239  5.4 it/s  epoch ETA 2m42s
+[08:45:21]   epoch 17 step 340/900  loss 0.0047  grad relL2 0.0236  5.3 it/s  epoch ETA 1m46s
+[08:46:21]   epoch 17 step 654/900  loss 0.0047  grad relL2 0.0237  5.2 it/s  epoch ETA 0m46s
+[08:47:12] epoch  17/30  train relL2 0.0047  val relL2 0.0041  peak err 0.130 K  MAE 0.043 K  grad relL2 0.0119 (cos 0.9998)  (175s, ~37m59s left)
+[08:47:21]   epoch 18 step 48/900  loss 0.0049  grad relL2 0.0240  5.3 it/s  epoch ETA 2m39s
+[08:48:21]   epoch 18 step 363/900  loss 0.0048  grad relL2 0.0234  5.3 it/s  epoch ETA 1m42s
+[08:49:21]   epoch 18 step 677/900  loss 0.0047  grad relL2 0.0235  5.2 it/s  epoch ETA 0m42s
+[08:50:08] epoch  18/30  train relL2 0.0047  val relL2 0.0047  peak err 0.129 K  MAE 0.049 K  grad relL2 0.0122 (cos 0.9998)  (175s, ~35m03s left)
+[08:50:21]   epoch 19 step 72/900  loss 0.0044  grad relL2 0.0234  5.3 it/s  epoch ETA 2m36s
+[08:51:21]   epoch 19 step 387/900  loss 0.0045  grad relL2 0.0232  5.3 it/s  epoch ETA 1m37s
+[08:52:21]   epoch 19 step 701/900  loss 0.0045  grad relL2 0.0233  5.2 it/s  epoch ETA 0m37s
+[08:53:03] epoch  19/30  train relL2 0.0045  val relL2 0.0043  peak err 0.125 K  MAE 0.047 K  grad relL2 0.0118 (cos 0.9998)  (175s, ~32m08s left)
+[08:53:21]   epoch 20 step 96/900  loss 0.0045  grad relL2 0.0226  5.3 it/s  epoch ETA 2m32s
+[08:54:22]   epoch 20 step 411/900  loss 0.0043  grad relL2 0.0231  5.3 it/s  epoch ETA 1m33s
+[08:55:22]   epoch 20 step 725/900  loss 0.0043  grad relL2 0.0230  5.2 it/s  epoch ETA 0m33s
+[08:55:59] epoch  20/30  train relL2 0.0043  val relL2 0.0038  peak err 0.122 K  MAE 0.041 K  grad relL2 0.0116 (cos 0.9998)  (175s, ~29m12s left)
+[08:56:22]   epoch 21 step 119/900  loss 0.0042  grad relL2 0.0230  5.3 it/s  epoch ETA 2m28s
+[08:57:22]   epoch 21 step 434/900  loss 0.0042  grad relL2 0.0230  5.3 it/s  epoch ETA 1m28s
+[08:58:22]   epoch 21 step 748/900  loss 0.0042  grad relL2 0.0230  5.2 it/s  epoch ETA 0m28s
+[08:58:55] epoch  21/30  train relL2 0.0042  val relL2 0.0036  peak err 0.105 K  MAE 0.039 K  grad relL2 0.0112 (cos 0.9998)  (175s, ~26m17s left)
+[08:59:22]   epoch 22 step 142/900  loss 0.0043  grad relL2 0.0233  5.3 it/s  epoch ETA 2m23s
+[09:00:22]   epoch 22 step 457/900  loss 0.0042  grad relL2 0.0229  5.3 it/s  epoch ETA 1m24s
+[09:01:22]   epoch 22 step 771/900  loss 0.0041  grad relL2 0.0228  5.2 it/s  epoch ETA 0m24s
+[09:01:50] epoch  22/30  train relL2 0.0041  val relL2 0.0036  peak err 0.104 K  MAE 0.039 K  grad relL2 0.0110 (cos 0.9998)  (175s, ~23m22s left)
+[09:02:22]   epoch 23 step 165/900  loss 0.0041  grad relL2 0.0227  5.3 it/s  epoch ETA 2m19s
+[09:03:22]   epoch 23 step 480/900  loss 0.0041  grad relL2 0.0227  5.2 it/s  epoch ETA 1m20s
+[09:04:22]   epoch 23 step 794/900  loss 0.0040  grad relL2 0.0227  5.2 it/s  epoch ETA 0m20s
+[09:04:46] epoch  23/30  train relL2 0.0040  val relL2 0.0035  peak err 0.099 K  MAE 0.038 K  grad relL2 0.0111 (cos 0.9998)  (175s, ~20m27s left)
+[09:05:22]   epoch 24 step 189/900  loss 0.0040  grad relL2 0.0227  5.3 it/s  epoch ETA 2m15s
+[09:06:22]   epoch 24 step 504/900  loss 0.0039  grad relL2 0.0225  5.3 it/s  epoch ETA 1m15s
+[09:07:22]   epoch 24 step 818/900  loss 0.0039  grad relL2 0.0226  5.2 it/s  epoch ETA 0m15s
+[09:07:42] epoch  24/30  train relL2 0.0039  val relL2 0.0038  peak err 0.101 K  MAE 0.038 K  grad relL2 0.0113 (cos 0.9998)  (175s, ~17m32s left)
+[09:08:22]   epoch 25 step 214/900  loss 0.0039  grad relL2 0.0225  5.3 it/s  epoch ETA 2m10s
+[09:09:22]   epoch 25 step 529/900  loss 0.0039  grad relL2 0.0224  5.3 it/s  epoch ETA 1m10s
+[09:10:23]   epoch 25 step 844/900  loss 0.0039  grad relL2 0.0224  5.2 it/s  epoch ETA 0m10s
+[09:10:37] epoch  25/30  train relL2 0.0039  val relL2 0.0037  peak err 0.100 K  MAE 0.039 K  grad relL2 0.0112 (cos 0.9998)  (175s, ~14m35s left)
+[09:11:23]   epoch 26 step 239/900  loss 0.0038  grad relL2 0.0225  5.3 it/s  epoch ETA 2m05s
+[09:12:23]   epoch 26 step 555/900  loss 0.0038  grad relL2 0.0223  5.3 it/s  epoch ETA 1m05s
+[09:13:23]   epoch 26 step 869/900  loss 0.0038  grad relL2 0.0224  5.2 it/s  epoch ETA 0m05s
+[09:13:33] epoch  26/30  train relL2 0.0038  val relL2 0.0037  peak err 0.107 K  MAE 0.042 K  grad relL2 0.0111 (cos 0.9998)  (175s, ~11m41s left)
+[09:14:23]   epoch 27 step 264/900  loss 0.0038  grad relL2 0.0223  5.3 it/s  epoch ETA 2m00s
+[09:15:23]   epoch 27 step 580/900  loss 0.0038  grad relL2 0.0224  5.3 it/s  epoch ETA 1m00s
+[09:16:23]   epoch 27 step 894/900  loss 0.0038  grad relL2 0.0223  5.2 it/s  epoch ETA 0m01s
+[09:16:28] epoch  27/30  train relL2 0.0038  val relL2 0.0037  peak err 0.112 K  MAE 0.039 K  grad relL2 0.0112 (cos 0.9998)  (175s, ~8m45s left)
+[09:17:23]   epoch 28 step 289/900  loss 0.0037  grad relL2 0.0222  5.3 it/s  epoch ETA 1m56s
+[09:18:23]   epoch 28 step 604/900  loss 0.0037  grad relL2 0.0223  5.3 it/s  epoch ETA 0m56s
+[09:19:24] epoch  28/30  train relL2 0.0037  val relL2 0.0036  peak err 0.104 K  MAE 0.039 K  grad relL2 0.0111 (cos 0.9998)  (175s, ~5m50s left)
+[09:19:24]   epoch 29 step 1/900  loss 0.0039  grad relL2 0.0226  14.0 it/s  epoch ETA 1m04s
+[09:20:24]   epoch 29 step 316/900  loss 0.0037  grad relL2 0.0223  5.3 it/s  epoch ETA 1m51s
+[09:21:24]   epoch 29 step 631/900  loss 0.0037  grad relL2 0.0223  5.3 it/s  epoch ETA 0m51s
+[09:22:19] epoch  29/30  train relL2 0.0037  val relL2 0.0036  peak err 0.107 K  MAE 0.040 K  grad relL2 0.0111 (cos 0.9998)  (175s, ~2m55s left)
+[09:22:24]   epoch 30 step 25/900  loss 0.0037  grad relL2 0.0229  5.4 it/s  epoch ETA 2m42s
+[09:23:24]   epoch 30 step 340/900  loss 0.0037  grad relL2 0.0224  5.3 it/s  epoch ETA 1m46s
+[09:24:24]   epoch 30 step 654/900  loss 0.0037  grad relL2 0.0223  5.2 it/s  epoch ETA 0m46s
+[09:25:15] epoch  30/30  train relL2 0.0037  val relL2 0.0036  peak err 0.104 K  MAE 0.040 K  grad relL2 0.0111 (cos 0.9998)  (175s, ~0m00s left)
+[09:25:15] evaluating best.pt on the test sets
+[09:25:22] synthetic {
  "n": 1200,
- "mae_K": 0.03827603533864021,
- "max_abs_K_mean": 0.328057199716568,
- "max_abs_K_worst": 24.49163818359375,
- "peak_err_K_mean": 0.1659873127937317,
- "peak_err_K_p95": 0.5892165899276733,
- "peak_err_rel_mean": 0.0035341635812073946,
- "rel_l2_mean": 0.00352425966411829,
- "peak_true_K_median": 12.489751815795898
+ "mae_K": 0.03934774547815323,
+ "max_abs_K_mean": 0.25516003370285034,
+ "max_abs_K_worst": 12.57427978515625,
+ "peak_err_K_mean": 0.1003323495388031,
+ "peak_err_K_p95": 0.36872655153274536,
+ "peak_err_rel_mean": 0.00267168041318655,
+ "rel_l2_mean": 0.0036816366482526064,
+ "peak_true_K_median": 12.489751815795898,
+ "n_grad": 1200,
+ "grad_peak_rel_l2_mean": 0.012544441036880016,
+ "grad_peak_rel_l2_p95": 0.05831504613161087,
+ "grad_peak_rel_l2_worst": 0.21553103625774384,
+ "grad_peak_cos_mean": 0.9997381567955017,
+ "grad_peak_cos_min": 0.9791258573532104,
+ "grad_rand_rel_l2_mean": 0.03554283455014229
 }
-[12:28:55] speed [
+[09:25:22] speed [
  {
   "device": "cuda",
   "batch": 1,
-  "forward_s": 0.0036072485000113374,
-  "forward_plus_grad_s": 0.012917133060000197
+  "forward_s": 0.0029592234600022494,
+  "forward_plus_grad_s": 0.009621586079992995
  },
  {
   "device": "cuda",
   "batch": 32,
-  "forward_s": 0.0005273671687496062,
-  "forward_plus_grad_s": 0.0015957112912496996
+  "forward_s": 0.0003356002787501211,
+  "forward_plus_grad_s": 0.0010504254525000077
  }
 ]
-[12:28:55] wrote /content/drive/MyDrive/thermal_operator/runs/fno/results.json
+[09:25:22] wrote /content/drive/MyDrive/thermal_operator/runs/fno_grad/results.json

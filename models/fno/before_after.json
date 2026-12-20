@@ -1,0 +1,42 @@
+[
+ {
+  "model": "before (runs/fno)",
+  "test": "synthetic",
+  "n": 1200,
+  "mae_K": 0.03827603533864021,
+  "max_abs_K_mean": 0.32805731892585754,
+  "max_abs_K_worst": 24.49163818359375,
+  "peak_err_K_mean": 0.16598744690418243,
+  "peak_err_K_p95": 0.5892165899276733,
+  "peak_err_rel_mean": 0.0035341635812073946,
+  "rel_l2_mean": 0.00352425966411829,
+  "peak_true_K_median": 12.489751815795898,
+  "n_grad": 1200,
+  "grad_peak_rel_l2_mean": 0.06305959820747375,
+  "grad_peak_rel_l2_p95": 0.2070404589176178,
+  "grad_peak_rel_l2_worst": 0.9681570529937744,
+  "grad_peak_cos_mean": 0.9953601956367493,
+  "grad_peak_cos_min": 0.38802239298820496,
+  "grad_rand_rel_l2_mean": 0.07631707191467285
+ },
+ {
+  "model": "after (runs/fno_grad)",
+  "test": "synthetic",
+  "n": 1200,
+  "mae_K": 0.03934774547815323,
+  "max_abs_K_mean": 0.25516003370285034,
+  "max_abs_K_worst": 12.57427978515625,
+  "peak_err_K_mean": 0.1003323495388031,
+  "peak_err_K_p95": 0.36872655153274536,
+  "peak_err_rel_mean": 0.00267168041318655,
+  "rel_l2_mean": 0.0036816366482526064,
+  "peak_true_K_median": 12.489751815795898,
+  "n_grad": 1200,
+  "grad_peak_rel_l2_mean": 0.012544441036880016,
+  "grad_peak_rel_l2_p95": 0.05831504613161087,
+  "grad_peak_rel_l2_worst": 0.21553103625774384,
+  "grad_peak_cos_mean": 0.9997381567955017,
+  "grad_peak_cos_min": 0.9791258573532104,
+  "grad_rand_rel_l2_mean": 0.03554283455014229
+ }
+]
