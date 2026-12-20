@@ -1,0 +1,32 @@
+{
+  "best_val_rel_l2": 0.0033985150512307882,
+  "test": {
+    "synthetic": {
+      "n": 1200,
+      "mae_K": 0.03827603533864021,
+      "max_abs_K_mean": 0.328057199716568,
+      "max_abs_K_worst": 24.49163818359375,
+      "peak_err_K_mean": 0.1659873127937317,
+      "peak_err_K_p95": 0.5892165899276733,
+      "peak_err_rel_mean": 0.0035341635812073946,
+      "rel_l2_mean": 0.00352425966411829,
+      "peak_true_K_median": 12.489751815795898
+    }
+  },
+  "speed": [
+    {
+      "device": "cuda",
+      "batch": 1,
+      "forward_s": 0.0036072485000113374,
+      "forward_plus_grad_s": 0.012917133060000197
+    },
+    {
+      "device": "cuda",
+      "batch": 32,
+      "forward_s": 0.0005273671687496062,
+      "forward_plus_grad_s": 0.0015957112912496996
+    }
+  ],
+  "epochs_trained": 96,
+  "epochs_planned": 96
+}
