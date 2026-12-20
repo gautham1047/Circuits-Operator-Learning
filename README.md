@@ -47,6 +47,7 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
       models.py           FNO and U-Net operators (PyTorch)
       train.py            training with checkpoint/resume, kelvin metrics, speed benchmark, export
+      gradients.py        exact adjoint gradients as training targets (derivative-informed loss)
       dataset.py          legacy single-sheet dataset generation and loading
     openroad/
       run_designs.sh      place ORFS example designs and dump per-cell power (run in WSL/Ubuntu)
@@ -58,8 +59,10 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       compare_hotspot.py  our stack model vs HotSpot on the same floorplan and package
       visualize_real.py   real placed designs and dies composed from them
       train_operator.py   CLI: train, evaluate on held-out sets, benchmark
+      add_gradients.py    add adjoint-gradient targets to a dataset (for --grad-weight)
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
+      train_gradient.ipynb  Colab: fine-tune on temperatures + exact gradients, before/after table
       train_operator_kaggle.ipynb  the same on Kaggle (output carried between versions)
     tests/test_solver.py  analytic, convergence, energy balance, FVM-vs-FEM and scaling checks
     tests/test_stack.py   HotSpot regression, energy balance, adjoint vs finite differences
@@ -122,6 +125,17 @@ Notebook, set Accelerator to GPU T4 x2 (not P100) and Internet on, add a
 to `/kaggle/working/thermal_operator`, which is saved as the version's output; to
 continue, add this notebook's own output as an input and run again. Setup steps
 are in the notebook's first cell.
+
+**Gradient-aware fine-tune** (`notebooks/train_gradient.ipynb`): a placer follows
+the gradient of the smooth peak temperature, so the loss also matches the model's
+gradient to the solver's exact adjoint gradient (one extra back-substitution per
+die, `scripts/add_gradients.py`). Gradients are taken through the power
+normalization, as a placer would see them. Works from another Google account
+through a My Drive shortcut to the shared `thermal_operator` folder.
+
+    python scripts/add_gradients.py data/pkg_64 data/pkg_test
+    python scripts/train_operator.py --train data/pkg_64 --test syn=data/pkg_test --out runs/fno_grad \
+        --init-from runs/fno/best.pt --grad-weight 1.0 --lr 3e-4 --epochs 30
 
 Locally (CPU is slow):
 
