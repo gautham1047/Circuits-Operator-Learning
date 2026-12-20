@@ -45,6 +45,8 @@ mapped back exactly. Details are in `thermal_op/package.py`.
                           HotSpot's grid model; exact adjoint gradients of peak temperature
       package.py          package problems, network tensors, data generation (default)
       real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
+      placement.py        thermal placement objective: differentiable power raster, exact-solver and
+                          FNO backends, block placer (WA wirelength, overlap, legalizer, swap refinement)
       soc.py              industry-size dies (10-32 mm): GPU / CPU / accelerator / slicing floorplans
                           with per-tile workloads
       models.py           FNO and U-Net operators (PyTorch)
@@ -62,6 +64,7 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       visualize_real.py   real placed designs and dies composed from them
       train_operator.py   CLI: train, evaluate on held-out sets, benchmark
       add_gradients.py    add adjoint-gradient targets to a dataset (for --grad-weight)
+      thermal_place_demo.py  thermal-aware block placement on a 25 mm GPU-like die, both backends
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
       train_gradient.ipynb  Colab: fine-tune on temperatures + exact gradients, before/after table
@@ -72,6 +75,7 @@ mapped back exactly. Details are in `thermal_op/package.py`.
     tests/test_package.py dataset round trip, exact power normalization, linearity
     tests/test_real_maps.py OpenROAD dump loading, power conservation, die composition
     tests/test_soc.py     industry-size floorplans, large-die packages
+    tests/test_placement.py raster, backend gradients vs finite differences, legalizer, swaps
 
 ## Setup (Windows, venv)
 
@@ -159,3 +163,28 @@ Locally (CPU is slow):
 
     python scripts/train_operator.py --train data/pkg_64 --out runs/fno --model fno \
         --test real=data/real_64 --epochs 100
+
+## Thermal-aware placement (prototype)
+
+`thermal_op/placement.py` turns block or cell positions into a peak-temperature
+objective a placer can add to its loss:
+
+    positions, sizes, powers --PowerRaster--> q (64 x 64) --backend--> theta --> J = logsumexp(beta theta) / beta
+
+`PowerRaster` spreads each cell's power over the bins its footprint overlaps (as
+DREAMPlace's density op does), stretching sub-bin cells so gradients are smooth.
+The backends are interchangeable: `SolverThermal` (exact; backward is one more
+solve because the power-to-temperature operator is symmetric) and
+`OperatorThermal` (the trained FNO, through the same power normalization as in
+training). Gradients with respect to x, y match finite differences, and the
+operator's position gradients are within 2% of the exact ones (cos 0.9999).
+
+`scripts/thermal_place_demo.py` places a 25 mm, ~420 W GPU-like design (36
+compute tiles, L2 slices, front end, fixed edge PHYs): wirelength-driven global
+placement, legalization, then thermal swap refinement, with every result
+checked by the exact solver. Over three seeds the swaps lower the peak rise
+from 35.7-36.8 K to 32.8-33.1 K, and wirelength drops too (3-6%); the operator
+picks swaps as good as the exact solver's.
+
+    python scripts/thermal_place_demo.py --model models/fno/model.pt --seeds 0 1 2 --save place.png
+
