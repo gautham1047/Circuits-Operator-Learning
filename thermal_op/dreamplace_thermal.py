@@ -164,3 +164,120 @@ def exact_peak(placedb, pos: np.ndarray, power_w: np.ndarray, side_m: float, par
     with torch.no_grad():
         th = term.peak_map(torch.as_tensor(pos, dtype=torch.float64))
     return float(th.max()), th.numpy()
+
+
+# --------------------------------------------------------------------------- thermal-driven density
+class ThermalInflation:
+    """Thermal-driven density: inflate the cells that sit in hot regions, so
+    DREAMPlace's own density force makes whitespace exactly there.
+
+    This reuses DREAMPlace's routability-driven cell inflation (RePlAce/DREAMPlace
+    `adjust_node_area`): when global placement has spread (overflow below
+    params.node_area_adjust_overflow), it asks for a "utilization map", inflates
+    each movable cell by  clamp(map ** exponent, min_rate, max_rate)  at its
+    location, shrinks the fillers so the total area is unchanged, and restarts the
+    density-weight schedule. Up to params.max_num_area_adjust rounds.
+
+    Here the map is temperature instead of routing demand:
+
+        map = theta / percentile(theta, `percentile`)
+
+    so cells in bins hotter than the chosen percentile grow, by up to max_rate,
+    and cells elsewhere keep their size. theta comes from either backend, on the
+    current (not yet legal) positions.
+    """
+
+    def __init__(self, placedb, power_w, side_m, backend, *, n: int = 64, percentile: float = 50.0):
+        self.term = ThermalTerm(placedb, power_w, side_m, backend, n=n, ratio=0.0)
+        self.placedb, self.n, self.percentile = placedb, n, percentile
+        self.span = max(placedb.xh - placedb.xl, placedb.yh - placedb.yl)
+        self.rounds, self.cached = [], None
+
+    def thermal_map(self, pos):
+        """(n, n) map indexed [x, y] like DREAMPlace's routing maps."""
+        import sys
+        if sys._getframe(1).f_code.co_name == "evaluate":          # per-iteration metrics: reuse
+            m = self.cached if self.cached is not None else torch.ones(self.n, self.n)
+            return m.clone().to(pos)
+        with torch.no_grad():
+            th = self.term.peak_map(pos).float()
+        ref = torch.quantile(th.reshape(-1), self.percentile / 100.0).clamp(min=1e-6)
+        self.rounds.append({"peak_K": float(th.max()), "ref_K": float(ref)})
+        self.cached = (th / ref).T.contiguous()
+        return self.cached.clone().to(pos)
+
+    def configure(self, params):
+        params.routability_opt_flag = 1
+        params.adjust_nctugr_area_flag = 0
+        params.adjust_rudy_area_flag = 1
+        params.adjust_pin_area_flag = 0
+        return params
+
+
+class _NoPinMap:
+    """Pin-utilization stand-in: all ones (no pin-driven inflation, zero reported overflow)."""
+
+    def __call__(self, pos):
+        return torch.ones(2, 2, dtype=pos.dtype, device=pos.device)
+
+    def reset(self):
+        pass
+
+
+_ORIG_BUILD = {}
+
+
+def enable_inflation(infl: ThermalInflation):
+    """Patch PlaceObj so the routability inflation machinery runs on temperature."""
+    from dreamplace.ops.adjust_node_area import adjust_node_area
+
+    def build_route(self, params, placedb, data_collections):
+        return infl.thermal_map
+
+    def build_pin(self, params, placedb, data_collections):
+        return _NoPinMap()
+
+    def build_nctugr(self, params, placedb, data_collections):
+        return None
+
+    def build_adjust(self, params, placedb, dc):
+        nm, nf = placedb.num_movable_nodes, placedb.num_filler_nodes
+        mov = (dc.node_size_x[:nm] * dc.node_size_y[:nm]).sum()
+        fil = (dc.node_size_x[-nf:] * dc.node_size_y[-nf:]).sum()
+        total = (mov + fil) / dc.target_density
+        op = adjust_node_area.AdjustNodeArea(
+            flat_node2pin_map=dc.flat_node2pin_map, flat_node2pin_start_map=dc.flat_node2pin_start_map,
+            pin_weights=dc.pin_weights, xl=placedb.xl, yl=placedb.yl,
+            xh=placedb.xl + infl.span, yh=placedb.yl + infl.span,
+            num_movable_nodes=nm, num_filler_nodes=nf,
+            route_num_bins_x=infl.n, route_num_bins_y=infl.n, pin_num_bins_x=infl.n, pin_num_bins_y=infl.n,
+            total_place_area=total, total_whitespace_area=total - mov,
+            max_route_opt_adjust_rate=params.max_route_opt_adjust_rate,
+            route_opt_adjust_exponent=params.route_opt_adjust_exponent,
+            max_pin_opt_adjust_rate=params.max_pin_opt_adjust_rate,
+            area_adjust_stop_ratio=params.area_adjust_stop_ratio,
+            route_area_adjust_stop_ratio=params.route_area_adjust_stop_ratio,
+            pin_area_adjust_stop_ratio=params.pin_area_adjust_stop_ratio,
+            unit_pin_capacity=dc.unit_pin_capacity)
+
+        def run(pos, route_map, pin_map):
+            return op(pos, dc.node_size_x, dc.node_size_y, dc.pin_offset_x, dc.pin_offset_y,
+                      dc.target_density, route_map, None)
+        return run
+
+    for cls in _placeobj_classes():
+        _ORIG_BUILD.setdefault(cls, {k: getattr(cls, k) for k in (
+            "build_route_utilization_map", "build_pin_utilization_map", "build_nctugr_congestion_map",
+            "build_adjust_node_area")})
+        cls.build_route_utilization_map = build_route
+        cls.build_pin_utilization_map = build_pin
+        cls.build_nctugr_congestion_map = build_nctugr
+        cls.build_adjust_node_area = build_adjust
+    return infl
+
+
+def disable_inflation():
+    for cls, orig in list(_ORIG_BUILD.items()):
+        for k, f in orig.items():
+            setattr(cls, k, f)
+        _ORIG_BUILD.pop(cls)

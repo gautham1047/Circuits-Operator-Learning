@@ -25,7 +25,9 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
-from thermal_op.dreamplace_thermal import ThermalTerm, disable, enable, exact_peak, synthetic_power  # noqa: E402
+from thermal_op.dreamplace_thermal import (  # noqa: E402
+    ThermalInflation, ThermalTerm, disable, disable_inflation, enable, enable_inflation, exact_peak, synthetic_power,
+)
 from thermal_op.placement import OperatorThermal, SolverThermal  # noqa: E402
 
 # A lidded large-die package: 400 um die, 30 um solder TIM, 3 mm Cu lid, 6 mm Cu
@@ -49,6 +51,14 @@ def main():
     ap.add_argument("--start-iter", type=int, default=150)
     ap.add_argument("--every", type=int, default=5, help="full thermal evaluation every N objective calls")
     ap.add_argument("--model", default=None, help="FNO model.pt; omit for the exact-solver backend")
+    ap.add_argument("--inflate", action="store_true",
+                    help="thermal-driven density: inflate cells in hot regions (instead of / besides --ratio)")
+    ap.add_argument("--inflate-percentile", type=float, default=50.0,
+                    help="bins hotter than this percentile of the temperature map inflate")
+    ap.add_argument("--inflate-exponent", type=float, default=2.0, help="inflation = (T / T_pct) ** exponent")
+    ap.add_argument("--inflate-max", type=float, default=2.0, help="max area inflation per round")
+    ap.add_argument("--inflate-rounds", type=int, default=3)
+    ap.add_argument("--inflate-overflow", type=float, default=0.15, help="start inflating below this overflow")
     ap.add_argument("--iterations", type=int, default=None, help="override global placement iterations")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--threads", type=int, default=os.cpu_count())
@@ -88,13 +98,22 @@ def main():
     term = ThermalTerm(placedb, power, side, backend, ratio=a.ratio, start_iter=a.start_iter, every=a.every)
     if a.ratio > 0:
         enable(term)
+    infl = None
+    if a.inflate:
+        infl = ThermalInflation(placedb, power, side, backend, percentile=a.inflate_percentile)
+        infl.configure(params)
+        params.route_opt_adjust_exponent, params.max_route_opt_adjust_rate = a.inflate_exponent, a.inflate_max
+        params.max_num_area_adjust, params.node_area_adjust_overflow = a.inflate_rounds, a.inflate_overflow
+        enable_inflation(infl)
     placer = NonLinearPlace.NonLinearPlace(params, placedb, None)
     placer(params, placedb, params.global_place_stages[0]["learning_rate"])
-    disable()
+    disable(), disable_inflation()
     pos = placer.pos[0].data.clone().cpu()
     hpwl = float(placer.op_collections.hpwl_op(placer.pos[0]).item())
     peak, theta = exact_peak(placedb, pos.numpy().astype(np.float64), power, side, pkg)
-    res = {"design": params.design_name(), "ratio": a.ratio, "backend": backend.name if a.ratio > 0 else None,
+    res = {"design": params.design_name(), "ratio": a.ratio,
+           "backend": backend.name if (a.ratio > 0 or a.inflate) else None,
+           "inflate": vars(a) if a.inflate else None, "inflation_rounds": infl.rounds if infl else None,
            "hpwl": hpwl, "peak_K_exact": peak, "mean_K": float(theta.mean()), "seconds": time.time() - t0,
            "total_w": a.total_w, "side_mm": a.side_mm, "package": pkg, "lambda_T": term.lam,
            "thermal_calls": term.calls, "history": term.history}

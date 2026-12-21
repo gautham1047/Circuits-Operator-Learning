@@ -47,6 +47,8 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
       placement.py        thermal placement objective: differentiable power raster, exact-solver and
                           FNO backends, block placer (WA wirelength, overlap, legalizer, swap refinement)
+      dreamplace_thermal.py  DREAMPlace hooks: thermal-driven cell inflation (recommended) and a
+                          thermal objective term; synthetic per-cell power for benchmarks
       soc.py              industry-size dies (10-32 mm): GPU / CPU / accelerator / slicing floorplans
                           with per-tile workloads
       models.py           FNO and U-Net operators (PyTorch)
@@ -64,6 +66,8 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       visualize_real.py   real placed designs and dies composed from them
       train_operator.py   CLI: train, evaluate on held-out sets, benchmark
       add_gradients.py    add adjoint-gradient targets to a dataset (for --grad-weight)
+      build_dreamplace.sh build DREAMPlace against current PyTorch / NumPy (patches applied)
+      dreamplace_thermal.py  run DREAMPlace (baseline / thermal) and score it with the exact solver
       thermal_place_demo.py  thermal-aware block placement on a 25 mm GPU-like die, both backends
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
@@ -75,6 +79,7 @@ mapped back exactly. Details are in `thermal_op/package.py`.
     tests/test_package.py dataset round trip, exact power normalization, linearity
     tests/test_real_maps.py OpenROAD dump loading, power conservation, die composition
     tests/test_soc.py     industry-size floorplans, large-die packages
+    tests/test_dreamplace_thermal.py adapter tests with a stand-in placement database
     tests/test_placement.py raster, backend gradients vs finite differences, legalizer, swaps
 
 ## Setup (Windows, venv)
@@ -187,4 +192,32 @@ from 35.7-36.8 K to 32.8-33.1 K, and wirelength drops too (3-6%); the operator
 picks swaps as good as the exact solver's.
 
     python scripts/thermal_place_demo.py --model models/fno/model.pt --seeds 0 1 2 --save place.png
+
+### In DREAMPlace: thermal-driven density
+
+`thermal_op/dreamplace_thermal.py` plugs the thermal model into DREAMPlace's
+routability-driven cell inflation: once global placement has spread, the
+temperature map (exact solver or FNO) replaces the routing-congestion map, cells
+in bins hotter than a chosen percentile of the map are inflated by
+(T / T_pct)^exponent (capped), fillers shrink to keep the total area, and the
+density schedule restarts. DREAMPlace's own density force then makes whitespace
+where it is hot. (An extra objective term is also available, `--ratio`, but it
+lost to plain spreading: the density weight grows by ~10^4 during placement.)
+
+On ISPD 2005 adaptec1 (211k cells) mapped to a 25 mm, 300 W die with synthetic
+module-level power, against plain spreading (lowering the target density), every
+inflation run lies below the spreading trade-off curve in three power patterns:
+for example 45.9 -> 35.0 K at +11% HPWL, where spreading reaches 38.4 K at +14%.
+The FNO backend gives the same placements' quality as the exact solver (35.0 vs
+35.0 K). Each run takes about a minute on 4 CPU cores.
+
+    scripts/build_dreamplace.sh ~/DREAMPlace
+    python scripts/dreamplace_thermal.py --dreamplace ~/DREAMPlace/install \
+        --config ~/DREAMPlace/install/test/ispd2005/adaptec1.json --out runs/dp/inflate \
+        --ratio 0 --inflate --inflate-percentile 75 --inflate-exponent 3 --inflate-max 4 \
+        --module-cells 20000 --activity 0.05 10 [--model models/fno/model.pt]
+
+Bookshelf benchmarks go in `~/DREAMPlace/install/benchmarks/ispd2005/` (the
+download script's host may be blocked; the files are mirrored in several public
+GitHub repositories).
 
