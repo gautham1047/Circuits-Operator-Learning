@@ -45,6 +45,10 @@ mapped back exactly. Details are in `thermal_op/package.py`.
                           HotSpot's grid model; exact adjoint gradients of peak temperature
       package.py          package problems, network tensors, data generation (default)
       real_maps.py        power maps from real placed designs (OpenROAD), multi-block die composition
+      placement.py        thermal placement objective: differentiable power raster, exact-solver and
+                          FNO backends, block placer (WA wirelength, overlap, legalizer, swap refinement)
+      dreamplace_thermal.py  DREAMPlace hooks: thermal-driven cell inflation (recommended) and a
+                          thermal objective term; synthetic per-cell power for benchmarks
       soc.py              industry-size dies (10-32 mm): GPU / CPU / accelerator / slicing floorplans
                           with per-tile workloads
       models.py           FNO and U-Net operators (PyTorch)
@@ -62,6 +66,10 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       visualize_real.py   real placed designs and dies composed from them
       train_operator.py   CLI: train, evaluate on held-out sets, benchmark
       add_gradients.py    add adjoint-gradient targets to a dataset (for --grad-weight)
+      build_dreamplace.sh build DREAMPlace against current PyTorch / NumPy (patches applied)
+      dreamplace_thermal.py  run DREAMPlace (baseline / thermal) and score it with the exact solver
+      orfs_power.tcl      per-gate power + placed DEF from an OpenROAD-flow-scripts design (OpenSTA)
+      thermal_place_demo.py  thermal-aware block placement on a 25 mm GPU-like die, both backends
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
       train_gradient.ipynb  Colab: fine-tune on temperatures + exact gradients, before/after table
@@ -72,6 +80,8 @@ mapped back exactly. Details are in `thermal_op/package.py`.
     tests/test_package.py dataset round trip, exact power normalization, linearity
     tests/test_real_maps.py OpenROAD dump loading, power conservation, die composition
     tests/test_soc.py     industry-size floorplans, large-die packages
+    tests/test_dreamplace_thermal.py adapter tests with a stand-in placement database
+    tests/test_placement.py raster, backend gradients vs finite differences, legalizer, swaps
 
 ## Setup (Windows, venv)
 
@@ -159,3 +169,84 @@ Locally (CPU is slow):
 
     python scripts/train_operator.py --train data/pkg_64 --out runs/fno --model fno \
         --test real=data/real_64 --epochs 100
+
+## Thermal-aware placement (prototype)
+
+`thermal_op/placement.py` turns block or cell positions into a peak-temperature
+objective a placer can add to its loss:
+
+    positions, sizes, powers --PowerRaster--> q (64 x 64) --backend--> theta --> J = logsumexp(beta theta) / beta
+
+`PowerRaster` spreads each cell's power over the bins its footprint overlaps (as
+DREAMPlace's density op does), stretching sub-bin cells so gradients are smooth.
+The backends are interchangeable: `SolverThermal` (exact; backward is one more
+solve because the power-to-temperature operator is symmetric) and
+`OperatorThermal` (the trained FNO, through the same power normalization as in
+training). Gradients with respect to x, y match finite differences, and the
+operator's position gradients are within 2% of the exact ones (cos 0.9999).
+
+`scripts/thermal_place_demo.py` places a 25 mm, ~420 W GPU-like design (36
+compute tiles, L2 slices, front end, fixed edge PHYs): wirelength-driven global
+placement, legalization, then thermal swap refinement, with every result
+checked by the exact solver. Over three seeds the swaps lower the peak rise
+from 35.7-36.8 K to 32.8-33.1 K, and wirelength drops too (3-6%); the operator
+picks swaps as good as the exact solver's.
+
+    python scripts/thermal_place_demo.py --model models/fno/model.pt --seeds 0 1 2 --save place.png
+
+### In DREAMPlace: thermal-driven density
+
+`thermal_op/dreamplace_thermal.py` plugs the thermal model into DREAMPlace's
+routability-driven cell inflation: once global placement has spread, the
+temperature map (exact solver or FNO) replaces the routing-congestion map, cells
+in bins hotter than a chosen percentile of the map are inflated by
+(T / T_pct)^exponent (capped), fillers shrink to keep the total area, and the
+density schedule restarts. DREAMPlace's own density force then makes whitespace
+where it is hot. (An extra objective term is also available, `--ratio`, but it
+lost to plain spreading: the density weight grows by ~10^4 during placement.)
+
+On ISPD 2005 adaptec1 (211k cells) mapped to a 25 mm, 300 W die with synthetic
+module-level power, against plain spreading (lowering the target density), every
+inflation run lies below the spreading trade-off curve in three power patterns:
+for example 45.9 -> 35.0 K at +11% HPWL, where spreading reaches 38.4 K at +14%.
+The FNO backend gives the same placements' quality as the exact solver (35.0 vs
+35.0 K). Each run takes about a minute on 4 CPU cores.
+
+    scripts/build_dreamplace.sh ~/DREAMPlace
+    python scripts/dreamplace_thermal.py --dreamplace ~/DREAMPlace/install \
+        --config ~/DREAMPlace/install/test/ispd2005/adaptec1.json --out runs/dp/inflate \
+        --ratio 0 --inflate --inflate-percentile 75 --inflate-exponent 3 --inflate-max 4 \
+        --module-cells 20000 --activity 0.05 10 [--model models/fno/model.pt]
+
+Bookshelf benchmarks go in `~/DREAMPlace/install/benchmarks/ispd2005/` (the
+download script's host may be blocked; the files are mirrored in several public
+GitHub repositories).
+
+#### Real per-gate power (OpenROAD + OpenSTA)
+
+`scripts/orfs_power.tcl` takes a design placed by OpenROAD-flow-scripts, runs
+OpenSTA's vectorless power analysis (input activity propagated through the
+logic, placement parasitics) and writes every instance's power plus the placed
+DEF; `--power-csv` feeds that to the DREAMPlace run instead of synthetic power.
+On the nangate45 JPEG encoder (58k gates), mapped to the same 25 mm, 300 W die:
+
+| Floorplan | Wirelength only | Best spreading at similar HPWL | Thermal inflation |
+|---|---|---|---|
+| 83% utilization | 30.8 K | 28.6 K at +6.4% HPWL | 28.1 K at +2.6% |
+| 50% utilization | 36.6 K | 34.2 K at +5.9% | 31.6 K at +5.9% (FNO: 31.5 K) |
+
+The design is physically 0.3-0.4 mm wide, so only its per-gate power pattern is
+real; its size and total power are scaled to the large-die case. Vectorless
+activity is fairly even across the design, so the hotspots are milder than with
+module-level workloads; simulation activity (VCD/SAIF) from a testbench would
+sharpen them.
+
+    docker run -d -v $PWD/orfs:/work openroad/orfs:latest bash -c 'source /OpenROAD-flow-scripts/env.sh; \
+        cd /OpenROAD-flow-scripts/flow; make WORK_HOME=/work/jpeg DESIGN_CONFIG=designs/nangate45/jpeg/config.mk place'
+    cp scripts/orfs_power.tcl orfs/ && docker run --rm -v $PWD/orfs:/work openroad/orfs:latest bash -c \
+        'source /OpenROAD-flow-scripts/env.sh; cd /work; \
+         ODB=jpeg/results/nangate45/jpeg/base/3_place.odb OUT=jpeg openroad -exit orfs_power.tcl'
+    # DREAMPlace config: lef_input = the nangate45 tech + macro LEFs, def_input = orfs/jpeg_place.def
+    python scripts/dreamplace_thermal.py ... --config orfs_jpeg.json --power-csv orfs/jpeg_power.csv \
+        --ratio 0 --inflate --inflate-percentile 75 --inflate-exponent 3 --inflate-max 4
+
