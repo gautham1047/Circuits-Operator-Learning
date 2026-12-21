@@ -68,6 +68,7 @@ mapped back exactly. Details are in `thermal_op/package.py`.
       add_gradients.py    add adjoint-gradient targets to a dataset (for --grad-weight)
       build_dreamplace.sh build DREAMPlace against current PyTorch / NumPy (patches applied)
       dreamplace_thermal.py  run DREAMPlace (baseline / thermal) and score it with the exact solver
+      orfs_power.tcl      per-gate power + placed DEF from an OpenROAD-flow-scripts design (OpenSTA)
       thermal_place_demo.py  thermal-aware block placement on a 25 mm GPU-like die, both backends
     notebooks/
       train_operator.ipynb  Colab: clone, generate data to Drive, train (resumable), push model
@@ -220,4 +221,32 @@ The FNO backend gives the same placements' quality as the exact solver (35.0 vs
 Bookshelf benchmarks go in `~/DREAMPlace/install/benchmarks/ispd2005/` (the
 download script's host may be blocked; the files are mirrored in several public
 GitHub repositories).
+
+#### Real per-gate power (OpenROAD + OpenSTA)
+
+`scripts/orfs_power.tcl` takes a design placed by OpenROAD-flow-scripts, runs
+OpenSTA's vectorless power analysis (input activity propagated through the
+logic, placement parasitics) and writes every instance's power plus the placed
+DEF; `--power-csv` feeds that to the DREAMPlace run instead of synthetic power.
+On the nangate45 JPEG encoder (58k gates), mapped to the same 25 mm, 300 W die:
+
+| Floorplan | Wirelength only | Best spreading at similar HPWL | Thermal inflation |
+|---|---|---|---|
+| 83% utilization | 30.8 K | 28.6 K at +6.4% HPWL | 28.1 K at +2.6% |
+| 50% utilization | 36.6 K | 34.2 K at +5.9% | 31.6 K at +5.9% (FNO: 31.5 K) |
+
+The design is physically 0.3-0.4 mm wide, so only its per-gate power pattern is
+real; its size and total power are scaled to the large-die case. Vectorless
+activity is fairly even across the design, so the hotspots are milder than with
+module-level workloads; simulation activity (VCD/SAIF) from a testbench would
+sharpen them.
+
+    docker run -d -v $PWD/orfs:/work openroad/orfs:latest bash -c 'source /OpenROAD-flow-scripts/env.sh; \
+        cd /OpenROAD-flow-scripts/flow; make WORK_HOME=/work/jpeg DESIGN_CONFIG=designs/nangate45/jpeg/config.mk place'
+    cp scripts/orfs_power.tcl orfs/ && docker run --rm -v $PWD/orfs:/work openroad/orfs:latest bash -c \
+        'source /OpenROAD-flow-scripts/env.sh; cd /work; \
+         ODB=jpeg/results/nangate45/jpeg/base/3_place.odb OUT=jpeg openroad -exit orfs_power.tcl'
+    # DREAMPlace config: lef_input = the nangate45 tech + macro LEFs, def_input = orfs/jpeg_place.def
+    python scripts/dreamplace_thermal.py ... --config orfs_jpeg.json --power-csv orfs/jpeg_power.csv \
+        --ratio 0 --inflate --inflate-percentile 75 --inflate-exponent 3 --inflate-max 4
 

@@ -61,6 +61,31 @@ def synthetic_power(placedb, total_w: float, seed: int = 0, block: int = 4000,
     return p * (total_w / p.sum())
 
 
+def power_from_csv(placedb, path, total_w: float | None = None) -> np.ndarray:
+    """Per-node power [W] from a per-instance report (name,...,power_w per line).
+
+    The CSV is what scripts/orfs_power.tcl writes from OpenSTA: one line per
+    instance, the instance name first and its total power in watts last; lines
+    starting with '#' are comments. Nodes missing from the file get zero power.
+    With `total_w`, the powers are scaled so they sum to it (the relative,
+    per-gate pattern is kept).
+    """
+    pw = {}
+    with open(path) as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            parts = line.rstrip("\n").split(",")
+            pw[parts[0]] = float(parts[-1])
+    nphys = placedb.num_physical_nodes
+    names = placedb.node_names[:nphys]
+    dec = lambda n: n.decode() if isinstance(n, bytes) else str(n)
+    p = np.array([pw.get(dec(n), pw.get(dec(n).replace("\\", ""), 0.0)) for n in names], dtype=np.float64)
+    if not (p > 0).any():
+        raise ValueError(f"no node of the design matched an instance in {path}")
+    return p * (total_w / p.sum()) if total_w else p
+
+
 class ThermalTerm(torch.nn.Module):
     def __init__(self, placedb, power_w: np.ndarray, side_m: float, backend, *, n: int = 64,
                  beta: float = 2.0, ratio: float = 0.05, start_iter: int = 100, every: int = 1,

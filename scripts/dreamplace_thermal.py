@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 from thermal_op.dreamplace_thermal import (  # noqa: E402
-    ThermalInflation, ThermalTerm, disable, disable_inflation, enable, enable_inflation, exact_peak, synthetic_power,
+    ThermalInflation, ThermalTerm, disable, disable_inflation, enable, enable_inflation, exact_peak, power_from_csv, synthetic_power,
 )
 from thermal_op.placement import OperatorThermal, SolverThermal  # noqa: E402
 
@@ -44,6 +44,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--side-mm", type=float, default=25.0)
     ap.add_argument("--total-w", type=float, default=300.0)
+    ap.add_argument("--power-csv", default=None,
+                    help="per-instance power (scripts/orfs_power.tcl output) instead of synthetic power")
+    ap.add_argument("--target-density", type=float, default=None, help="override target_density")
     ap.add_argument("--power-seed", type=int, default=0)
     ap.add_argument("--module-cells", type=int, default=4000, help="cells per synthetic module (one activity each)")
     ap.add_argument("--activity", type=float, nargs=2, default=(0.1, 4.0), help="module activity range, log-uniform")
@@ -63,6 +66,8 @@ def main():
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--threads", type=int, default=os.cpu_count())
     a = ap.parse_args()
+    if a.power_csv:
+        a.power_csv = str(Path(a.power_csv).expanduser().resolve())   # before the chdir below
 
     dp = Path(a.dreamplace).expanduser().resolve()
     sys.path.insert(0, str(dp)), sys.path.insert(0, str(dp / "dreamplace"))
@@ -75,6 +80,8 @@ def main():
     params.load(a.config)
     if a.aux:
         params.aux_input = a.aux
+    if a.target_density:
+        params.target_density = a.target_density
     params.gpu, params.num_threads, params.plot_flag = a.gpu, a.threads, 0
     out = Path(a.out).expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -92,7 +99,11 @@ def main():
     r = side / PACKAGE_25MM["side"]
     pkg = {**PACKAGE_25MM, "side": side, "side_spr": PACKAGE_25MM["side_spr"] * r,
            "side_sink": PACKAGE_25MM["side_sink"] * r}
-    power = synthetic_power(placedb, a.total_w, seed=a.power_seed, block=a.module_cells, activity=tuple(a.activity))
+    if a.power_csv:
+        power = power_from_csv(placedb, a.power_csv, a.total_w)
+    else:
+        power = synthetic_power(placedb, a.total_w, seed=a.power_seed, block=a.module_cells,
+                                activity=tuple(a.activity))
     device = "cuda" if a.gpu else "cpu"
     backend = OperatorThermal.load(a.model, pkg, device) if a.model else SolverThermal(pkg)
     term = ThermalTerm(placedb, power, side, backend, ratio=a.ratio, start_iter=a.start_iter, every=a.every)
@@ -115,7 +126,8 @@ def main():
            "backend": backend.name if (a.ratio > 0 or a.inflate) else None,
            "inflate": vars(a) if a.inflate else None, "inflation_rounds": infl.rounds if infl else None,
            "hpwl": hpwl, "peak_K_exact": peak, "mean_K": float(theta.mean()), "seconds": time.time() - t0,
-           "total_w": a.total_w, "side_mm": a.side_mm, "package": pkg, "lambda_T": term.lam,
+           "total_w": a.total_w, "power_csv": a.power_csv,
+           "target_density": float(params.target_density), "side_mm": a.side_mm, "package": pkg, "lambda_T": term.lam,
            "thermal_calls": term.calls, "history": term.history}
     (out / "results.json").write_text(json.dumps(res, indent=1))
     np.savez_compressed(out / "result.npz", pos=pos.numpy(), theta=theta, power=power)

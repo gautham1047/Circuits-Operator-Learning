@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 import torch
 
-from thermal_op.dreamplace_thermal import ThermalInflation, ThermalTerm, exact_peak, synthetic_power
+from thermal_op.dreamplace_thermal import ThermalInflation, ThermalTerm, exact_peak, power_from_csv, synthetic_power
 from thermal_op.package import hotspot_params
 from thermal_op.placement import SolverThermal
 
@@ -75,3 +75,13 @@ def test_inflation_map_is_relative_temperature():
     assert m.shape == (N, N)
     assert float(m.median()) == pytest.approx(1.0, abs=0.05) and float(m.max()) > 1.0
     assert len(infl.rounds) == 1
+
+
+def test_power_from_csv(tmp_path):
+    db = fake_db(n_mov=3, n_fix=1, n_fill=2)
+    db.node_names = np.array([b"u1", b"a\\[0\\]", b"u3", b"tap0", b"f0", b"f1"])
+    csv = tmp_path / "p.csv"
+    csv.write_text("# die 0 0 10 10\nu1,0,0,1,1,NAND2_X1,2e-6\na[0],0,0,1,1,DFF_X1,6e-6\nnot_placed,0,0,1,1,X,1\n")
+    p = power_from_csv(db, csv)
+    assert p.tolist() == pytest.approx([2e-6, 6e-6, 0.0, 0.0])          # escaped name matched, missing ones zero
+    assert power_from_csv(db, csv, 8.0).tolist() == pytest.approx([2.0, 6.0, 0.0, 0.0])
