@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--threads", type=int, default=os.cpu_count())
     a = ap.parse_args()
+    if a.inflate and a.arm != "density":
+        ap.error("--inflate works with --arm density only")
     if a.power_csv:
         a.power_csv = str(Path(a.power_csv).expanduser().resolve())   # before the chdir below
 
@@ -141,6 +143,7 @@ def main():
         after = legalize(pos)
         d = (after.data - before).abs()
         dist = d[:nm] + d[nn:nn + nm]
+        field.area_overflow.reset()                          # cell inflation is undone by now
         of, _ = field.area_overflow(before)
         cells = charge_map(field.area_overflow, before, fillers=False)
         k = cells.shape[0] // 64

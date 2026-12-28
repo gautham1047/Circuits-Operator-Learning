@@ -215,6 +215,8 @@ _ORIG = {}
 def enable_charge(field: ChargeField):
     def build_pot(self, params, placedb, dc, nx, ny, name, **kw):
         orig = _ORIG[type(self)]["build_electric_potential"]
+        if field.arm == "density":                                # stock op: cell inflation needs its reset()
+            return orig(self, params, placedb, dc, nx, ny, name, **kw)
         op = field.density_op(lambda n: orig(self, params, placedb, dc, n or nx, n or ny, name, **kw))
         dc.node_areas = torch.as_tensor(field.precond_charge()).to(dc.node_areas)
         return op
@@ -222,6 +224,8 @@ def enable_charge(field: ChargeField):
     def build_of(self, params, placedb, dc, nx, ny):
         orig = _ORIG[type(self)]["build_electric_overflow"]
         field.area_overflow = orig(self, params, placedb, dc, nx, ny)            # real area, for reporting
+        if field.arm == "density":
+            return orig(self, params, placedb, dc, nx, ny)
         return field.overflow_op(lambda n: orig(self, params, placedb, dc, n or nx, n or ny))
 
     for cls in _placeobj_classes():
