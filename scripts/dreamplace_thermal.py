@@ -28,7 +28,7 @@ import torch  # noqa: E402
 from thermal_op.dreamplace_thermal import (  # noqa: E402
     ThermalInflation, ThermalTerm, disable, disable_inflation, enable, enable_inflation, exact_peak, power_from_csv, synthetic_power,
 )
-from thermal_op.placement import OperatorThermal, SolverThermal  # noqa: E402
+from thermal_op.placement import KernelThermal, OperatorThermal, PowerBlur, SolverThermal  # noqa: E402
 
 # A lidded large-die package: 400 um die, 30 um solder TIM, 3 mm Cu lid, 6 mm Cu
 # base, liquid cold plate. Scaled to --side-mm with the same ratios.
@@ -56,6 +56,10 @@ def main():
     ap.add_argument("--model", default=None, help="FNO model.pt; omit for the exact-solver backend")
     ap.add_argument("--inflate", action="store_true",
                     help="thermal-driven density: inflate cells in hot regions (instead of / besides --ratio)")
+    ap.add_argument("--inflate-map", choices=("thermal", "power"), default="thermal",
+                    help="what drives inflation: the temperature map, or (control) power density alone")
+    ap.add_argument("--blur-mm", type=float, default=0.0, help="Gaussian blur of the power map [mm] for --inflate-map power")
+    ap.add_argument("--kernel", action="store_true", help="exact backend from a precomputed kernel instead of one solve per map")
     ap.add_argument("--inflate-percentile", type=float, default=50.0,
                     help="bins hotter than this percentile of the temperature map inflate")
     ap.add_argument("--inflate-exponent", type=float, default=2.0, help="inflation = (T / T_pct) ** exponent")
@@ -105,12 +109,17 @@ def main():
         power = synthetic_power(placedb, a.total_w, seed=a.power_seed, block=a.module_cells,
                                 activity=tuple(a.activity))
     device = "cuda" if a.gpu else "cpu"
-    backend = OperatorThermal.load(a.model, pkg, device) if a.model else SolverThermal(pkg)
+    if a.model:
+        backend = OperatorThermal.load(a.model, pkg, device)
+    else:
+        backend = KernelThermal(pkg, device=device) if a.kernel else SolverThermal(pkg)
     term = ThermalTerm(placedb, power, side, backend, ratio=a.ratio, start_iter=a.start_iter, every=a.every)
     if a.ratio > 0:
         enable(term)
     infl = None
     if a.inflate:
+        if a.inflate_map == "power":
+            backend = PowerBlur(pkg, sigma=a.blur_mm * 1e-3)
         infl = ThermalInflation(placedb, power, side, backend, percentile=a.inflate_percentile)
         infl.configure(params)
         params.route_opt_adjust_exponent, params.max_route_opt_adjust_rate = a.inflate_exponent, a.inflate_max
@@ -125,7 +134,8 @@ def main():
     res = {"design": params.design_name(), "ratio": a.ratio,
            "backend": backend.name if (a.ratio > 0 or a.inflate) else None,
            "inflate": vars(a) if a.inflate else None, "inflation_rounds": infl.rounds if infl else None,
-           "hpwl": hpwl, "peak_K_exact": peak, "mean_K": float(theta.mean()), "seconds": time.time() - t0,
+           "hpwl": hpwl, "peak_K_exact": peak, "peak_K_exact_128": exact_peak(placedb, pos.numpy().astype(np.float64), power, side, pkg, n=128)[0],
+           "mean_K": float(theta.mean()), "seconds": time.time() - t0,
            "total_w": a.total_w, "power_csv": a.power_csv,
            "target_density": float(params.target_density), "side_mm": a.side_mm, "package": pkg, "lambda_T": term.lam,
            "thermal_calls": term.calls, "history": term.history}

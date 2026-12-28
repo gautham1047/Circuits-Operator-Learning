@@ -144,6 +144,66 @@ class SolverThermal:
         return torch.from_numpy(np.stack([self.model.die_rise(p) for p in P])).to(qs)
 
 
+class KernelThermal:
+    """Exact backend from a precomputed kernel: theta = R P, with R the dense
+    (n^2, n^2) table of K per W between die cells. Building R costs one solve per
+    cell (about 12 s at n = 64 on 4 cores); after that a map and its gradient are
+    two matrix-vector products. Same numbers as SolverThermal, to float32
+    rounding; only valid for the package it was built for."""
+
+    name = "kernel"
+
+    def __init__(self, params: dict, n: int = 64, device="cpu", block: int = 256):
+        self.params, self.n = params, n
+        side = params["side"]
+        t0 = time.perf_counter()
+        m = StackModel(make_stack(params), side, side, n, n)
+        ids = m.die_values(np.arange(m.n)).ravel()                 # unknown number of each die cell
+        R = np.empty((n * n, n * n), dtype=np.float32)
+        for s in range(0, n * n, block):
+            cols = ids[s:s + block]
+            B = np.zeros((m.n, len(cols)))
+            B[cols, np.arange(len(cols))] = 1.0
+            R[:, s:s + block] = m._lu.solve(B)[ids]
+        self.R = torch.from_numpy(R).to(device)
+        self.build_s = time.perf_counter() - t0
+        self.cell_area = (side / n) ** 2
+
+    def __call__(self, q: torch.Tensor) -> torch.Tensor:
+        P = (q * self.cell_area).reshape(-1).to(self.R)
+        return (self.R @ P).reshape(self.n, self.n).to(q)
+
+    @torch.no_grad()
+    def batch(self, qs: torch.Tensor) -> torch.Tensor:
+        P = (qs * self.cell_area).reshape(len(qs), -1).to(self.R)
+        return (P @ self.R.T).reshape(len(qs), self.n, self.n).to(qs)
+
+
+class PowerBlur:
+    """Control, not a thermal model: returns the power density itself, optionally
+    smoothed with a Gaussian of `sigma` [m] (edges reflect). It has no package and no
+    units of kelvin; use it only where the map's scale cancels, as in
+    ThermalInflation, to test whether the temperature map adds anything."""
+
+    name = "power"
+
+    def __init__(self, params: dict, n: int = 64, sigma: float = 0.0):
+        d = params["side"] / n
+        self.n, self.name = n, "power" if sigma <= 0 else f"power-blur-{sigma * 1e3:g}mm"
+        i = torch.arange(n, dtype=torch.float64)
+        if sigma <= 0:
+            self.K = torch.eye(n, dtype=torch.float64)
+        else:
+            g = lambda x: torch.exp(-0.5 * (x * d / sigma) ** 2)
+            K = sum(g(i[:, None] - s * i[None] - o) for s, o in
+                    [(1, 2 * n * k) for k in range(-2, 3)] + [(-1, 2 * n * k - 1) for k in range(-2, 3)])
+            self.K = K / K.sum(1, keepdim=True)
+
+    def __call__(self, q: torch.Tensor) -> torch.Tensor:
+        K = self.K.to(q)
+        return K @ q @ K.T
+
+
 class OperatorThermal:
     """FNO backend, through the same power normalization it was trained with."""
 

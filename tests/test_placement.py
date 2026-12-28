@@ -7,7 +7,7 @@ import torch
 from thermal_op.models import build_model
 from thermal_op.package import hotspot_params
 from thermal_op.placement import (
-    OperatorThermal, PowerRaster, SolverThermal, gpu_design, hpwl, legalize, net_tensors, pairwise_overlap,
+    KernelThermal, OperatorThermal, PowerBlur, PowerRaster, SolverThermal, gpu_design, hpwl, legalize, net_tensors, pairwise_overlap,
     place, power_map, smooth_peak, swap_refine, wa_wirelength,
 )
 
@@ -113,3 +113,29 @@ def test_place_and_swap_refine(small_gpu):
     assert cost(x, y) <= cost(r.x, r.y) - 0.02 * len(log) + 1e-9      # every accepted swap gains > 0.02 K
     t = lambda a: torch.tensor(a)
     assert float(pairwise_overlap(t(x), t(y), t(d.w), t(d.h))) < 1e-15
+
+
+def test_kernel_matches_solver_and_gradient():
+    pkg = hotspot_params(side=10e-3)
+    ker, sol = KernelThermal(pkg, n=16), SolverThermal(pkg, n=16)
+    q = torch.rand(16, 16, dtype=torch.float64) * 1e6
+    out = []
+    for b in (ker, sol):
+        x = q.clone().requires_grad_(True)
+        th = b(x)
+        smooth_peak(th).backward()
+        out.append((th.detach(), x.grad))
+    assert torch.allclose(out[0][0], out[1][0], rtol=1e-5)
+    assert torch.allclose(out[0][1], out[1][1], rtol=1e-3)
+    assert torch.allclose(ker.batch(q[None])[0], out[1][0], rtol=1e-5)
+
+
+def test_power_blur_control():
+    pkg = hotspot_params(side=10e-3)
+    q = torch.zeros(16, 16, dtype=torch.float64)
+    q[0, 3] = 1.0
+    assert torch.equal(PowerBlur(pkg, n=16)(q), q)
+    b = PowerBlur(pkg, n=16, sigma=1e-3)(q)
+    assert b.max() < 0.5 and b[0, 3] == b.max()
+    flat = torch.full((16, 16), 2.0, dtype=torch.float64)
+    assert torch.allclose(PowerBlur(pkg, n=16, sigma=1e-3)(flat), flat)
