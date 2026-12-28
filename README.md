@@ -259,7 +259,7 @@ area (`density`, stock), its power (`power`, `heat`) or both (`mixed`), and the 
 the package's thermal response (solver, or the FNO with `--model`).
 
 adaptec1, 25 mm, 300 W, mean of three synthetic power patterns. Peaks rescored with the sublayered solver
-from branch `placement-controls`; the single-node-per-layer solver this script uses reads 4-11% lower.
+from branch `placement-controls`; the single-node-per-layer solver this script uses reads 4-10% lower.
 
 | arm | HPWL | peak |
 |---|---|---|
