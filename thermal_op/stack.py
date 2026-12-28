@@ -53,6 +53,22 @@ class Stack:
                    r_convec=0.1)
 
 
+def refine_stack(stack: Stack, die: int = 4, spreader: int = 4, sink: int = 2, growth: float = 2.0) -> Stack:
+    """Split the die, spreader and sink into sublayers, thinnest nearest the heat source.
+
+    One node per layer (what HotSpot's grid model does too) treats each layer as
+    isothermal through its thickness, which over-spreads heat in the thick copper and
+    under-reads mm-scale temperature contrast by 25-30% against the 3D heat equation
+    in the 25 mm test package (tests/test_stack.py). The default split recovers about
+    two thirds of that gap for roughly four times the solve cost."""
+    parts, out = {"die": die, "spreader": spreader, "sink": sink}, []
+    for l in stack.layers:
+        w = growth ** np.arange(parts.get(l.name, 1))
+        out += [Layer(l.name if i == 0 else f"{l.name}_{i}", l.thickness * x, l.k, l.side)
+                for i, x in enumerate(w / w.sum())]
+    return Stack(out, stack.r_convec)
+
+
 def _edges(die_len: float, n_die: int, outer: list, n_per_band: int, growth: float = 1.35):
     """Cell edges along one axis, centred at 0: uniform over the die, then
     geometrically growing bands out to each extent in `outer` (sorted)."""
@@ -86,7 +102,7 @@ class StackModel:
     _A: sp.csr_matrix = field(init=False, repr=False)
 
     def __post_init__(self):
-        outs = [l.side for l in self.stack.layers if l.side]
+        outs = sorted({l.side for l in self.stack.layers if l.side})    # layers may share a footprint
         self.xe = _edges(self.die_w, self.nx, outs, self.n_per_band)
         self.ye = _edges(self.die_h, self.ny, outs, self.n_per_band)
         self.dx, self.dy = np.diff(self.xe), np.diff(self.ye)

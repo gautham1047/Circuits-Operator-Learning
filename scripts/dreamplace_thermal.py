@@ -60,6 +60,7 @@ def main():
                     help="what drives inflation: the temperature map, or (control) power density alone")
     ap.add_argument("--blur-mm", type=float, default=0.0, help="Gaussian blur of the power map [mm] for --inflate-map power")
     ap.add_argument("--kernel", action="store_true", help="exact backend from a precomputed kernel instead of one solve per map")
+    ap.add_argument("--refine", action="store_true", help="guide with the sublayered solver (closer to 3D, slower)")
     ap.add_argument("--inflate-percentile", type=float, default=50.0,
                     help="bins hotter than this percentile of the temperature map inflate")
     ap.add_argument("--inflate-exponent", type=float, default=2.0, help="inflation = (T / T_pct) ** exponent")
@@ -112,7 +113,7 @@ def main():
     if a.model:
         backend = OperatorThermal.load(a.model, pkg, device)
     else:
-        backend = KernelThermal(pkg, device=device) if a.kernel else SolverThermal(pkg)
+        backend = KernelThermal(pkg, device=device, refine=a.refine) if a.kernel else SolverThermal(pkg, refine=a.refine)
     term = ThermalTerm(placedb, power, side, backend, ratio=a.ratio, start_iter=a.start_iter, every=a.every)
     if a.ratio > 0:
         enable(term)
@@ -135,6 +136,7 @@ def main():
            "backend": backend.name if (a.ratio > 0 or a.inflate) else None,
            "inflate": vars(a) if a.inflate else None, "inflation_rounds": infl.rounds if infl else None,
            "hpwl": hpwl, "peak_K_exact": peak, "peak_K_exact_128": exact_peak(placedb, pos.numpy().astype(np.float64), power, side, pkg, n=128)[0],
+           "peak_K_refined": exact_peak(placedb, pos.numpy().astype(np.float64), power, side, pkg, refine=True)[0],
            "mean_K": float(theta.mean()), "seconds": time.time() - t0,
            "total_w": a.total_w, "power_csv": a.power_csv,
            "target_density": float(params.target_density), "side_mm": a.side_mm, "package": pkg, "lambda_T": term.lam,

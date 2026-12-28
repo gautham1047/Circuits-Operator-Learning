@@ -183,9 +183,10 @@ def disable():
         cls.obj_fn = _ORIG.pop(cls)
 
 
-def exact_peak(placedb, pos: np.ndarray, power_w: np.ndarray, side_m: float, params: dict, n: int = 64):
+def exact_peak(placedb, pos: np.ndarray, power_w: np.ndarray, side_m: float, params: dict, n: int = 64,
+               refine: bool = False):
     """Peak rise [K] and theta map of a final placement, with the exact solver."""
-    term = ThermalTerm(placedb, power_w, side_m, SolverThermal(params, n), n=n)
+    term = ThermalTerm(placedb, power_w, side_m, SolverThermal(params, n, refine), n=n)
     with torch.no_grad():
         th = term.peak_map(torch.as_tensor(pos, dtype=torch.float64))
     return float(th.max()), th.numpy()

@@ -36,7 +36,7 @@ import torch
 
 from .constants import DT_REF
 from .package import PARAM_NAMES, PARAM_REFS, Q_REF, make_stack
-from .stack import StackModel
+from .stack import StackModel, refine_stack
 
 
 # --------------------------------------------------------------------------- power raster
@@ -127,11 +127,12 @@ class SolverThermal:
 
     name = "solver"
 
-    def __init__(self, params: dict, n: int = 64):
+    def __init__(self, params: dict, n: int = 64, refine: bool = False):
         self.params, self.n = params, n
         side = params["side"]
         t0 = time.perf_counter()
-        self.model = StackModel(make_stack(params), side, side, n, n)
+        stack = make_stack(params)
+        self.model = StackModel(refine_stack(stack) if refine else stack, side, side, n, n)
         self.build_s = time.perf_counter() - t0
         self.cell_area = (side / n) ** 2
 
@@ -153,11 +154,12 @@ class KernelThermal:
 
     name = "kernel"
 
-    def __init__(self, params: dict, n: int = 64, device="cpu", block: int = 256):
+    def __init__(self, params: dict, n: int = 64, device="cpu", block: int = 256, refine: bool = False):
         self.params, self.n = params, n
         side = params["side"]
         t0 = time.perf_counter()
-        m = StackModel(make_stack(params), side, side, n, n)
+        stack = make_stack(params)
+        m = StackModel(refine_stack(stack) if refine else stack, side, side, n, n)
         ids = m.die_values(np.arange(m.n)).ravel()                 # unknown number of each die cell
         R = np.empty((n * n, n * n), dtype=np.float32)
         for s in range(0, n * n, block):
