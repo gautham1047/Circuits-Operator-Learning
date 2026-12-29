@@ -49,6 +49,7 @@ def main():
                     help="per-instance power (scripts/orfs_power.tcl output) instead of synthetic power")
     ap.add_argument("--target-density", type=float, default=None, help="override target_density")
     ap.add_argument("--power-seed", type=int, default=0)
+    ap.add_argument("--place-seed", type=int, default=None, help="override DREAMPlace's random_seed (starting noise, fillers)")
     ap.add_argument("--module-cells", type=int, default=4000, help="cells per synthetic module (one activity each)")
     ap.add_argument("--activity", type=float, nargs=2, default=(0.1, 4.0), help="module activity range, log-uniform")
     ap.add_argument("--ratio", type=float, default=0.05, help="thermal term / wirelength at switch-on; 0 = baseline")
@@ -98,6 +99,8 @@ def main():
         params.aux_input = a.aux
     if a.target_density:
         params.target_density = a.target_density
+    if a.place_seed is not None:
+        params.random_seed = a.place_seed
     params.gpu, params.num_threads, params.plot_flag = a.gpu, a.threads, 0
     out = Path(a.out).expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)

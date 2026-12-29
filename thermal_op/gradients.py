@@ -50,24 +50,28 @@ def rand_direction(seed: int, n: int) -> np.ndarray:
     return np.random.default_rng([int(seed), 7919]).standard_normal((n, n))
 
 
+def package_gradients(model: StackModel, theta: np.ndarray, seeds, beta: float):
+    """(peak, rand) gradient targets [K/W] of samples that share one factored model."""
+    n = theta.shape[1]
+    peak = np.stack([model.die_rise(_softmax_weights(t.astype(np.float64), beta)) for t in theta])
+    rand = np.stack([model.die_rise(rand_direction(s, n)) for s in seeds])
+    return peak.astype(np.float32), rand.astype(np.float32)
+
+
 def _group_worker(args):
     """All samples of one package (identical params): factor once, two adjoint solves each."""
-    params_row, q, theta, seeds, beta = args
+    params_row, q, theta, seeds, beta, sub = args
     p = dict(zip(PARAM_NAMES, map(float, params_row)))
     n = q.shape[1]
-    model = StackModel(make_stack(p), p["side"], p["side"], n, n)
-    peak, rand = np.empty(q.shape, np.float32), np.empty(q.shape, np.float32)
-    for i in range(len(q)):
-        peak[i] = model.die_rise(_softmax_weights(theta[i].astype(np.float64), beta))
-        rand[i] = model.die_rise(rand_direction(seeds[i], n))
-    return peak, rand
+    model = StackModel(make_stack(p, sub), p["side"], p["side"], n, n)
+    return package_gradients(model, theta, seeds, beta)
 
 
 def write_gradients(data_dir, beta: float = 2.0, workers: int | None = None, progress: bool = True,
-                    log=print) -> Path:
+                    log=print, info: dict | None = None) -> Path:
     """Add grad_*.npz next to every shard of a package dataset (skips shards already done)."""
     d = Path(data_dir)
-    info = json.loads((d / "dataset.json").read_text(encoding="utf-8"))
+    info = info or json.loads((d / "dataset.json").read_text(encoding="utf-8"))
     meta_path = d / "gradients.json"
     if meta_path.exists():
         old = json.loads(meta_path.read_text())
@@ -92,7 +96,7 @@ def write_gradients(data_dir, beta: float = 2.0, workers: int | None = None, pro
             for i, k in enumerate(keys):
                 groups.setdefault(k, []).append(i)
             idx = list(groups.values())
-            jobs = [(params[g[0]], q[g], theta[g], seeds[g], beta) for g in idx]
+            jobs = [(params[g[0]], q[g], theta[g], seeds[g], beta, bool(info.get("sublayers"))) for g in idx]
             it = pool.imap(_group_worker, jobs) if pool else map(_group_worker, jobs)
             peak, rand = np.empty(q.shape, np.float32), np.empty(q.shape, np.float32)
             for g, (pk, rd) in zip(idx, it):

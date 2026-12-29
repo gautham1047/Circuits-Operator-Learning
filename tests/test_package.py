@@ -61,3 +61,23 @@ def test_linear_in_power():
     a = solve_package(p, m)
     p2 = PackageProblem(q=3.0 * p.q, params=p.params)
     assert np.allclose(solve_package(p2, m), 3.0 * a, rtol=1e-12)
+
+
+def test_relabel_matches_sublayered_generation(tmp_path):
+    """Relabelling keeps the power maps and gives what generating with sublayers gives, gradients included."""
+    from dataclasses import replace
+
+    from thermal_op.gradients import load_gradients, write_gradients
+    from thermal_op.package import LARGE_PACKAGE, load_package_raw, relabel_dataset, write_package_dataset
+
+    gcfg = GeneratorConfig(resolution=16, family="soc")
+    kw = dict(pcfg=replace(LARGE_PACKAGE), gcfg=gcfg, seed=3, workers=1, shard_size=3, progress=False)
+    write_package_dataset(tmp_path / "old", 2, 2, **kw)
+    write_package_dataset(tmp_path / "new", 2, 2, sublayers=True, **kw)
+    relabel_dataset(tmp_path / "old", tmp_path / "re", beta=2.0, workers=1, log=lambda m: None)
+    old, new, re = (load_package_raw(tmp_path / d) for d in ("old", "new", "re"))
+    assert np.array_equal(old["q"], re["q"]) and re["info"]["sublayers"]
+    assert np.allclose(re["theta"], new["theta"], rtol=1e-4)
+    assert (re["theta"].max((1, 2)) > old["theta"].max((1, 2))).all()
+    write_gradients(tmp_path / "new", workers=1, progress=False)
+    assert np.allclose(load_gradients(tmp_path / "new")[0], load_gradients(tmp_path / "re")[0], rtol=1e-3, atol=1e-6)

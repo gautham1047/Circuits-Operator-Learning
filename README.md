@@ -235,6 +235,11 @@ On the nangate45 JPEG encoder (58k gates), mapped to the same 25 mm, 300 W die:
 | 83% utilization | 30.8 K | 28.6 K at +6.4% HPWL | 28.1 K at +2.6% |
 | 50% utilization | 36.6 K | 34.2 K at +5.9% | 31.6 K at +5.9% (FNO: 31.5 K) |
 
+These JPEG numbers used a 512 x 512 density grid, whose bins are smaller than the cells. Below target density 1 that
+leaves an overflow that spreading cannot remove, so wirelength keeps climbing until the iteration limit and the
+spreading column looks worse than it is. Use `num_bins_x = num_bins_y = 256` for a design this size
+(`results/README.md` has the corrected comparison).
+
 The design is physically 0.3-0.4 mm wide, so only its per-gate power pattern is
 real; its size and total power are scaled to the large-die case. Vectorless
 activity is fairly even across the design, so the hotspots are milder than with

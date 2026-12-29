@@ -49,6 +49,8 @@ def main():
                     help="soc: industry-scale floorplans (stack only; real blocks from --source texture the tiles)")
     ap.add_argument("--package", default="default", choices=sorted(PACKAGE_PRESETS),
                     help="stack only: package parameter ranges (large: 8-32 mm dies, lids, liquid cooling)")
+    ap.add_argument("--sublayers", action="store_true",
+                    help="stack only: label with the sublayered solver (closer to 3D, about 5x slower)")
     ap.add_argument("--notch-prob", type=float, default=0.0, help="chance of a non-rectangular die")
     ap.add_argument("--seed", type=int, default=0, help="first seed; sample i uses seed+i")
     ap.add_argument("--workers", type=int, default=None, help="processes (default: CPU count - 1)")
@@ -66,7 +68,7 @@ def main():
         if a.side_mm:
             pcfg = replace(pcfg, side_mm=tuple(a.side_mm))
         out = write_package_dataset(a.out, a.n, a.maps_per_package, pcfg=pcfg, gcfg=cfg, seed=a.seed,
-                                    workers=a.workers, shard_size=a.shard_size, source=a.source)
+                                    workers=a.workers, shard_size=a.shard_size, source=a.source, sublayers=a.sublayers)
         print(f"Done: {out}")
         return
     print(f"Generating {a.n} samples at {a.res}x{a.res} (refine {a.refine}) -> {a.out}")

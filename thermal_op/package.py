@@ -42,7 +42,7 @@ import numpy as np
 
 from .constants import DT_REF, W_PER_CM2
 from .layouts import FAMILIES, GeneratorConfig, sample_power
-from .stack import Layer, Stack, StackModel
+from .stack import Layer, Stack, StackModel, refine_stack
 
 FORMAT_VERSION = 2
 Q_REF = 100.0 * W_PER_CM2           # W/m^2
@@ -72,12 +72,14 @@ def hotspot_params(side=16e-3, t_die=150e-6, k_die=130.0) -> dict:
                 side_spr=30e-3, t_sink=6.9e-3, side_sink=60e-3, r_convec=0.1)
 
 
-def make_stack(p: dict) -> Stack:
-    return Stack(layers=[Layer("die", p["t_die"], p["k_die"]),
-                         Layer("tim", p["t_tim"], p["k_tim"]),
-                         Layer("spreader", p["t_spr"], 400.0, side=p["side_spr"]),
-                         Layer("sink", p["t_sink"], 400.0, side=p["side_sink"])],
-                 r_convec=p["r_convec"])
+def make_stack(p: dict, sublayers: bool = False) -> Stack:
+    """sublayers=True splits the die, spreader and sink (stack.refine_stack): closer to 3D, slower."""
+    s = Stack(layers=[Layer("die", p["t_die"], p["k_die"]),
+                      Layer("tim", p["t_tim"], p["k_tim"]),
+                      Layer("spreader", p["t_spr"], 400.0, side=p["side_spr"]),
+                      Layer("sink", p["t_sink"], 400.0, side=p["side_sink"])],
+              r_convec=p["r_convec"])
+    return refine_stack(s) if sublayers else s
 
 
 # --------------------------------------------------------------------------- problem
@@ -229,7 +231,7 @@ def _package_worker(args):
     """One package: sample params, factor once, solve `maps` power maps.
     With a real-design source each map is a composed die with its own size, so
     the package is rescaled to it and factored per map."""
-    pkg_id, seed, pcfg_d, gcfg_d, maps, source, soc_d = args
+    pkg_id, seed, pcfg_d, gcfg_d, maps, source, soc_d, sub = args
     rng = np.random.default_rng(seed)
     pcfg, gcfg = PackageConfig(**pcfg_d), GeneratorConfig(**gcfg_d)
     base = sample_params(rng, pcfg)
@@ -242,7 +244,7 @@ def _package_worker(args):
         patterns = _patterns(source) if source else None
     if source is None or soc:
         t0 = time.perf_counter()
-        model = StackModel(make_stack(params), params["side"], params["side"], n, n)
+        model = StackModel(make_stack(params, sub), params["side"], params["side"], n, n)
         t_build = time.perf_counter() - t0
     recs = []
     for j in range(maps):
@@ -256,7 +258,7 @@ def _package_worker(args):
             q, side, meta = compose_die(rng, _blocks(source), ComposeConfig(resolution=n))
             params = with_die_side(base, side)
             t0 = time.perf_counter()
-            model = StackModel(make_stack(params), side, side, n, n)
+            model = StackModel(make_stack(params, sub), side, side, n, n)
             t_build = time.perf_counter() - t0
         prob = PackageProblem(q=q, params=params, T_amb=gcfg.T_amb)
         t1 = time.perf_counter()
@@ -278,7 +280,7 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
                           pcfg: PackageConfig | None = None, gcfg: GeneratorConfig | None = None,
                           seed: int = 0, workers: int | None = None, shard_size: int = 256,
                           progress: bool = True, source: str | None = None,
-                          soc: dict | None = None) -> Path:
+                          soc: dict | None = None, sublayers: bool = False) -> Path:
     """n_packages * maps_per_package samples. Package i uses seed + i, so any
     sample is reproducible from (configs, seed, package, map).
 
@@ -288,7 +290,9 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
 
     gcfg.family="soc" draws industry-scale floorplans (thermal_op.soc) at the
     package's die size; `soc` overrides SocConfig fields, and `source`, if
-    given, supplies real block patterns for logic-tile texture."""
+    given, supplies real block patterns for logic-tile texture.
+
+    sublayers=True labels with the sublayered solver (stack.refine_stack)."""
     pcfg, gcfg = pcfg or PackageConfig(), gcfg or GeneratorConfig()
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -296,7 +300,7 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
         raise FileExistsError(f"{out} already holds a dataset; pick a new directory")
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
     src = str(Path(source).resolve()) if source else None
-    jobs = [(i, seed + i, pcfg.to_dict(), gcfg.to_dict(), maps_per_package, src, soc) for i in range(n_packages)]
+    jobs = [(i, seed + i, pcfg.to_dict(), gcfg.to_dict(), maps_per_package, src, soc, sublayers) for i in range(n_packages)]
     total = n_packages * maps_per_package
 
     shards, buf, done, t0 = [], [], 0, time.perf_counter()
@@ -337,7 +341,7 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
     info = {
         "format_version": FORMAT_VERSION, "model": "stack", "power_source": src or "synthetic",
         "n_samples": total, "n_packages": n_packages, "maps_per_package": maps_per_package,
-        "resolution": gcfg.resolution, "seed_start": seed,
+        "resolution": gcfg.resolution, "seed_start": seed, "sublayers": sublayers,
         "input_channels": list(INPUT_CHANNELS), "output_channels": list(OUTPUT_CHANNELS),
         "param_names": list(PARAM_NAMES), "param_refs": PARAM_REFS.tolist(),
         "q_ref_w_m2": Q_REF, "dt_ref_k": DT_REF,
@@ -347,6 +351,75 @@ def write_package_dataset(out_dir, n_packages: int, maps_per_package: int = 8, *
     }
     (out / "dataset.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     return out
+
+
+def _relabel_worker(args):
+    """Samples sharing one package: factor the sublayered model once, solve each power map and,
+    with `beta`, the two adjoint gradient targets of gradients.py."""
+    params_row, q, seeds, beta = args
+    p = dict(zip(PARAM_NAMES, map(float, params_row)))
+    n = q.shape[1]
+    model = StackModel(make_stack(p, True), p["side"], p["side"], n, n)
+    cell = (p["side"] / n) ** 2
+    theta = np.stack([model.die_rise(m.astype(np.float64) * cell) for m in q]).astype(np.float32)
+    if beta is None:
+        return theta, None, None
+    from .gradients import package_gradients
+    return (theta, *package_gradients(model, theta, seeds, beta))
+
+
+def relabel_dataset(src, dst, beta: float | None = None, workers: int | None = None, log=print) -> Path:
+    """Copy a package dataset with its temperatures re-solved by the sublayered model.
+
+    Power maps, packages and order stay the same. The old gradients belong to the old solver, so
+    they are not copied; give `beta` to compute new ones from the same factorizations.
+    Interrupted runs resume by shard."""
+    src, dst = Path(src), Path(dst)
+    info = json.loads((src / "dataset.json").read_text(encoding="utf-8"))
+    if info.get("model") != "stack":
+        raise ValueError(f"{src} is not a package dataset")
+    if (dst / "dataset.json").exists():
+        return dst
+    dst.mkdir(parents=True, exist_ok=True)
+    workers = workers or max(1, os.cpu_count() or 1)
+    pool = get_context("spawn").Pool(workers) if workers > 1 else None
+    t0, done, diff = time.perf_counter(), 0, []
+    try:
+        for s in info["shards"]:
+            z = np.load(src / s["file"])
+            old = z["theta"]
+            if (dst / s["file"]).exists():
+                theta = np.load(dst / s["file"])["theta"]
+            else:
+                q, params, groups = z["q"], z["params"], {}
+                for i, r in enumerate(params):
+                    groups.setdefault(tuple(r), []).append(i)
+                idx = list(groups.values())
+                seeds = z["seed"].astype(np.int64) * 64 + z["map"].astype(np.int64)    # as in write_gradients
+                jobs = [(params[g[0]], q[g], seeds[g], beta) for g in idx]
+                theta, peak, rand = (np.empty(old.shape, np.float32) for _ in range(3))
+                for g, (th, pk, rd) in zip(idx, pool.imap(_relabel_worker, jobs) if pool else map(_relabel_worker, jobs)):
+                    theta[g] = th
+                    if beta is not None:
+                        peak[g], rand[g] = pk, rd
+                if beta is not None:
+                    np.savez_compressed(dst / ("grad_" + s["file"].split("_", 1)[1]), peak=peak, rand=rand)
+                tmp = dst / (s["file"] + ".tmp.npz")
+                np.savez_compressed(tmp, **{**{k: z[k] for k in z.files}, "theta": theta})
+                os.replace(tmp, dst / s["file"])
+            diff.append(theta.max((1, 2)) / old.max((1, 2)) - 1)
+            done += len(old)
+            log(f"  relabeled {done}/{info['n_samples']}  peaks {100 * np.concatenate(diff).mean():+.1f}% on average"
+                f"  ({time.perf_counter() - t0:.0f}s)")
+    finally:
+        if pool:
+            pool.close(), pool.join()
+    if beta is not None:
+        from .gradients import write_gradients
+        write_gradients(dst, beta=beta, workers=1, progress=False, info={**info, "sublayers": True})  # fills any gap
+    info.update(sublayers=True, relabeled_from=src.name)
+    (dst / "dataset.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
+    return dst
 
 
 # --------------------------------------------------------------------------- loading
