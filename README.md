@@ -250,3 +250,24 @@ sharpen them.
     python scripts/dreamplace_thermal.py ... --config orfs_jpeg.json --power-csv orfs/jpeg_power.csv \
         --ratio 0 --inflate --inflate-percentile 75 --inflate-exponent 3 --inflate-max 4
 
+
+## Heat instead of density (experiment)
+
+`scripts/dreamplace_thermal.py --arm ...` changes what DREAMPlace's spreading term acts on
+(`thermal_op/charge_density.py`; spectra in `thermal_op/kernels.py`). Each cell's charge can be its
+area (`density`, stock), its power (`power`, `heat`) or both (`mixed`), and the kernel can be Poisson or
+the package's thermal response (solver, or the FNO with `--model`).
+
+adaptec1, 25 mm, 300 W, mean of three synthetic power patterns. Peaks rescored with the sublayered solver
+from branch `placement-controls`; the single-node-per-layer solver this script uses reads 4-10% lower.
+
+| arm | HPWL | peak |
+|---|---|---|
+| density | 0% | 53.6 K |
+| spreading (`--target-density 0.65`) | +14% | 42.2 K |
+| thermal inflation (p75, exp 3, max 4) | +12% | 40.5 K |
+| heat, solver / FNO | +69% / +68% | 37.6 / 37.3 K |
+| mixed, `--whitespace 0.8` | +16% | 33.8 K |
+
+Heat alone lets low-power cells overlap: its force vanishes once power is even, whatever the area.
+`mixed` uses cell power only, not the temperature map.

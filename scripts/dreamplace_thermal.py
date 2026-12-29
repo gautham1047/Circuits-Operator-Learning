@@ -28,6 +28,7 @@ import torch  # noqa: E402
 from thermal_op.dreamplace_thermal import (  # noqa: E402
     ThermalInflation, ThermalTerm, disable, disable_inflation, enable, enable_inflation, exact_peak, power_from_csv, synthetic_power,
 )
+from thermal_op.charge_density import ARMS, ChargeField, charge_map, disable_charge, enable_charge  # noqa: E402
 from thermal_op.placement import KernelThermal, OperatorThermal, PowerBlur, SolverThermal  # noqa: E402
 
 # A lidded large-die package: 400 um die, 30 um solder TIM, 3 mm Cu lid, 6 mm Cu
@@ -67,10 +68,20 @@ def main():
     ap.add_argument("--inflate-max", type=float, default=2.0, help="max area inflation per round")
     ap.add_argument("--inflate-rounds", type=int, default=3)
     ap.add_argument("--inflate-overflow", type=float, default=0.15, help="start inflating below this overflow")
+    ap.add_argument("--arm", choices=ARMS, default="density",
+                    help="what the spreading term acts on (thermal_op.charge_density); density = stock DREAMPlace")
+    ap.add_argument("--whitespace", type=float, default=0.8, help="mixed / waterfill: share of free area given to hot cells")
+    ap.add_argument("--mu", type=float, default=1.0, help="density+heat: weight of the heat energy relative to density")
+    ap.add_argument("--heat-grid", type=int, default=64, help="grid of the heat arms (the FNO needs 64)")
+    ap.add_argument("--macros", choices=("blocked", "power"), default="blocked",
+                    help="fixed macros in the power / heat arms: a full charge, or only their own power")
+    ap.add_argument("--macro-rel", type=float, default=0.15, help="synthetic macro power density / mean cell power density")
     ap.add_argument("--iterations", type=int, default=None, help="override global placement iterations")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--threads", type=int, default=os.cpu_count())
     a = ap.parse_args()
+    if a.inflate and a.arm != "density":
+        ap.error("--inflate works with --arm density only")
     if a.power_csv:
         a.power_csv = str(Path(a.power_csv).expanduser().resolve())   # before the chdir below
 
@@ -108,12 +119,12 @@ def main():
         power = power_from_csv(placedb, a.power_csv, a.total_w)
     else:
         power = synthetic_power(placedb, a.total_w, seed=a.power_seed, block=a.module_cells,
-                                activity=tuple(a.activity))
+                                activity=tuple(a.activity), macro_rel=a.macro_rel)
     device = "cuda" if a.gpu else "cpu"
     if a.model:
         backend = OperatorThermal.load(a.model, pkg, device)
     else:
-        backend = KernelThermal(pkg, device=device, refine=a.refine) if a.kernel else SolverThermal(pkg, refine=a.refine)
+        backend = KernelThermal(pkg, a.heat_grid, device=device, refine=a.refine) if a.kernel else SolverThermal(pkg, a.heat_grid, refine=a.refine)
     term = ThermalTerm(placedb, power, side, backend, ratio=a.ratio, start_iter=a.start_iter, every=a.every)
     if a.ratio > 0:
         enable(term)
@@ -126,9 +137,43 @@ def main():
         params.route_opt_adjust_exponent, params.max_route_opt_adjust_rate = a.inflate_exponent, a.inflate_max
         params.max_num_area_adjust, params.node_area_adjust_overflow = a.inflate_rounds, a.inflate_overflow
         enable_inflation(infl)
+    placedb._target_density = float(params.target_density)
+    field = ChargeField(placedb, power, a.arm, backend=backend, package=pkg, n=a.heat_grid,
+                        whitespace=a.whitespace, mu=a.mu, macros=a.macros)
+    enable_charge(field)
     placer = NonLinearPlace.NonLinearPlace(params, placedb, None)
-    placer(params, placedb, params.global_place_stages[0]["learning_rate"])
-    disable(), disable_inflation()
+    gp = {}
+    legalize = placer.op_collections.legalize_op
+
+    def legalize_and_record(pos):
+        """Global-placement quality before legalization, and how far legalization moves cells."""
+        nm, nn = placedb.num_movable_nodes, placedb.num_nodes
+        t1 = time.time()
+        before = pos.data.clone()
+        after = legalize(pos)
+        d = (after.data - before).abs()
+        dist = d[:nm] + d[nn:nn + nm]
+        field.area_overflow.reset()                          # cell inflation is undone by now
+        of, _ = field.area_overflow(before)
+        cells = charge_map(field.area_overflow, before, fillers=False)
+        k = cells.shape[0] // 64
+        coarse = cells.reshape(64, k, 64, k).mean((1, 3))
+        gp.update(hpwl=float(placer.op_collections.hpwl_op(before)), hpwl_legal=float(placer.op_collections.hpwl_op(after)),
+                  area_overflow=float(of / placedb.total_movable_node_area), max_density_64=float(coarse.max()),
+                  legal_disp_mean_rows=float(dist.mean() / placedb.row_height),
+                  legal_disp_p95_rows=float(dist.double().quantile(0.95) / placedb.row_height),
+                  peak_K=exact_peak(placedb, before.double().numpy(), power, side, pkg)[0],
+                  gp_seconds=t1 - t0, legal_seconds=time.time() - t1)
+        gp["pos"] = before.numpy()
+        return after
+
+    placer.op_collections.legalize_op = legalize_and_record
+    metrics = placer(params, placedb, params.global_place_stages[0]["learning_rate"])
+    disable(), disable_inflation(), disable_charge()
+    gp_pos = gp.pop("pos", None)
+    flat = [m for x in metrics[:-2] for y in x for m in y] if isinstance(metrics[0], list) else []
+    gp["iterations"] = len(flat)
+    trace = [{"hpwl": float(m.hpwl), "charge_overflow": float(m.overflow)} for m in flat[::10]]
     pos = placer.pos[0].data.clone().cpu()
     hpwl = float(placer.op_collections.hpwl_op(placer.pos[0]).item())
     peak, theta = exact_peak(placedb, pos.numpy().astype(np.float64), power, side, pkg)
@@ -140,10 +185,11 @@ def main():
            "mean_K": float(theta.mean()), "seconds": time.time() - t0,
            "total_w": a.total_w, "power_csv": a.power_csv,
            "target_density": float(params.target_density), "side_mm": a.side_mm, "package": pkg, "lambda_T": term.lam,
-           "thermal_calls": term.calls, "history": term.history}
+           "thermal_calls": term.calls, "arm": a.arm,
+           "args": vars(a), "gp": gp, "trace": trace, "history": term.history}
     (out / "results.json").write_text(json.dumps(res, indent=1))
-    np.savez_compressed(out / "result.npz", pos=pos.numpy(), theta=theta, power=power)
-    print(f"{res['design']}: HPWL {hpwl:.4e}  exact peak {peak:.2f} K  ({res['seconds']:.0f} s)  -> {out}")
+    np.savez_compressed(out / "result.npz", pos=pos.numpy(), theta=theta, power=power, gp_pos=gp_pos)
+    print(f"{res['design']} [{a.arm}]: GP area overflow {gp.get('area_overflow', float('nan')):.3f}  HPWL {hpwl:.4e}  exact peak {peak:.2f} K  ({res['seconds']:.0f} s)  -> {out}")
 
 
 if __name__ == "__main__":
