@@ -1,0 +1,138 @@
+a1n/T_p75e5r2_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+a1n/T_p90e5r3_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e5r3_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e0.5r3_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/PB1_p75e0.25r3_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+a1n/P_p90e1r3_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+a1n/P_p75e1r2_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+a1n/PB2_p75e0.25r3_s1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 2 --iterations 3000
+a1n/T_p75e5r2_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+a1n/T_p90e5r3_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e5r3_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e0.5r3_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 0.5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/PB1_p75e0.25r3_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+a1n/P_p90e1r3_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+a1n/P_p75e1r2_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+a1n/PB2_p75e0.25r3_s2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 2 --iterations 3000
+a1n/T_p75e5r2_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+a1n/T_p90e5r3_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e5r3_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e0.5r3_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 0.5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/PB1_p75e0.25r3_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+a1n/P_p90e1r3_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+a1n/P_p75e1r2_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+a1n/PB2_p75e0.25r3_s3|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 2 --iterations 3000
+a1n/T_p75e5r2_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+a1n/T_p90e5r3_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e5r3_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/T_p75e0.5r3_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 0.5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+a1n/PB1_p75e0.25r3_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+a1n/P_p90e1r3_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+a1n/P_p75e1r2_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+a1n/PB2_p75e0.25r3_s4|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 2 --iterations 3000
+adaptec2n/T_p75e5r2_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+adaptec2n/T_p90e5r3_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec2n/T_p75e5r3_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec2n/T_p75e0.5r3_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec2n/PB1_p75e0.25r3_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+adaptec2n/P_p90e1r3_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+adaptec2n/P_p75e1r2_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+adaptec2n/PB2_p75e0.25r3_s1|adaptec2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 2 --iterations 3000
+adaptec2n/M_w0.6_s1|adaptec2|--power-seed 1 --arm mixed --whitespace 0.6 --iterations 3000
+bigblue1n/td0.85|bigblue1|--power-seed 1 --target-density 0.85 --iterations 3000
+bigblue1n/td0.72|bigblue1|--power-seed 1 --target-density 0.72 --iterations 3000
+bigblue1n/td0.58|bigblue1|--power-seed 1 --target-density 0.58 --iterations 3000
+bigblue1n/base|bigblue1|--power-seed 1 --iterations 3000
+bigblue1n/M_w0.15_s1|bigblue1|--power-seed 1 --arm mixed --whitespace 0.15 --iterations 3000
+bigblue1n/M_w0.3_s1|bigblue1|--power-seed 1 --arm mixed --whitespace 0.3 --iterations 3000
+bigblue1n/M_w0.45_s1|bigblue1|--power-seed 1 --arm mixed --whitespace 0.45 --iterations 3000
+bigblue1n/M_w0.6_s1|bigblue1|--power-seed 1 --arm mixed --whitespace 0.6 --iterations 3000
+bigblue1n/T_p75e5r2_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+bigblue1n/T_p90e5r3_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+bigblue1n/T_p75e5r3_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+bigblue1n/T_p75e0.5r3_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+bigblue1n/PB1_p75e0.25r3_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+bigblue1n/P_p90e1r3_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+bigblue1n/P_p75e1r2_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+bigblue1n/PB2_p75e0.25r3_s1|bigblue1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 2 --iterations 3000
+repn/T_p75e5r2_s1_r1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 1
+repn/T_p90e5r3_s1_r1|adaptec1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 1
+repn/P_p75e1r2_s1_r1|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 1
+repn/P_p90e1r3_s1_r1|adaptec1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 1
+repn/T_p75e5r2_s2_r1|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 1
+repn/T_p90e5r3_s2_r1|adaptec1|--power-seed 2 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 1
+repn/P_p75e1r2_s2_r1|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 1
+repn/P_p90e1r3_s2_r1|adaptec1|--power-seed 2 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 1
+repn/T_p75e5r2_s3_r1|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 1
+repn/T_p90e5r3_s3_r1|adaptec1|--power-seed 3 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 1
+repn/P_p75e1r2_s3_r1|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 1
+repn/P_p90e1r3_s3_r1|adaptec1|--power-seed 3 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 1
+repn/T_p75e5r2_s4_r1|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 1
+repn/T_p90e5r3_s4_r1|adaptec1|--power-seed 4 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 1
+repn/P_p75e1r2_s4_r1|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 1
+repn/P_p90e1r3_s4_r1|adaptec1|--power-seed 4 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 1
+repn/T_p75e5r2_s1_r2|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 2
+repn/T_p90e5r3_s1_r2|adaptec1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 2
+repn/P_p75e1r2_s1_r2|adaptec1|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 2
+repn/P_p90e1r3_s1_r2|adaptec1|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 2
+repn/T_p75e5r2_s2_r2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 2
+repn/T_p90e5r3_s2_r2|adaptec1|--power-seed 2 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 2
+repn/P_p75e1r2_s2_r2|adaptec1|--power-seed 2 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 2
+repn/P_p90e1r3_s2_r2|adaptec1|--power-seed 2 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 2
+repn/T_p75e5r2_s3_r2|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 2
+repn/T_p90e5r3_s3_r2|adaptec1|--power-seed 3 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 2
+repn/P_p75e1r2_s3_r2|adaptec1|--power-seed 3 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 2
+repn/P_p90e1r3_s3_r2|adaptec1|--power-seed 3 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 2
+repn/T_p75e5r2_s4_r2|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000 --place-seed 2
+repn/T_p90e5r3_s4_r2|adaptec1|--power-seed 4 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000 --place-seed 2
+repn/P_p75e1r2_s4_r2|adaptec1|--power-seed 4 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000 --place-seed 2
+repn/P_p90e1r3_s4_r2|adaptec1|--power-seed 4 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000 --place-seed 2
+adaptec3n/base|adaptec3|--power-seed 1 --iterations 3000
+adaptec3n/td0.85|adaptec3|--power-seed 1 --target-density 0.85 --iterations 3000
+adaptec3n/td0.72|adaptec3|--power-seed 1 --target-density 0.72 --iterations 3000
+adaptec3n/M_w0.15_s1|adaptec3|--power-seed 1 --arm mixed --whitespace 0.15 --iterations 3000
+adaptec3n/M_w0.3_s1|adaptec3|--power-seed 1 --arm mixed --whitespace 0.3 --iterations 3000
+adaptec3n/M_w0.45_s1|adaptec3|--power-seed 1 --arm mixed --whitespace 0.45 --iterations 3000
+adaptec3n/T_p75e5r2_s1|adaptec3|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+adaptec3n/T_p75e5r3_s1|adaptec3|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec3n/T_p90e5r3_s1|adaptec3|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec3n/P_p75e1r2_s1|adaptec3|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+adaptec3n/P_p90e1r3_s1|adaptec3|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+adaptec3n/PB1_p75e0.25r3_s1|adaptec3|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+adaptec4n/base|adaptec4|--power-seed 1 --iterations 3000
+adaptec4n/td0.85|adaptec4|--power-seed 1 --target-density 0.85 --iterations 3000
+adaptec4n/td0.72|adaptec4|--power-seed 1 --target-density 0.72 --iterations 3000
+adaptec4n/M_w0.15_s1|adaptec4|--power-seed 1 --arm mixed --whitespace 0.15 --iterations 3000
+adaptec4n/M_w0.3_s1|adaptec4|--power-seed 1 --arm mixed --whitespace 0.3 --iterations 3000
+adaptec4n/M_w0.45_s1|adaptec4|--power-seed 1 --arm mixed --whitespace 0.45 --iterations 3000
+adaptec4n/T_p75e5r2_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+adaptec4n/T_p75e5r3_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec4n/T_p90e5r3_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec4n/P_p75e1r2_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+adaptec4n/P_p90e1r3_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+adaptec4n/PB1_p75e0.25r3_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000
+bigblue2n/base|bigblue2|--power-seed 1 --iterations 3000
+bigblue2n/td0.85|bigblue2|--power-seed 1 --target-density 0.85 --iterations 3000
+bigblue2n/td0.72|bigblue2|--power-seed 1 --target-density 0.72 --iterations 3000
+bigblue2n/M_w0.15_s1|bigblue2|--power-seed 1 --arm mixed --whitespace 0.15 --iterations 3000
+bigblue2n/M_w0.3_s1|bigblue2|--power-seed 1 --arm mixed --whitespace 0.3 --iterations 3000
+bigblue2n/M_w0.45_s1|bigblue2|--power-seed 1 --arm mixed --whitespace 0.45 --iterations 3000
+bigblue2n/T_p75e5r2_s1|bigblue2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+bigblue2n/T_p75e5r3_s1|bigblue2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+bigblue2n/T_p90e5r3_s1|bigblue2|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+bigblue2n/P_p75e1r2_s1|bigblue2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+bigblue2n/P_p90e1r3_s1|bigblue2|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 3 --inflate-map power --iterations 3000
+bigblue2n/PB1_p75e0.25r3_s1|bigblue2|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 0.25 --inflate-max 4 --inflate-rounds 3 --inflate-map power --blur-mm 1 --iterations 3000adaptec4n/T_p75e5r2_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 2 --iterations 3000
+adaptec4n/T_p90e5r3_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 90 --inflate-exponent 5 --inflate-max 4 --inflate-rounds 3 --iterations 3000
+adaptec4n/P_p75e1r2_s1|adaptec4|--power-seed 1 --inflate --inflate-percentile 75 --inflate-exponent 1 --inflate-max 4 --inflate-rounds 2 --inflate-map power --iterations 3000
+a1n/P_p75e1r3_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
+a1n/P_p90e2r3_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 90 --inflate-exponent 2
+a1n/P_p75e1r3_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
+a1n/P_p90e2r3_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 90 --inflate-exponent 2
+a1n/P_p75e1r3_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
+a1n/P_p90e2r3_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 90 --inflate-exponent 2
+a1n/P_p75e1r3_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
+a1n/P_p90e2r3_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 90 --inflate-exponent 2
+adaptec2n/P_p75e1r3_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
+bigblue1n/P_p75e1r3_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
+adaptec3n/PB1_p90e1r3_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --blur-mm 1 --inflate-percentile 90 --inflate-exponent 1

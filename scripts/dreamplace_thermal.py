@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--macros", choices=("blocked", "power"), default="blocked",
                     help="fixed macros in the power / heat arms: a full charge, or only their own power")
     ap.add_argument("--macro-rel", type=float, default=0.15, help="synthetic macro power density / mean cell power density")
-    ap.add_argument("--iterations", type=int, default=None, help="override global placement iterations")
+    ap.add_argument("--iterations", type=int, default=None, help="global placement iteration limit (default: the config's, or 3000 with --inflate)")
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--threads", type=int, default=os.cpu_count())
     a = ap.parse_args()
@@ -105,6 +105,8 @@ def main():
     out = Path(a.out).expanduser().resolve()
     out.mkdir(parents=True, exist_ok=True)
     params.result_dir = str(out)
+    if a.inflate and not a.iterations:
+        a.iterations = 3000                        # each round re-spreads the cells; DREAMPlace's 1000 stops mid-round
     if a.iterations:
         for st in params.global_place_stages:
             st["iteration"] = a.iterations
@@ -192,6 +194,8 @@ def main():
            "args": vars(a), "gp": gp, "trace": trace, "history": term.history}
     (out / "results.json").write_text(json.dumps(res, indent=1))
     np.savez_compressed(out / "result.npz", pos=pos.numpy(), theta=theta, power=power, gp_pos=gp_pos)
+    if gp.get("hpwl", 0) > 1.1 * hpwl or (trace and trace[-1]["charge_overflow"] > 0.15):
+        print("WARNING: global placement did not converge (overflow or wirelength still high); discard this run")
     print(f"{res['design']} [{a.arm}]: GP area overflow {gp.get('area_overflow', float('nan')):.3f}  HPWL {hpwl:.4e}  exact peak {peak:.2f} K  ({res['seconds']:.0f} s)  -> {out}")
 
 

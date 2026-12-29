@@ -205,6 +205,10 @@ density schedule restarts. DREAMPlace's own density force then makes whitespace
 where it is hot. (An extra objective term is also available, `--ratio`, but it
 lost to plain spreading: the density weight grows by ~10^4 during placement.)
 
+**Update, Dec 29:** the adaptec1 figures below stopped at DREAMPlace's 1000-iteration limit before the third inflation
+round finished, so they understate inflation. `results/README.md` has converged runs on six ISPD 2005 circuits. There,
+inflating by raw power density does as well as inflating by temperature.
+
 On ISPD 2005 adaptec1 (211k cells) mapped to a 25 mm, 300 W die with synthetic
 module-level power, against plain spreading (lowering the target density), every
 inflation run lies below the spreading trade-off curve in three power patterns:
@@ -270,7 +274,7 @@ from branch `placement-controls`; the single-node-per-layer solver this script u
 |---|---|---|
 | density | 0% | 53.6 K |
 | spreading (`--target-density 0.65`) | +14% | 42.2 K |
-| thermal inflation (p75, exp 3, max 4) | +12% | 40.5 K |
+| thermal inflation (p75, exp 3, max 4; stopped at the 1000-iteration limit) | +12% | 40.5 K |
 | heat, solver / FNO | +69% / +68% | 37.6 / 37.3 K |
 | mixed, `--whitespace 0.8` | +16% | 33.8 K |
 
