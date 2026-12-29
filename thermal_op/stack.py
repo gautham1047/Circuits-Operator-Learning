@@ -98,6 +98,7 @@ class StackModel:
     ny: int
     k_die: np.ndarray | None = None     # (ny, nx) per-cell die conductivity, optional
     n_per_band: int = 10
+    k_scale: dict | None = None         # layer name -> (ny, nx) conductivity multiplier under the die
     vertical: str = "upper"             # node at each layer's top surface (HotSpot); or "midplane" | "lower"
     _A: sp.csr_matrix = field(init=False, repr=False)
 
@@ -124,6 +125,8 @@ class StackModel:
             kmap = np.full((my, mx), layer.k)
             if li == 0 and self.k_die is not None:
                 kmap[self.iy0:self.iy0 + self.ny, self.ix0:self.ix0 + self.nx] = self.k_die
+            if self.k_scale and layer.name in self.k_scale:
+                kmap[self.iy0:self.iy0 + self.ny, self.ix0:self.ix0 + self.nx] *= self.k_scale[layer.name]
             ii = -np.ones((my, mx), dtype=np.int64)
             ii[m] = np.arange(n, n + int(m.sum()))
             n += int(m.sum())

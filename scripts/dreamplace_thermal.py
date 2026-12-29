@@ -29,6 +29,7 @@ from thermal_op.dreamplace_thermal import (  # noqa: E402
     ThermalInflation, ThermalTerm, disable, disable_inflation, enable, enable_inflation, exact_peak, power_from_csv, synthetic_power,
 )
 from thermal_op.charge_density import ARMS, ChargeField, charge_map, disable_charge, enable_charge  # noqa: E402
+from thermal_op.cooling import CASES, LocalThermal, with_cooling  # noqa: E402
 from thermal_op.placement import KernelThermal, OperatorThermal, PowerBlur, SolverThermal  # noqa: E402
 
 # A lidded large-die package: 400 um die, 30 um solder TIM, 3 mm Cu lid, 6 mm Cu
@@ -58,8 +59,10 @@ def main():
     ap.add_argument("--model", default=None, help="FNO model.pt; omit for the exact-solver backend")
     ap.add_argument("--inflate", action="store_true",
                     help="thermal-driven density: inflate cells in hot regions (instead of / besides --ratio)")
-    ap.add_argument("--inflate-map", choices=("thermal", "power"), default="thermal",
-                    help="what drives inflation: the temperature map, or (control) power density alone")
+    ap.add_argument("--inflate-map", choices=("thermal", "power", "local"), default="thermal",
+                    help="what drives inflation: the temperature map, or a control: power density alone, or "
+                         "power density times local cooling resistance (no lateral heat flow)")
+    ap.add_argument("--cooling", choices=tuple(CASES), default="reference", help="package and cooling case (thermal_op.cooling)")
     ap.add_argument("--blur-mm", type=float, default=0.0, help="Gaussian blur of the power map [mm] for --inflate-map power")
     ap.add_argument("--kernel", action="store_true", help="exact backend from a precomputed kernel instead of one solve per map")
     ap.add_argument("--refine", action="store_true", help="guide with the sublayered solver (closer to 3D, slower)")
@@ -120,6 +123,9 @@ def main():
     r = side / PACKAGE_25MM["side"]
     pkg = {**PACKAGE_25MM, "side": side, "side_spr": PACKAGE_25MM["side_spr"] * r,
            "side_sink": PACKAGE_25MM["side_sink"] * r}
+    pkg = with_cooling(pkg, a.cooling)
+    if a.model and a.cooling not in ("reference", "lidless"):
+        ap.error("the operator does not model uneven cooling")
     if a.power_csv:
         power = power_from_csv(placedb, a.power_csv, a.total_w)
     else:
@@ -137,6 +143,8 @@ def main():
     if a.inflate:
         if a.inflate_map == "power":
             backend = PowerBlur(pkg, sigma=a.blur_mm * 1e-3)
+        elif a.inflate_map == "local":
+            backend = LocalThermal(pkg)
         infl = ThermalInflation(placedb, power, side, backend, percentile=a.inflate_percentile)
         infl.configure(params)
         params.route_opt_adjust_exponent, params.max_route_opt_adjust_rate = a.inflate_exponent, a.inflate_max

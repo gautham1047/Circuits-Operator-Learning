@@ -35,6 +35,7 @@ import numpy as np
 import torch
 
 from .constants import DT_REF
+from .cooling import cooling_maps
 from .package import PARAM_NAMES, PARAM_REFS, Q_REF, make_stack
 from .stack import StackModel, refine_stack
 
@@ -122,6 +123,10 @@ class _StackSolve(torch.autograd.Function):
         return torch.from_numpy(gp).to(g), None
 
 
+def _with_background(theta, bg):
+    return theta if bg is None else theta + torch.from_numpy(bg).to(theta)
+
+
 class SolverThermal:
     """Exact backend. q [W/m^2] (n, n) -> theta [K] (n, n), differentiable."""
 
@@ -132,17 +137,19 @@ class SolverThermal:
         side = params["side"]
         t0 = time.perf_counter()
         stack = make_stack(params)
-        self.model = StackModel(refine_stack(stack) if refine else stack, side, side, n, n)
+        tim, self.bg = cooling_maps(params, n)
+        self.model = StackModel(refine_stack(stack) if refine else stack, side, side, n, n,
+                                k_scale=None if tim is None else {"tim": tim})
         self.build_s = time.perf_counter() - t0
         self.cell_area = (side / n) ** 2
 
     def __call__(self, q: torch.Tensor) -> torch.Tensor:
-        return _StackSolve.apply(q * self.cell_area, self.model)
+        return _with_background(_StackSolve.apply(q * self.cell_area, self.model), self.bg)
 
     def batch(self, qs: torch.Tensor) -> torch.Tensor:
         """(B, n, n) -> (B, n, n), no gradient: one back-substitution per map."""
         P = qs.detach().cpu().double().numpy() * self.cell_area
-        return torch.from_numpy(np.stack([self.model.die_rise(p) for p in P])).to(qs)
+        return _with_background(torch.from_numpy(np.stack([self.model.die_rise(p) for p in P])).to(qs), self.bg)
 
 
 class KernelThermal:
@@ -159,7 +166,9 @@ class KernelThermal:
         side = params["side"]
         t0 = time.perf_counter()
         stack = make_stack(params)
-        m = StackModel(refine_stack(stack) if refine else stack, side, side, n, n)
+        tim, self.bg = cooling_maps(params, n)
+        m = StackModel(refine_stack(stack) if refine else stack, side, side, n, n,
+                       k_scale=None if tim is None else {"tim": tim})
         ids = m.die_values(np.arange(m.n)).ravel()                 # unknown number of each die cell
         R = np.empty((n * n, n * n), dtype=np.float32)
         for s in range(0, n * n, block):
@@ -173,12 +182,12 @@ class KernelThermal:
 
     def __call__(self, q: torch.Tensor) -> torch.Tensor:
         P = (q * self.cell_area).reshape(-1).to(self.R)
-        return (self.R @ P).reshape(self.n, self.n).to(q)
+        return _with_background((self.R @ P).reshape(self.n, self.n).to(q), self.bg)
 
     @torch.no_grad()
     def batch(self, qs: torch.Tensor) -> torch.Tensor:
         P = (qs * self.cell_area).reshape(len(qs), -1).to(self.R)
-        return (P @ self.R.T).reshape(len(qs), self.n, self.n).to(qs)
+        return _with_background((P @ self.R.T).reshape(len(qs), self.n, self.n).to(qs), self.bg)
 
 
 class PowerBlur:
