@@ -207,7 +207,7 @@ lost to plain spreading: the density weight grows by ~10^4 during placement.)
 
 **Update, Dec 29:** the adaptec1 figures below stopped at DREAMPlace's 1000-iteration limit before the third inflation
 round finished, so they understate inflation. `results/README.md` has converged runs on six ISPD 2005 circuits. There,
-inflating by raw power density does as well as inflating by temperature.
+inflating by temperature beats inflating by raw power density by about 1 K, and by about 3 K when cooling is uneven.
 
 On ISPD 2005 adaptec1 (211k cells) mapped to a 25 mm, 300 W die with synthetic
 module-level power, against plain spreading (lowering the target density), every

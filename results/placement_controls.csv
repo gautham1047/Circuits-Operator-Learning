@@ -11,10 +11,12 @@ adaptec1,1,P_p75e1r2,0,power-only inflation,7.5502e+07,48.55,ok
 adaptec1,1,P_p75e1r2,1,power-only inflation,7.55346e+07,48.50,ok
 adaptec1,1,P_p75e1r2,2,power-only inflation,7.55098e+07,48.45,ok
 adaptec1,1,P_p75e1r3,0,power-only inflation,7.72607e+07,44.66,ok
+adaptec1,1,P_p90e1r2,0,power-only inflation,7.58671e+07,43.73,ok
 adaptec1,1,P_p90e1r3,0,power-only inflation,7.73395e+07,41.11,ok
 adaptec1,1,P_p90e1r3,1,power-only inflation,7.7413e+07,41.40,ok
 adaptec1,1,P_p90e1r3,2,power-only inflation,7.72864e+07,41.49,ok
 adaptec1,1,P_p90e2r3,0,power-only inflation,7.75857e+07,40.60,ok
+adaptec1,1,P_p95e1r3,0,power-only inflation,7.46267e+07,46.22,ok
 adaptec1,1,td0.5,0,spreading,8.8998e+07,43.62,ok
 adaptec1,1,td0.58,0,spreading,8.84411e+07,43.84,ok
 adaptec1,1,td0.65,0,spreading,8.3056e+07,46.76,ok
@@ -26,9 +28,12 @@ adaptec1,1,T_p75e5r2,0,thermal inflation,7.59838e+07,47.94,ok
 adaptec1,1,T_p75e5r2,1,thermal inflation,7.60085e+07,47.66,ok
 adaptec1,1,T_p75e5r2,2,thermal inflation,7.60335e+07,47.78,ok
 adaptec1,1,T_p75e5r3,0,thermal inflation,7.79911e+07,43.32,ok
+adaptec1,1,T_p90e2r3,0,thermal inflation,7.64362e+07,40.69,ok
+adaptec1,1,T_p90e5r2,0,thermal inflation,7.65898e+07,41.56,ok
 adaptec1,1,T_p90e5r3,0,thermal inflation,7.82691e+07,38.74,ok
 adaptec1,1,T_p90e5r3,1,thermal inflation,7.82103e+07,38.34,ok
 adaptec1,1,T_p90e5r3,2,thermal inflation,7.80754e+07,38.66,ok
+adaptec1,1,T_p95e5r3,0,thermal inflation,7.60393e+07,41.04,ok
 adaptec1,2,M_w0.15,0,area-plus-power charge,7.3853e+07,45.98,ok
 adaptec1,2,M_w0.3,0,area-plus-power charge,7.59027e+07,41.24,ok
 adaptec1,2,M_w0.45,0,area-plus-power charge,7.77734e+07,37.66,ok
@@ -41,10 +46,12 @@ adaptec1,2,P_p75e1r2,0,power-only inflation,7.45745e+07,44.26,ok
 adaptec1,2,P_p75e1r2,1,power-only inflation,7.45882e+07,44.32,ok
 adaptec1,2,P_p75e1r2,2,power-only inflation,7.45627e+07,44.42,ok
 adaptec1,2,P_p75e1r3,0,power-only inflation,7.58607e+07,39.96,ok
+adaptec1,2,P_p90e1r2,0,power-only inflation,7.47231e+07,37.49,ok
 adaptec1,2,P_p90e1r3,0,power-only inflation,7.54508e+07,36.56,ok
 adaptec1,2,P_p90e1r3,1,power-only inflation,7.55112e+07,36.30,ok
 adaptec1,2,P_p90e1r3,2,power-only inflation,7.5468e+07,36.69,ok
 adaptec1,2,P_p90e2r3,0,power-only inflation,7.58617e+07,36.13,ok
+adaptec1,2,P_p95e1r3,0,power-only inflation,7.3696e+07,40.11,ok
 adaptec1,2,td0.5,0,spreading,8.8998e+07,35.17,ok
 adaptec1,2,td0.58,0,spreading,8.84411e+07,35.16,ok
 adaptec1,2,td0.65,0,spreading,8.3056e+07,37.97,ok
@@ -56,9 +63,12 @@ adaptec1,2,T_p75e5r2,0,thermal inflation,7.4965e+07,38.90,ok
 adaptec1,2,T_p75e5r2,1,thermal inflation,7.50031e+07,38.93,ok
 adaptec1,2,T_p75e5r2,2,thermal inflation,7.49823e+07,38.81,ok
 adaptec1,2,T_p75e5r3,0,thermal inflation,7.63859e+07,35.55,ok
+adaptec1,2,T_p90e2r3,0,thermal inflation,7.45615e+07,37.46,ok
+adaptec1,2,T_p90e5r2,0,thermal inflation,7.49791e+07,37.05,ok
 adaptec1,2,T_p90e5r3,0,thermal inflation,7.57185e+07,34.62,ok
 adaptec1,2,T_p90e5r3,1,thermal inflation,7.57664e+07,34.58,ok
 adaptec1,2,T_p90e5r3,2,thermal inflation,7.57553e+07,34.63,ok
+adaptec1,2,T_p95e5r3,0,thermal inflation,7.44454e+07,37.31,ok
 adaptec1,3,M_w0.15,0,area-plus-power charge,7.38303e+07,43.50,ok
 adaptec1,3,M_w0.3,0,area-plus-power charge,7.5563e+07,40.68,ok
 adaptec1,3,M_w0.45,0,area-plus-power charge,7.72719e+07,36.95,ok
@@ -71,10 +81,12 @@ adaptec1,3,P_p75e1r2,0,power-only inflation,7.45809e+07,42.25,ok
 adaptec1,3,P_p75e1r2,1,power-only inflation,7.45641e+07,42.30,ok
 adaptec1,3,P_p75e1r2,2,power-only inflation,7.45804e+07,41.95,ok
 adaptec1,3,P_p75e1r3,0,power-only inflation,7.56667e+07,39.59,ok
+adaptec1,3,P_p90e1r2,0,power-only inflation,7.44126e+07,38.70,ok
 adaptec1,3,P_p90e1r3,0,power-only inflation,7.53755e+07,36.24,ok
 adaptec1,3,P_p90e1r3,1,power-only inflation,7.5336e+07,36.10,ok
 adaptec1,3,P_p90e1r3,2,power-only inflation,7.53778e+07,36.41,ok
 adaptec1,3,P_p90e2r3,0,power-only inflation,7.53914e+07,36.23,ok
+adaptec1,3,P_p95e1r3,0,power-only inflation,7.33878e+07,42.05,ok
 adaptec1,3,td0.5,0,spreading,8.8998e+07,36.30,ok
 adaptec1,3,td0.58,0,spreading,8.84411e+07,36.26,ok
 adaptec1,3,td0.65,0,spreading,8.3056e+07,38.50,ok
@@ -86,9 +98,12 @@ adaptec1,3,T_p75e5r2,0,thermal inflation,7.45953e+07,39.94,ok
 adaptec1,3,T_p75e5r2,1,thermal inflation,7.46033e+07,39.61,ok
 adaptec1,3,T_p75e5r2,2,thermal inflation,7.46001e+07,39.68,ok
 adaptec1,3,T_p75e5r3,0,thermal inflation,7.57764e+07,36.46,ok
+adaptec1,3,T_p90e2r3,0,thermal inflation,7.4528e+07,36.86,ok
+adaptec1,3,T_p90e5r2,0,thermal inflation,7.45008e+07,38.49,ok
 adaptec1,3,T_p90e5r3,0,thermal inflation,7.53375e+07,35.41,ok
 adaptec1,3,T_p90e5r3,1,thermal inflation,7.5395e+07,35.30,ok
 adaptec1,3,T_p90e5r3,2,thermal inflation,7.53675e+07,35.34,ok
+adaptec1,3,T_p95e5r3,0,thermal inflation,7.39853e+07,37.46,ok
 adaptec1,4,M_w0.15,0,area-plus-power charge,7.39159e+07,42.28,ok
 adaptec1,4,M_w0.3,0,area-plus-power charge,7.56296e+07,39.13,ok
 adaptec1,4,M_w0.45,0,area-plus-power charge,7.75494e+07,36.55,ok
@@ -101,10 +116,12 @@ adaptec1,4,P_p75e1r2,0,power-only inflation,7.46593e+07,40.40,ok
 adaptec1,4,P_p75e1r2,1,power-only inflation,7.46304e+07,40.39,ok
 adaptec1,4,P_p75e1r2,2,power-only inflation,7.46509e+07,40.44,ok
 adaptec1,4,P_p75e1r3,0,power-only inflation,7.58482e+07,37.33,ok
+adaptec1,4,P_p90e1r2,0,power-only inflation,7.48246e+07,37.15,ok
 adaptec1,4,P_p90e1r3,0,power-only inflation,7.54451e+07,35.71,ok
 adaptec1,4,P_p90e1r3,1,power-only inflation,7.53937e+07,35.71,ok
 adaptec1,4,P_p90e1r3,2,power-only inflation,7.54221e+07,35.76,ok
 adaptec1,4,P_p90e2r3,0,power-only inflation,7.59797e+07,34.82,ok
+adaptec1,4,P_p95e1r3,0,power-only inflation,7.34163e+07,40.82,ok
 adaptec1,4,td0.5,0,spreading,8.8998e+07,33.40,ok
 adaptec1,4,td0.58,0,spreading,8.84411e+07,33.40,ok
 adaptec1,4,td0.65,0,spreading,8.3056e+07,36.71,ok
@@ -116,9 +133,12 @@ adaptec1,4,T_p75e5r2,0,thermal inflation,7.50186e+07,36.91,ok
 adaptec1,4,T_p75e5r2,1,thermal inflation,7.50526e+07,37.17,ok
 adaptec1,4,T_p75e5r2,2,thermal inflation,7.50718e+07,37.15,ok
 adaptec1,4,T_p75e5r3,0,thermal inflation,7.63452e+07,34.20,ok
+adaptec1,4,T_p90e2r3,0,thermal inflation,7.48776e+07,35.76,ok
+adaptec1,4,T_p90e5r2,0,thermal inflation,7.52303e+07,36.33,ok
 adaptec1,4,T_p90e5r3,0,thermal inflation,7.59972e+07,33.79,ok
 adaptec1,4,T_p90e5r3,1,thermal inflation,7.60346e+07,33.73,ok
 adaptec1,4,T_p90e5r3,2,thermal inflation,7.60168e+07,33.48,ok
+adaptec1,4,T_p95e5r3,0,thermal inflation,7.47117e+07,35.81,ok
 adaptec2,1,M_w0.15,0,area-plus-power charge,8.47769e+07,46.43,ok
 adaptec2,1,M_w0.3,0,area-plus-power charge,8.89557e+07,41.62,ok
 adaptec2,1,M_w0.45,0,area-plus-power charge,9.63168e+07,38.69,did not converge
@@ -128,14 +148,20 @@ adaptec2,1,PB1_p75e0.25r3,0,power-only inflation,9.00321e+07,43.29,ok
 adaptec2,1,PB2_p75e0.25r3,0,power-only inflation,8.85405e+07,45.63,ok
 adaptec2,1,P_p75e1r2,0,power-only inflation,8.70619e+07,48.23,ok
 adaptec2,1,P_p75e1r3,0,power-only inflation,8.98171e+07,45.45,ok
+adaptec2,1,P_p90e1r2,0,power-only inflation,8.71349e+07,43.10,ok
 adaptec2,1,P_p90e1r3,0,power-only inflation,8.99566e+07,38.64,ok
+adaptec2,1,P_p90e2r3,0,power-only inflation,9.00116e+07,40.27,ok
+adaptec2,1,P_p95e1r3,0,power-only inflation,8.67889e+07,41.14,ok
 adaptec2,1,td0.58,0,spreading,9.9223e+07,43.94,ok
 adaptec2,1,td0.72,0,spreading,8.91477e+07,48.51,ok
 adaptec2,1,td0.85,0,spreading,8.50112e+07,52.52,ok
 adaptec2,1,T_p75e0.5r3,0,thermal inflation,8.85451e+07,43.11,ok
 adaptec2,1,T_p75e5r2,0,thermal inflation,8.70004e+07,47.10,ok
 adaptec2,1,T_p75e5r3,0,thermal inflation,9.0044e+07,43.75,ok
+adaptec2,1,T_p90e2r3,0,thermal inflation,8.90455e+07,38.97,ok
+adaptec2,1,T_p90e5r2,0,thermal inflation,8.78199e+07,41.38,ok
 adaptec2,1,T_p90e5r3,0,thermal inflation,9.19867e+07,39.78,ok
+adaptec2,1,T_p95e5r3,0,thermal inflation,8.7925e+07,39.38,ok
 adaptec3,1,M_w0.15,0,area-plus-power charge,2.01118e+08,41.91,ok
 adaptec3,1,M_w0.3,0,area-plus-power charge,2.13548e+08,38.17,ok
 adaptec3,1,M_w0.45,0,area-plus-power charge,2.28948e+08,35.23,ok
@@ -143,24 +169,36 @@ adaptec3,1,base,0,baseline,1.92632e+08,52.61,ok
 adaptec3,1,PB1_p75e0.25r3,0,power-only inflation,2.05213e+08,45.42,ok
 adaptec3,1,PB1_p90e1r3,0,power-only inflation,2.02784e+08,43.51,ok
 adaptec3,1,P_p75e1r2,0,power-only inflation,2.08781e+08,42.53,ok
+adaptec3,1,P_p90e1r2,0,power-only inflation,2.08714e+08,38.49,ok
 adaptec3,1,P_p90e1r3,0,power-only inflation,2.89901e+08,36.80,did not converge
+adaptec3,1,P_p90e2r3,0,power-only inflation,2.18154e+08,36.22,ok
+adaptec3,1,P_p95e1r3,0,power-only inflation,2.06767e+08,37.92,ok
 adaptec3,1,td0.72,0,spreading,2.05859e+08,48.15,ok
 adaptec3,1,td0.85,0,spreading,1.96332e+08,50.77,ok
 adaptec3,1,T_p75e5r2,0,thermal inflation,2.10234e+08,39.39,ok
 adaptec3,1,T_p75e5r3,0,thermal inflation,2.21584e+08,37.17,ok
+adaptec3,1,T_p90e2r3,0,thermal inflation,2.02572e+08,40.56,ok
+adaptec3,1,T_p90e5r2,0,thermal inflation,2.08618e+08,38.57,ok
 adaptec3,1,T_p90e5r3,0,thermal inflation,2.13645e+08,36.01,ok
+adaptec3,1,T_p95e5r3,0,thermal inflation,2.03704e+08,39.12,ok
 adaptec4,1,M_w0.15,0,area-plus-power charge,1.81548e+08,44.68,ok
 adaptec4,1,M_w0.3,0,area-plus-power charge,1.91473e+08,39.30,ok
 adaptec4,1,M_w0.45,0,area-plus-power charge,2.0149e+08,36.05,ok
 adaptec4,1,base,0,baseline,1.73612e+08,55.71,ok
 adaptec4,1,PB1_p75e0.25r3,0,power-only inflation,1.80168e+08,46.11,ok
 adaptec4,1,P_p75e1r2,0,power-only inflation,1.88287e+08,41.16,ok
+adaptec4,1,P_p90e1r2,0,power-only inflation,1.87667e+08,38.89,ok
 adaptec4,1,P_p90e1r3,0,power-only inflation,1.91547e+08,37.71,ok
+adaptec4,1,P_p90e2r3,0,power-only inflation,2.57169e+08,38.89,did not converge
+adaptec4,1,P_p95e1r3,0,power-only inflation,1.8322e+08,40.84,ok
 adaptec4,1,td0.72,0,spreading,1.8142e+08,49.20,ok
 adaptec4,1,td0.85,0,spreading,1.75681e+08,52.64,ok
 adaptec4,1,T_p75e5r2,0,thermal inflation,1.90077e+08,39.08,ok
 adaptec4,1,T_p75e5r3,0,thermal inflation,2.00824e+08,34.69,ok
+adaptec4,1,T_p90e2r3,0,thermal inflation,1.80998e+08,42.38,ok
+adaptec4,1,T_p90e5r2,0,thermal inflation,1.8662e+08,38.49,ok
 adaptec4,1,T_p90e5r3,0,thermal inflation,1.88852e+08,36.71,ok
+adaptec4,1,T_p95e5r3,0,thermal inflation,1.81581e+08,40.41,ok
 bigblue1,1,M_w0.15,0,area-plus-power charge,9.40228e+07,47.55,ok
 bigblue1,1,M_w0.3,0,area-plus-power charge,9.86127e+07,40.26,ok
 bigblue1,1,M_w0.45,0,area-plus-power charge,1.02881e+08,36.24,ok
@@ -170,26 +208,38 @@ bigblue1,1,PB1_p75e0.25r3,0,power-only inflation,9.50242e+07,40.55,ok
 bigblue1,1,PB2_p75e0.25r3,0,power-only inflation,9.30595e+07,44.74,ok
 bigblue1,1,P_p75e1r2,0,power-only inflation,9.54265e+07,44.56,ok
 bigblue1,1,P_p75e1r3,0,power-only inflation,9.79866e+07,38.63,ok
+bigblue1,1,P_p90e1r2,0,power-only inflation,9.29135e+07,40.63,ok
 bigblue1,1,P_p90e1r3,0,power-only inflation,9.33294e+07,40.18,ok
+bigblue1,1,P_p90e2r3,0,power-only inflation,9.57122e+07,37.40,ok
+bigblue1,1,P_p95e1r3,0,power-only inflation,9.05159e+07,46.56,ok
 bigblue1,1,td0.58,0,spreading,1.08328e+08,44.91,ok
 bigblue1,1,td0.72,0,spreading,9.98828e+07,49.97,ok
 bigblue1,1,td0.85,0,spreading,9.41084e+07,55.46,ok
 bigblue1,1,T_p75e0.5r3,0,thermal inflation,9.35261e+07,43.97,ok
 bigblue1,1,T_p75e5r2,0,thermal inflation,9.55793e+07,41.74,ok
 bigblue1,1,T_p75e5r3,0,thermal inflation,9.82882e+07,35.69,ok
+bigblue1,1,T_p90e2r3,0,thermal inflation,9.27283e+07,39.83,ok
+bigblue1,1,T_p90e5r2,0,thermal inflation,9.37055e+07,39.00,ok
 bigblue1,1,T_p90e5r3,0,thermal inflation,9.46331e+07,37.70,ok
+bigblue1,1,T_p95e5r3,0,thermal inflation,9.23697e+07,40.41,ok
 bigblue2,1,M_w0.15,0,area-plus-power charge,1.39278e+08,43.35,ok
 bigblue2,1,M_w0.3,0,area-plus-power charge,1.43969e+08,39.69,ok
 bigblue2,1,M_w0.45,0,area-plus-power charge,1.50487e+08,36.94,ok
 bigblue2,1,base,0,baseline,1.36842e+08,51.06,ok
 bigblue2,1,PB1_p75e0.25r3,0,power-only inflation,1.39912e+08,41.81,ok
 bigblue2,1,P_p75e1r2,0,power-only inflation,1.43167e+08,41.25,ok
+bigblue2,1,P_p90e1r2,0,power-only inflation,1.41652e+08,39.53,ok
 bigblue2,1,P_p90e1r3,0,power-only inflation,1.42905e+08,38.19,ok
+bigblue2,1,P_p90e2r3,0,power-only inflation,1.84215e+08,38.18,did not converge
+bigblue2,1,P_p95e1r3,0,power-only inflation,1.39127e+08,41.93,ok
 bigblue2,1,td0.72,0,spreading,1.42337e+08,46.88,ok
 bigblue2,1,td0.85,0,spreading,1.38216e+08,49.46,ok
 bigblue2,1,T_p75e5r2,0,thermal inflation,1.44441e+08,37.37,ok
 bigblue2,1,T_p75e5r3,0,thermal inflation,2.38812e+08,36.31,did not converge
+bigblue2,1,T_p90e2r3,0,thermal inflation,1.3978e+08,38.71,ok
+bigblue2,1,T_p90e5r2,0,thermal inflation,1.42214e+08,38.64,ok
 bigblue2,1,T_p90e5r3,0,thermal inflation,1.43061e+08,36.07,ok
+bigblue2,1,T_p95e5r3,0,thermal inflation,1.40001e+08,38.77,ok
 jpeg 50%,,M_w0.15,0,area-plus-power charge,2.34043e+06,36.42,ok
 jpeg 50%,,M_w0.3,0,area-plus-power charge,2.45371e+06,34.56,ok
 jpeg 50%,,M_w0.45,0,area-plus-power charge,2.56374e+06,33.14,ok

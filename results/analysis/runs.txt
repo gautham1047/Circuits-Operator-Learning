@@ -136,3 +136,269 @@ a1n/P_p90e2r3_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-rou
 adaptec2n/P_p75e1r3_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
 bigblue1n/P_p75e1r3_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --inflate-percentile 75 --inflate-exponent 1
 adaptec3n/PB1_p90e1r3_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-rounds 3 --iterations 3000 --inflate-map power --blur-mm 1 --inflate-percentile 90 --inflate-exponent 1
+cool/worn-tim/adaptec1_s1/T_p75e5r2|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s1/T_p90e5r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/T_p75e2r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/L_p75e1r2|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s1/L_p90e1r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/L_p75e1r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s1/T_p75e5r2|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s1/T_p90e5r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s1/T_p75e2r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s1/L_p75e1r2|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s1/L_p90e1r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s1/L_p75e1r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/T_p75e5r2|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s1/T_p90e5r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/T_p75e2r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/L_p75e1r2|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s1/L_p90e1r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/L_p75e1r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/T_p75e5r2|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s2/T_p90e5r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/T_p75e2r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/L_p75e1r2|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s2/L_p90e1r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/L_p75e1r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s2/T_p75e5r2|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s2/T_p90e5r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s2/T_p75e2r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s2/L_p75e1r2|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s2/L_p90e1r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s2/L_p75e1r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/T_p75e5r2|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s2/T_p90e5r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/T_p75e2r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/L_p75e1r2|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s2/L_p90e1r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/L_p75e1r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/T_p75e5r2|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s3/T_p90e5r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/T_p75e2r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/L_p75e1r2|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s3/L_p90e1r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/L_p75e1r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s3/T_p75e5r2|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s3/T_p90e5r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s3/T_p75e2r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s3/L_p75e1r2|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s3/L_p90e1r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s3/L_p75e1r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/T_p75e5r2|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s3/T_p90e5r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/T_p75e2r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/L_p75e1r2|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s3/L_p90e1r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/L_p75e1r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/T_p75e5r2|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s4/T_p90e5r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/T_p75e2r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/L_p75e1r2|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s4/L_p90e1r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/L_p75e1r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s4/T_p75e5r2|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s4/T_p90e5r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s4/T_p75e2r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s4/L_p75e1r2|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s4/L_p90e1r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s4/L_p75e1r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/T_p75e5r2|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s4/T_p90e5r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/T_p75e2r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/L_p75e1r2|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s4/L_p90e1r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/L_p75e1r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/T_p75e5r2|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/bigblue1_s1/T_p90e5r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/T_p75e2r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/L_p75e1r2|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/bigblue1_s1/L_p90e1r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/L_p75e1r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/bigblue1_s1/T_p75e5r2|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/bigblue1_s1/T_p90e5r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/bigblue1_s1/T_p75e2r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/bigblue1_s1/L_p75e1r2|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/bigblue1_s1/L_p90e1r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/bigblue1_s1/L_p75e1r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/T_p75e5r2|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/bigblue1_s1/T_p90e5r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/T_p75e2r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/L_p75e1r2|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/bigblue1_s1/L_p90e1r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/L_p75e1r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/T_p75e5r2|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec2_s1/T_p90e5r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/T_p75e2r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/L_p75e1r2|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec2_s1/L_p90e1r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/L_p75e1r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec2_s1/T_p75e5r2|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec2_s1/T_p90e5r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec2_s1/T_p75e2r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec2_s1/L_p75e1r2|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec2_s1/L_p90e1r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec2_s1/L_p75e1r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/T_p75e5r2|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec2_s1/T_p90e5r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/T_p75e2r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 75 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/L_p75e1r2|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec2_s1/L_p90e1r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/L_p75e1r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 75 --inflate-exponent 1 --inflate-rounds 3
+a1n/P_p95e1r3_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+a1n/P_p90e1r2_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+a1n/T_p95e5r3_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+a1n/T_p90e5r2_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+a1n/T_p90e2r3_s1|adaptec1|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/T_p95e5r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/T_p90e5r2|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s1/T_p90e2r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/L_p95e1r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s1/L_p90e1r2|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s1/L_p90e2r3|adaptec1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s1/T_p95e5r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s1/T_p90e5r2|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s1/T_p90e2r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s1/L_p95e1r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s1/L_p90e1r2|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s1/L_p90e2r3|adaptec1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/T_p95e5r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/T_p90e5r2|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s1/T_p90e2r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/L_p95e1r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s1/L_p90e1r2|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s1/L_p90e2r3|adaptec1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+a1n/P_p95e1r3_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+a1n/P_p90e1r2_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+a1n/T_p95e5r3_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+a1n/T_p90e5r2_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+a1n/T_p90e2r3_s2|adaptec1|--power-seed 2 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/T_p95e5r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/T_p90e5r2|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s2/T_p90e2r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/L_p95e1r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s2/L_p90e1r2|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s2/L_p90e2r3|adaptec1|--power-seed 2 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s2/T_p95e5r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s2/T_p90e5r2|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s2/T_p90e2r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s2/L_p95e1r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s2/L_p90e1r2|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s2/L_p90e2r3|adaptec1|--power-seed 2 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/T_p95e5r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/T_p90e5r2|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s2/T_p90e2r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/L_p95e1r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s2/L_p90e1r2|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s2/L_p90e2r3|adaptec1|--power-seed 2 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+a1n/P_p95e1r3_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+a1n/P_p90e1r2_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+a1n/T_p95e5r3_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+a1n/T_p90e5r2_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+a1n/T_p90e2r3_s3|adaptec1|--power-seed 3 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/T_p95e5r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/T_p90e5r2|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s3/T_p90e2r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/L_p95e1r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s3/L_p90e1r2|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s3/L_p90e2r3|adaptec1|--power-seed 3 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s3/T_p95e5r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s3/T_p90e5r2|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s3/T_p90e2r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s3/L_p95e1r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s3/L_p90e1r2|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s3/L_p90e2r3|adaptec1|--power-seed 3 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/T_p95e5r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/T_p90e5r2|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s3/T_p90e2r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/L_p95e1r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s3/L_p90e1r2|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s3/L_p90e2r3|adaptec1|--power-seed 3 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+a1n/P_p95e1r3_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+a1n/P_p90e1r2_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+a1n/T_p95e5r3_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+a1n/T_p90e5r2_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+a1n/T_p90e2r3_s4|adaptec1|--power-seed 4 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/T_p95e5r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/T_p90e5r2|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec1_s4/T_p90e2r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/L_p95e1r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec1_s4/L_p90e1r2|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec1_s4/L_p90e2r3|adaptec1|--power-seed 4 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s4/T_p95e5r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec1_s4/T_p90e5r2|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec1_s4/T_p90e2r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec1_s4/L_p95e1r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec1_s4/L_p90e1r2|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec1_s4/L_p90e2r3|adaptec1|--power-seed 4 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/T_p95e5r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/T_p90e5r2|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s4/T_p90e2r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/L_p95e1r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec1_s4/L_p90e1r2|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec1_s4/L_p90e2r3|adaptec1|--power-seed 4 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+bigblue1n/P_p95e1r3_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+bigblue1n/P_p90e1r2_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+bigblue1n/P_p90e2r3_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+bigblue1n/T_p95e5r3_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+bigblue1n/T_p90e5r2_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+bigblue1n/T_p90e2r3_s1|bigblue1|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/T_p95e5r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/T_p90e5r2|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/bigblue1_s1/T_p90e2r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/L_p95e1r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/bigblue1_s1/L_p90e1r2|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/bigblue1_s1/L_p90e2r3|bigblue1|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/bigblue1_s1/T_p95e5r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/bigblue1_s1/T_p90e5r2|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/bigblue1_s1/T_p90e2r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/bigblue1_s1/L_p95e1r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/bigblue1_s1/L_p90e1r2|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/bigblue1_s1/L_p90e2r3|bigblue1|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/T_p95e5r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/T_p90e5r2|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/bigblue1_s1/T_p90e2r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/L_p95e1r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/bigblue1_s1/L_p90e1r2|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/bigblue1_s1/L_p90e2r3|bigblue1|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+adaptec2n/P_p95e1r3_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+adaptec2n/P_p90e1r2_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+adaptec2n/P_p90e2r3_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+adaptec2n/T_p95e5r3_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+adaptec2n/T_p90e5r2_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+adaptec2n/T_p90e2r3_s1|adaptec2|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/T_p95e5r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/T_p90e5r2|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/worn-tim/adaptec2_s1/T_p90e2r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/L_p95e1r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/worn-tim/adaptec2_s1/L_p90e1r2|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/worn-tim/adaptec2_s1/L_p90e2r3|adaptec2|--power-seed 1 --cooling worn-tim --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec2_s1/T_p95e5r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless/adaptec2_s1/T_p90e5r2|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless/adaptec2_s1/T_p90e2r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless/adaptec2_s1/L_p95e1r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless/adaptec2_s1/L_p90e1r2|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless/adaptec2_s1/L_p90e2r3|adaptec2|--power-seed 1 --cooling lidless --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/T_p95e5r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/T_p90e5r2|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+cool/lidless-coolant/adaptec2_s1/T_p90e2r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/L_p95e1r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+cool/lidless-coolant/adaptec2_s1/L_p90e1r2|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+cool/lidless-coolant/adaptec2_s1/L_p90e2r3|adaptec2|--power-seed 1 --cooling lidless-coolant --inflate --inflate-max 4 --inflate-map local --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+adaptec3n/T_p95e5r3_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+adaptec3n/T_p90e5r2_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+adaptec3n/T_p90e2r3_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+adaptec3n/P_p95e1r3_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+adaptec3n/P_p90e1r2_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+adaptec3n/P_p90e2r3_s1|adaptec3|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+adaptec4n/T_p95e5r3_s1|adaptec4|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+adaptec4n/T_p90e5r2_s1|adaptec4|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+adaptec4n/T_p90e2r3_s1|adaptec4|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+adaptec4n/P_p95e1r3_s1|adaptec4|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+adaptec4n/P_p90e1r2_s1|adaptec4|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+adaptec4n/P_p90e2r3_s1|adaptec4|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+bigblue2n/T_p95e5r3_s1|bigblue2|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 95 --inflate-exponent 5 --inflate-rounds 3
+bigblue2n/T_p90e5r2_s1|bigblue2|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 5 --inflate-rounds 2
+bigblue2n/T_p90e2r3_s1|bigblue2|--power-seed 1 --inflate --inflate-max 4 --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
+bigblue2n/P_p95e1r3_s1|bigblue2|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 95 --inflate-exponent 1 --inflate-rounds 3
+bigblue2n/P_p90e1r2_s1|bigblue2|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 1 --inflate-rounds 2
+bigblue2n/P_p90e2r3_s1|bigblue2|--power-seed 1 --inflate --inflate-max 4 --inflate-map power --inflate-percentile 90 --inflate-exponent 2 --inflate-rounds 3
